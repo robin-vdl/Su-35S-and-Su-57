@@ -261,7 +261,43 @@
     "name": "preview.glb",
     "bytes": 11023972
    },
-   "images": [],
+   "images": [
+    {
+     "path": "models/su-57/weapons/kh-69/images/01-grey.jpg",
+     "name": "01-grey.jpg",
+     "bytes": 89655
+    },
+    {
+     "path": "models/su-57/weapons/kh-69/images/02-camouflage.jpg",
+     "name": "02-camouflage.jpg",
+     "bytes": 94341
+    },
+    {
+     "path": "models/su-57/weapons/kh-69/images/03-folded.jpg",
+     "name": "03-folded.jpg",
+     "bytes": 85555
+    },
+    {
+     "path": "models/su-57/weapons/kh-69/images/04-rear.jpg",
+     "name": "04-rear.jpg",
+     "bytes": 98554
+    },
+    {
+     "path": "models/su-57/weapons/kh-69/images/05-nose.jpg",
+     "name": "05-nose.jpg",
+     "bytes": 98467
+    },
+    {
+     "path": "models/su-57/weapons/kh-69/images/06-tail-fins.jpg",
+     "name": "06-tail-fins.jpg",
+     "bytes": 117984
+    },
+    {
+     "path": "models/su-57/weapons/kh-69/images/07-underside.jpg",
+     "name": "07-underside.jpg",
+     "bytes": 106277
+    }
+   ],
    "videos": [],
    "files": [
     {

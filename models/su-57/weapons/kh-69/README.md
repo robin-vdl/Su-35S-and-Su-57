@@ -2,6 +2,8 @@
 
 A display model of the Kh-69 cruise missile, as shown at Army-2022. Fold the wings and tail fins, and switch between the grey and camouflage paint.
 
+![Kh-69](images/01-grey.jpg)
+
 ## Files
 
 - [Kh-69.blend](files/Kh-69.blend), 9.4 MB
