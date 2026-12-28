@@ -122,7 +122,13 @@
      "bytes": 216003
     }
    ],
-   "videos": [],
+   "videos": [
+    {
+     "path": "models/su-35s/radars/irbis-e/videos/turntable.mp4",
+     "name": "turntable.mp4",
+     "bytes": 3094773
+    }
+   ],
    "files": [
     {
      "path": "models/su-35s/radars/irbis-e/files/Irbis-E_radar.blend",
