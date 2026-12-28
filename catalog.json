@@ -48,6 +48,10 @@
    ],
    "poses": [
     {
+     "label": "Forward",
+     "at": {}
+    },
+    {
      "label": "Left",
      "at": {
       "swivel": 60
@@ -72,6 +76,24 @@
       "roll": 90,
       "swivel": -60
      }
+    }
+   ],
+   "views": [
+    {
+     "label": "Front",
+     "orbit": "90deg 85deg auto"
+    },
+    {
+     "label": "Side",
+     "orbit": "0deg 85deg auto"
+    },
+    {
+     "label": "Rear",
+     "orbit": "-50deg 72deg auto"
+    },
+    {
+     "label": "Top",
+     "orbit": "0deg 5deg auto"
     }
    ],
    "view": "48deg 77deg auto",
@@ -134,6 +156,118 @@
      "path": "models/su-35s/radars/irbis-e/files/Irbis-E_radar.blend",
      "name": "Irbis-E_radar.blend",
      "bytes": 25016022
+    }
+   ]
+  },
+  {
+   "id": "kh-69",
+   "aircraft": "su-57",
+   "type": "weapons",
+   "folder": "models/su-57/weapons/kh-69",
+   "name": "Kh-69",
+   "summary": "A display model of the Kh-69 cruise missile, as shown at Army-2022. Fold the wings and tail fins, and switch between the grey and camouflage paint.",
+   "updated": "2026-12-28",
+   "made_with": "Blender 5.3",
+   "dimensions": {
+    "Length": "4,190 mm",
+    "Span, wings open": "2,450 mm",
+    "Width, folded": "420 mm",
+    "Height, folded": "410 mm"
+   },
+   "estimates": [
+    "The underside follows other artists' renders, not photos. That covers the round window, the two grey panels and the air intake.",
+    "The rear face and exhaust nozzle take their look from the related Kh-59MK2. Their sizes are estimated.",
+    "The wing section, groove depths, wear marks and the rear half of the wings' thickness are guesses.",
+    "Camouflage on the underside, rear face, wing tips and middle of the deck is made up.",
+    "The nose underside is about 5 to 6 mm off, and the tail block may be 7 to 10 mm too narrow on each side."
+   ],
+   "sources": [
+    "Mike1979 Russia (Mikhail Lyganov), Army-2022, Wikimedia Commons, CC BY-SA 4.0",
+    "Boevaya mashina, Army-2022, Wikimedia Commons, CC BY-SA 3.0",
+    "Vitaly Kuzmin, Kh-59MK2 at MAKS 2015, and Mztourist, Dubai 2023, Wikimedia Commons",
+    "Photos by Michael Jerdev, Vasily Ivanov / IA Regnum, Army Recognition, N. Novichkov / EDR Magazine and Rosoboronexport, used for measuring only"
+   ],
+   "controls": [
+    {
+     "id": "wings",
+     "label": "Wings",
+     "animation": "Wings",
+     "rest": 100
+    },
+    {
+     "id": "fins",
+     "label": "Tail fins",
+     "animation": "TailFins",
+     "rest": 100
+    }
+   ],
+   "poses": [
+    {
+     "label": "Open",
+     "at": {
+      "wings": 100,
+      "fins": 100
+     }
+    },
+    {
+     "label": "Folded",
+     "at": {
+      "wings": 0,
+      "fins": 0
+     }
+    }
+   ],
+   "paints": [
+    {
+     "label": "Grey",
+     "variant": "Grey, Army-2022"
+    },
+    {
+     "label": "Camouflage",
+     "variant": "Camouflage"
+    }
+   ],
+   "views": [
+    {
+     "label": "Side",
+     "orbit": "0deg 86deg 82%"
+    },
+    {
+     "label": "Front",
+     "orbit": "90deg 84deg auto"
+    },
+    {
+     "label": "Rear",
+     "orbit": "-55deg 76deg auto"
+    },
+    {
+     "label": "Top",
+     "orbit": "0deg 3deg 82%"
+    },
+    {
+     "label": "Underside",
+     "orbit": "40deg 135deg auto"
+    }
+   ],
+   "switches": [
+    {
+     "label": "Stand",
+     "node": "Stand"
+    }
+   ],
+   "view": "58deg 78deg 82%",
+   "preview": {
+    "path": "models/su-57/weapons/kh-69/preview.glb",
+    "name": "preview.glb",
+    "bytes": 11023972
+   },
+   "images": [],
+   "videos": [],
+   "files": [
+    {
+     "path": "models/su-57/weapons/kh-69/files/Kh-69.blend",
+     "name": "Kh-69.blend",
+     "bytes": 9818322
     }
    ]
   }

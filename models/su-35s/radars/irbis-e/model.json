@@ -24,6 +24,10 @@
   ],
   "poses": [
     {
+      "label": "Forward",
+      "at": {}
+    },
+    {
       "label": "Left",
       "at": {
         "swivel": 60
@@ -56,5 +60,23 @@
     "Full height": "973 mm",
     "Roll in this model": "180° each way",
     "Swivel in this model": "60° each way"
-  }
+  },
+  "views": [
+    {
+      "label": "Front",
+      "orbit": "90deg 85deg auto"
+    },
+    {
+      "label": "Side",
+      "orbit": "0deg 85deg auto"
+    },
+    {
+      "label": "Rear",
+      "orbit": "-50deg 72deg auto"
+    },
+    {
+      "label": "Top",
+      "orbit": "0deg 5deg auto"
+    }
+  ]
 }

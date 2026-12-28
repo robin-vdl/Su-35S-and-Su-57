@@ -23,16 +23,21 @@ nav a[aria-current]{background:var(--primer)}
 model-viewer{width:100%;height:100%;background:transparent;--poster-color:transparent;--progress-bar-color:var(--ink)}
 .stage:fullscreen .view{height:0}
 .view button{position:absolute;right:1rem;bottom:1rem}
-.controls{display:flex;flex-wrap:wrap;gap:1rem 2.5rem;align-items:center;padding:1rem 2.5rem;background:var(--stage-hi)}
+.controls{display:flex;flex-wrap:wrap;gap:1rem 2.5rem;align-items:start;padding:1rem 2.5rem;background:var(--stage-hi)}
 .sliders{flex:1 1 22rem;display:grid;gap:.25rem}
 .sliders label{display:grid;grid-template-columns:5.5rem minmax(0,1fr) 3.5rem;align-items:center;gap:.75rem;min-height:2.25rem}
 .sliders span{font-weight:600}
 output{text-align:right;font-variant-numeric:tabular-nums}
 input[type=range]{width:100%;height:1.75rem;margin:0;accent-color:var(--ink);cursor:pointer}
-.poses{display:flex;flex-wrap:wrap;gap:.4rem}
+.rows{flex:1 1 24rem;display:grid;gap:.5rem}
+.row{display:grid;grid-template-columns:4.5rem minmax(0,1fr);gap:.75rem;align-items:center}
+.row span{font-weight:600}
+.buttons{display:flex;flex-wrap:wrap;gap:.35rem}
+.buttons button{padding:.6rem .8rem}
+.buttons button[aria-pressed=true]{background:var(--ink);color:#fff}
 .stage button:disabled{opacity:.5;cursor:default}
 .stage button{font:600 .9375rem/1 Archivo,sans-serif;color:var(--ink);background:var(--stage-hi);border:1px solid var(--soft);padding:.8rem 1rem;cursor:pointer}
-.stage button:hover{background:#fff}
+.stage button:not([aria-pressed=true]):hover{background:#fff}
 .failed{position:absolute;inset:auto 0 45%;text-align:center;margin:0;padding:0 1rem}
 .about{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(15rem,1fr);gap:2rem 4rem;padding:2rem 2.5rem 0}
 .about h2{font-size:clamp(2rem,4.2vw,3.5rem);line-height:1.02;font-weight:760;font-stretch:122%;letter-spacing:-.015em;margin-bottom:.9rem;overflow-wrap:break-word}

@@ -5,7 +5,7 @@ Run from anywhere after adding or changing a model:  python3 tools/build_catalog
 Folder layout:
   models/<aircraft>/<type>/<model>/model.json      name, summary, updated (YYYY-MM-DD); optional:
                                             made_with, dimensions {label: value}, estimates [], sources [],
-                                            controls [], poses [] and view (see CLAUDE.md)
+                                            view, views, controls, poses, paints, switches (see CLAUDE.md)
   models/<aircraft>/<type>/<model>/preview.glb     light version for the browser
   models/<aircraft>/<type>/<model>/files/          full files (.blend, .step, .stl ...)
   models/<aircraft>/<type>/<model>/images/         pictures; the first by name is the cover
@@ -71,27 +71,47 @@ def web_entry(p, limit):
 
 
 def check_controls(rel, m, glb):
-    """Every slider must point at a named part that exists in the preview."""
-    if not m.get("controls"):
+    """Everything the page offers to move, paint or hide must exist in the preview."""
+    if not any(m.get(k) for k in ("controls", "poses", "paints", "views", "switches")):
         return
     data = glb.read_bytes()
     gltf = json.loads(data[20:20 + struct.unpack("<I", data[12:16])[0]])
     names = {n.get("name") for n in gltf.get("nodes", [])}
-    ids = {}
-    for c in m["controls"]:
-        gone = [k for k in ("id", "label", "node", "axis", "min", "max") if k not in c]
+    clips = {a.get("name") for a in gltf.get("animations", [])}
+    variants = {v["name"] for v in gltf.get("extensions", {}).get("KHR_materials_variants", {}).get("variants", [])}
+    span = {}
+
+    def need(item, keys, what):
+        gone = [k for k in keys if k not in item]
         if gone:
-            errors.append(f"{rel}: a control is missing {', '.join(gone)}")
-            continue
-        if c["node"] not in names:
-            errors.append(f"{rel}: preview.glb has no part called {c['node']}")
-        if c["axis"] not in ("x", "y", "z") or not c["min"] <= 0 <= c["max"]:
-            errors.append(f"{rel}: control {c['id']} needs axis x, y or z and a range that includes 0")
-        ids[c["id"]] = c
+            errors.append(f"{rel}: {what} is missing {', '.join(gone)}")
+        return not gone
+
+    for c in m.get("controls", []):
+        if "animation" in c:
+            if need(c, ("id", "label"), "a control"):
+                if c["animation"] not in clips:
+                    errors.append(f"{rel}: preview.glb has no animation called {c['animation']}")
+                span[c["id"]] = (0, 100)
+        elif need(c, ("id", "label", "node", "axis", "min", "max"), "a control"):
+            if c["node"] not in names:
+                errors.append(f"{rel}: preview.glb has no part called {c['node']}")
+            if c["axis"] not in ("x", "y", "z") or not c["min"] <= 0 <= c["max"]:
+                errors.append(f"{rel}: control {c['id']} needs axis x, y or z and a range that includes 0")
+            span[c["id"]] = (c["min"], c["max"])
     for p in m.get("poses", []):
-        for k, v in p["at"].items():
-            if k not in ids or not ids[k]["min"] <= v <= ids[k]["max"]:
-                errors.append(f"{rel}: pose {p['label']} asks for {k} {v}, which no slider allows")
+        if need(p, ("label", "at"), "a pose"):
+            for k, v in p["at"].items():
+                if k not in span or not span[k][0] <= v <= span[k][1]:
+                    errors.append(f"{rel}: pose {p['label']} asks for {k} {v}, which no slider allows")
+    for p in m.get("paints", []):
+        if need(p, ("label", "variant"), "a paint") and p["variant"] not in variants:
+            errors.append(f"{rel}: preview.glb has no material variant called {p['variant']}")
+    for p in m.get("views", []):
+        need(p, ("label", "orbit"), "a view")
+    for p in m.get("switches", []):
+        if need(p, ("label", "node"), "a switch") and p["node"] not in names:
+            errors.append(f"{rel}: preview.glb has no part called {p['node']}")
 
 
 def size_text(b):
@@ -135,7 +155,8 @@ for craft, kind, d in folders:
         errors.append(f"{rel}/model.json: updated must be YYYY-MM-DD")
     m = {"id": d.name, "aircraft": craft, "type": kind, "folder": rel}
     m.update({k: info[k] for k in ("name", "summary", "updated", "made_with", "dimensions",
-                                  "estimates", "sources", "controls", "poses", "view") if info.get(k)})
+                                  "estimates", "sources", "controls", "poses", "paints",
+                                  "views", "switches", "view") if info.get(k)})
     glb = d / "preview.glb"
     if glb.exists():
         m["preview"] = web_entry(glb, 25)

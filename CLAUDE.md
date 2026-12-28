@@ -15,13 +15,26 @@ This repository holds 3D models and the gallery website that shows them. GitHub 
    - `files/`: the full files, such as `.blend`, `.step` or `.stl`. Pack textures into the `.blend`.
    - `images/`: renders. The first by name is the cover, so start names with `01-`, `02-`.
    - `videos/`: `.mp4` (H.264) or `.webm`, if there are any.
-   If the model has moving parts, keep each one under its own named node in `preview.glb` (with gltfpack, use `-kn`) and add sliders to `model.json`. Angles are in degrees from the pose in the file. `axis` is the node's own axis in glTF, where Y is up: Blender's X stays `x`, Blender's Z becomes `y`, and Blender's Y becomes `z` with the sign flipped.
+   Buttons and sliders are optional and go in `model.json`:
 
    ```json
-   "controls": [{"id": "swivel", "label": "Swivel", "node": "CTRL_swivel", "axis": "y", "min": -60, "max": 60}],
-   "poses": [{"label": "Left", "at": {"swivel": 60}}]
+   "view": "48deg 76deg auto",
+   "views": [{"label": "Side", "orbit": "0deg 85deg auto"}],
+   "controls": [
+     {"id": "swivel", "label": "Swivel", "node": "CTRL_swivel", "axis": "y", "min": -60, "max": 60},
+     {"id": "wings", "label": "Wings", "animation": "Wings", "rest": 100}
+   ],
+   "poses": [{"label": "Left", "at": {"swivel": 60}}],
+   "paints": [{"label": "Camouflage", "variant": "Camouflage"}],
+   "switches": [{"label": "Stand", "node": "Stand"}]
    ```
-   `view` sets the angle the model opens at, as a model-viewer camera orbit such as `"48deg 76deg auto"`. 0deg looks at the side facing Blender's -Y, 90deg at the side facing +X.
+
+   - `view` is the angle the model opens at, and `views` are buttons for other angles. Both are model-viewer camera orbits. 0deg looks at the side facing Blender's -Y, 90deg at the side facing +X.
+   - A control either turns a named node, in degrees from the pose in the file, or holds an animation from the file at 0 to 100 percent. `rest` is where an animation starts, and `"reverse": true` runs it the other way.
+   - `axis` is the node's own axis in glTF, where Y is up: Blender's X stays `x`, Blender's Z becomes `y`, and Blender's Y becomes `z` with the sign flipped.
+   - `paints` are material variants in the GLB (`KHR_materials_variants`). List the one the file opens with first.
+   - `switches` show and hide a named node.
+   - With gltfpack, use `-kn` so named nodes survive.
 3. Run `python3 tools/build_catalog.py`. It checks everything, then rewrites `catalog.json` and the README files, so don't edit those by hand.
 4. Commit and push to `main`. The website updates by itself after a minute or two.
 

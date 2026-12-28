@@ -34,7 +34,7 @@ function stage(m) {
   });
   const view = el('div', { className: 'view' }, v);
   box.append(view);
-  if (m.controls) box.append(controls(m, v));
+  if (m.controls || m.poses || m.paints || m.views || m.switches) box.append(controls(m, v));
   if (box.requestFullscreen) {
     const b = el('button', { type: 'button' }, 'Full screen');
     b.onclick = () => document.fullscreenElement ? document.exitFullscreen() : box.requestFullscreen();
@@ -44,26 +44,45 @@ function stage(m) {
   return box;
 }
 
-// Sliders that turn named parts of the model. model-viewer has no public way to move a part,
-// so this uses its internal scene. The library is kept in assets/, so that can't change by itself.
+// Sliders, paint schemes and view buttons, as listed in the model's model.json.
+// model-viewer has no public way to move or hide one part, so this uses its internal scene.
+// The library is kept in assets/, so that can't change by itself.
+const sceneOf = v => v[Object.getOwnPropertySymbols(v).find(s => s.description === 'scene')];
+
 function controls(m, v) {
-  const sceneOf = () => v[Object.getOwnPropertySymbols(v).find(s => s.description === 'scene')];
-  const parts = m.controls.map(c => ({ ...c, value: 0 }));
+  const parts = (m.controls || []).map(c => c.animation
+    ? { ...c, min: 0, max: 100, unit: '%', rest: c.rest ?? 0, value: c.rest ?? 0 }
+    : { ...c, unit: '\u00b0', rest: 0, value: 0 });
   let frame = 0;
+  const draw = () => { const s = sceneOf(v); if (s) { s.updateMatrixWorld(true); s.queueRender(); } };
   const apply = p => {
     p.input.value = p.value;
-    const text = `${Math.round(p.value)}\u00b0`;
+    const text = Math.round(p.value) + p.unit;
     p.out.textContent = text;
     p.input.setAttribute('aria-valuetext', text);
-    if (!p.obj) return;
-    p.obj.quaternion.copy(p.rest);
-    p.obj['rotate' + p.axis.toUpperCase()](p.value * Math.PI / 180);
+    p.set?.(p.value);
   };
-  const draw = () => { const s = sceneOf(); if (s) { s.updateMatrixWorld(true); s.queueRender(); } };
+  // Turn one named part around its own axis.
+  const turner = (scene, p) => {
+    const o = scene.getObjectByName(p.node);
+    if (!o) return null;
+    const start = o.quaternion.clone(), turn = 'rotate' + p.axis.toUpperCase();
+    return x => { o.quaternion.copy(start); o[turn](x * Math.PI / 180); };
+  };
+  // Hold an animation from the file at a chosen point, so several can be set independently.
+  const holder = (scene, p) => {
+    const clip = scene.animations.find(c => c.name === p.animation);
+    if (!clip) return null;
+    const tracks = clip.tracks.map(t => {
+      const dot = t.name.lastIndexOf('.');
+      return { o: scene.getObjectByName(t.name.slice(0, dot)), prop: t.name.slice(dot + 1), at: t.createInterpolant() };
+    }).filter(t => t.o);
+    return x => tracks.forEach(t => t.o[t.prop].fromArray(t.at.evaluate(clip.duration * (p.reverse ? 100 - x : x) / 100)));
+  };
   const moveTo = target => {
     cancelAnimationFrame(frame);
-    const from = parts.map(p => p.value), to = parts.map(p => target[p.id] ?? 0);
-    const ms = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 900, t0 = performance.now();
+    const from = parts.map(p => p.value), to = parts.map(p => target[p.id] ?? p.rest);
+    const ms = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1100, t0 = performance.now();
     const step = now => {
       const t = ms ? Math.min(1, Math.max(0, (now - t0) / ms)) : 1, k = t * t * (3 - 2 * t);
       parts.forEach((p, i) => { p.value = from[i] + (to[i] - from[i]) * k; apply(p); });
@@ -72,32 +91,68 @@ function controls(m, v) {
     };
     frame = requestAnimationFrame(step);
   };
-  const rows = parts.map(p => {
+
+  const all = [];
+  const button = (label, onclick) => {
+    const b = el('button', { type: 'button', disabled: true, onclick }, label);
+    all.push(b);
+    return b;
+  };
+  const row = (label, ...buttons) => el('div', { className: 'row', role: 'group', 'aria-label': label },
+    el('span', {}, label), el('div', { className: 'buttons' }, ...buttons));
+
+  const sliders = parts.map(p => {
     p.input = el('input', { type: 'range', min: p.min, max: p.max, step: 1, disabled: true });
     p.out = el('output', {});
     p.input.addEventListener('input', () => { cancelAnimationFrame(frame); p.value = +p.input.value; apply(p); draw(); });
     apply(p);
     return el('label', {}, el('span', {}, p.label), p.input, p.out);
   });
-  const buttons = [{ label: 'Forward', at: {} }, ...(m.poses || [])].map(q => {
-    const b = el('button', { type: 'button', disabled: true }, q.label);
-    b.onclick = () => moveTo(q.at);
+  const rows = [];
+  if (m.poses) rows.push(row('Position', ...m.poses.map(q => button(q.label, () => moveTo(q.at)))));
+  if (m.paints) {
+    const bs = m.paints.map((q, i) => {
+      const b = button(q.label, () => {
+        v.variantName = q.variant;
+        bs.forEach(x => x.setAttribute('aria-pressed', x === b));
+      });
+      b.setAttribute('aria-pressed', i === 0);
+      return b;
+    });
+    rows.push(row('Paint', ...bs));
+  }
+  if (m.views) rows.push(row('View', ...m.views.map(q => button(q.label, () => {
+    v.cameraTarget = 'auto auto auto';
+    v.fieldOfView = 'auto';
+    v.cameraOrbit = q.orbit;
+  }))));
+  if (m.switches) rows.push(row('Show', ...m.switches.map(q => {
+    const b = button(q.label, () => {
+      const on = b.getAttribute('aria-pressed') !== 'true', o = sceneOf(v).getObjectByName(q.node);
+      if (!o) return;
+      o.visible = on;
+      b.setAttribute('aria-pressed', on);
+      sceneOf(v).queueShadowRender?.();
+      draw();
+    });
+    b.setAttribute('aria-pressed', 'true');
     return b;
-  });
+  })));
+
   v.addEventListener('load', () => {
-    const scene = sceneOf();
+    const scene = sceneOf(v);
     for (const p of parts) {
-      p.obj = scene?.getObjectByName(p.node);
-      if (!p.obj) { console.error('No part called', p.node); continue; }
-      p.rest = p.obj.quaternion.clone();
+      p.set = p.animation ? holder(scene, p) : turner(scene, p);
+      if (!p.set) { console.error('Not in this model:', p.node || p.animation); continue; }
       p.input.disabled = false;
       apply(p);
     }
-    buttons.forEach(b => { b.disabled = !parts.every(p => p.obj); });
+    all.forEach(b => { b.disabled = false; });
     draw();
-  });
-  return el('div', { className: 'controls', role: 'group', 'aria-label': 'Move the model' },
-    el('div', { className: 'sliders' }, ...rows), el('div', { className: 'poses' }, ...buttons));
+  }, { once: true });
+  return el('div', { className: 'controls' },
+    sliders.length ? el('div', { className: 'sliders' }, ...sliders) : null,
+    rows.length ? el('div', { className: 'rows' }, ...rows) : null);
 }
 const source = s => /^https?:\/\/\S+$/.test(s) ? el('a', { href: s }, s) : s;
 const list = (title, items, fn = x => x) => items?.length
