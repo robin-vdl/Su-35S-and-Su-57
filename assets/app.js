@@ -68,10 +68,10 @@ function show(m, focus) {
 try {
   const r = await fetch('catalog.json', { cache: 'no-cache' });
   if (!r.ok) throw new Error(r.status);
-  const { categories, models } = await r.json();
-  for (const [id, label] of Object.entries(categories)) {
-    const own = models.filter(m => m.category === id);
-    if (own.length) index.append(el('h2', {}, label), el('ul', {}, ...own.map(m => el('li', {}, el('a', { href: '#' + m.id }, m.name)))));
+  const { aircraft, types, models } = await r.json();
+  for (const [id, label] of Object.entries(aircraft)) {
+    const own = models.filter(m => m.aircraft === id);
+    if (own.length) index.append(el('h2', {}, label), el('ul', {}, ...own.map(m => el('li', {}, el('a', { href: '#' + m.id }, m.name, el('span', {}, types[m.type]))))));
   }
   const newest = [...models].sort((a, b) => b.updated.localeCompare(a.updated))[0];
   const route = focus => {

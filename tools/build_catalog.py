@@ -3,12 +3,12 @@
 
 Run from anywhere after adding or changing a model:  python3 tools/build_catalog.py
 Folder layout:
-  models/<category>/<model>/model.json      name, summary, updated (YYYY-MM-DD); optional:
+  models/<aircraft>/<type>/<model>/model.json      name, summary, updated (YYYY-MM-DD); optional:
                                             made_with, dimensions {label: value}, estimates [], sources []
-  models/<category>/<model>/preview.glb     light version for the browser
-  models/<category>/<model>/files/          full files (.blend, .step, .stl ...)
-  models/<category>/<model>/images/         pictures; the first by name is the cover
-  models/<category>/<model>/videos/         .mp4 or .webm
+  models/<aircraft>/<type>/<model>/preview.glb     light version for the browser
+  models/<aircraft>/<type>/<model>/files/          full files (.blend, .step, .stl ...)
+  models/<aircraft>/<type>/<model>/images/         pictures; the first by name is the cover
+  models/<aircraft>/<type>/<model>/videos/         .mp4 or .webm
 """
 import datetime, json, re, sys
 from pathlib import Path
@@ -73,48 +73,57 @@ def size_text(b):
     return f"{b / MB:.1f} MB" if b >= MB / 10 else f"{max(1, round(b / 1024))} KB"
 
 
-categories = json.loads((ROOT / "categories.json").read_text("utf-8"))
-models, seen = [], {}
-for cat_dir in sorted(p for p in (ROOT / "models").iterdir() if p.is_dir()):
-    if cat_dir.name not in categories:
-        errors.append(f"models/{cat_dir.name}: not listed in categories.json")
+groups = json.loads((ROOT / "categories.json").read_text("utf-8"))
+aircraft, types = groups["aircraft"], groups["types"]
+folders = []
+for a_dir in sorted(p for p in (ROOT / "models").iterdir() if p.is_dir()):
+    if a_dir.name not in aircraft:
+        errors.append(f"models/{a_dir.name}: not an aircraft in categories.json")
         continue
-    for d in sorted(p for p in cat_dir.iterdir() if p.is_dir()):
-        rel = d.relative_to(ROOT).as_posix()
-        if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", d.name):
-            errors.append(f"{rel}: folder names use lower-case letters, digits and single hyphens")
-        if d.name in seen:
-            errors.append(f"{rel}: same folder name as {seen[d.name]}")
-        seen[d.name] = rel
-        try:
-            info = json.loads((d / "model.json").read_text("utf-8"))
-        except FileNotFoundError:
-            errors.append(f"{rel}: model.json is missing"); continue
-        except json.JSONDecodeError as x:
-            errors.append(f"{rel}/model.json: {x}"); continue
-        missing = [k for k in ("name", "summary", "updated") if not info.get(k)]
-        if missing:
-            errors.append(f"{rel}/model.json: missing {', '.join(missing)}"); continue
-        try:
-            datetime.date.fromisoformat(info["updated"])
-        except ValueError:
-            errors.append(f"{rel}/model.json: updated must be YYYY-MM-DD")
-        m = {"id": d.name, "category": cat_dir.name, "folder": rel}
-        m.update({k: info[k] for k in ("name", "summary", "updated", "made_with", "dimensions",
-                                      "estimates", "sources") if info.get(k)})
-        glb = d / "preview.glb"
-        if glb.exists():
-            m["preview"] = web_entry(glb, 25)
-        else:
-            errors.append(f"{rel}: preview.glb is missing")
-        m["images"] = [web_entry(p, 5) for p in files_in(d / "images", IMAGES)]
-        m["videos"] = [web_entry(p, 50) for p in files_in(d / "videos", VIDEOS)]
-        m["files"] = [entry(p) for p in files_in(d / "files")]
-        if not m["images"]:
-            warnings.append(f"{rel}: no images")
-        if not m["files"]:
-            warnings.append(f"{rel}: no full file in files/")
-        models.append(m)
+    for t_dir in sorted(p for p in a_dir.iterdir() if p.is_dir()):
+        if t_dir.name not in types:
+            errors.append(f"models/{a_dir.name}/{t_dir.name}: not a type in categories.json. "
+                          "Models go in models/<aircraft>/<type>/<model>/")
+            continue
+        folders += [(a_dir.name, t_dir.name, d) for d in sorted(t_dir.iterdir()) if d.is_dir()]
+
+models, seen = [], {}
+for craft, kind, d in folders:
+    rel = d.relative_to(ROOT).as_posix()
+    if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", d.name):
+        errors.append(f"{rel}: folder names use lower-case letters, digits and single hyphens")
+    if d.name in seen:
+        errors.append(f"{rel}: same folder name as {seen[d.name]}")
+    seen[d.name] = rel
+    try:
+        info = json.loads((d / "model.json").read_text("utf-8"))
+    except FileNotFoundError:
+        errors.append(f"{rel}: model.json is missing"); continue
+    except json.JSONDecodeError as x:
+        errors.append(f"{rel}/model.json: {x}"); continue
+    missing = [k for k in ("name", "summary", "updated") if not info.get(k)]
+    if missing:
+        errors.append(f"{rel}/model.json: missing {', '.join(missing)}"); continue
+    try:
+        datetime.date.fromisoformat(info["updated"])
+    except ValueError:
+        errors.append(f"{rel}/model.json: updated must be YYYY-MM-DD")
+    m = {"id": d.name, "aircraft": craft, "type": kind, "folder": rel}
+    m.update({k: info[k] for k in ("name", "summary", "updated", "made_with", "dimensions",
+                                  "estimates", "sources") if info.get(k)})
+    glb = d / "preview.glb"
+    if glb.exists():
+        m["preview"] = web_entry(glb, 25)
+    else:
+        errors.append(f"{rel}: preview.glb is missing")
+    m["images"] = [web_entry(p, 5) for p in files_in(d / "images", IMAGES)]
+    m["videos"] = [web_entry(p, 50) for p in files_in(d / "videos", VIDEOS)]
+    m["files"] = [entry(p) for p in files_in(d / "files")]
+    if not m["images"]:
+        warnings.append(f"{rel}: no images")
+    if not m["files"]:
+        warnings.append(f"{rel}: no full file in files/")
+    models.append(m)
 
 for w in warnings:
     print("warning:", w)
@@ -123,10 +132,10 @@ if errors:
         print("ERROR:", e)
     sys.exit("Nothing written. Fix the errors above and run again.")
 
-order = list(categories)
-models.sort(key=lambda m: (order.index(m["category"]), m["name"].lower()))
+a_order, t_order = list(aircraft), list(types)
+models.sort(key=lambda m: (a_order.index(m["aircraft"]), t_order.index(m["type"]), m["name"].lower()))
 (ROOT / "catalog.json").write_text(
-    json.dumps({"categories": categories, "models": models}, indent=1, ensure_ascii=False) + "\n", "utf-8")
+    json.dumps({"aircraft": aircraft, "types": types, "models": models}, indent=1, ensure_ascii=False) + "\n", "utf-8")
 
 for m in models:
     d = ROOT / m["folder"]
@@ -145,11 +154,11 @@ for m in models:
     L += [f"Updated {m['updated']}" + (f", made with {m['made_with']}" if m.get("made_with") else "") + "."]
     (d / "README.md").write_text("\n".join(L) + "\n", "utf-8")
 
-L = ["# 3D models", "", "Radars, sensors and weapons in 3D. Each folder has the full file, a light preview, images and any videos.", ""]
-for c, label in categories.items():
-    rows = [m for m in models if m["category"] == c]
+L = ["# 3D models", "", "Radars, sensors and weapons in 3D, sorted by aircraft. Each folder has the full file, a light preview, images and any videos.", ""]
+for c, label in aircraft.items():
+    rows = [m for m in models if m["aircraft"] == c]
     if rows:
-        L += [f"## {label}", ""] + [f"- [{m['name']}]({m['folder']}): {m['summary']}" for m in rows] + [""]
+        L += [f"## {label}", ""] + [f"- [{m['name']}]({m['folder']}), {types[m['type']].lower()}: {m['summary']}" for m in rows] + [""]
 if not models:
     L += ["No models have been added yet.", ""]
 L += ["This page, `catalog.json` and the model pages are written by `tools/build_catalog.py`. "

@@ -4,7 +4,11 @@ This repository holds 3D models and the gallery website that shows them. GitHub 
 
 ## Adding or changing a model
 
-1. Use `models/<category>/<model>/`. The categories are in `categories.json`: `radars`, `infrared-targeting`, `weapons`, `other`. Use a short lower-case name with hyphens, such as `irbis-e`. If the model already has a folder, update it instead of making a second one.
+1. Use `models/<aircraft>/<type>/<model>/`, for example `models/su-35s/radars/irbis-e/`. Both lists are in `categories.json`:
+   - Aircraft: `su-35s`, `su-57`, `shared` (used on both, so it isn't stored twice), `other`. For a new aircraft, add it to the list.
+   - Type: `radars`, `infrared-targeting`, `weapons`, `other`.
+
+   Name the model folder in lower case with hyphens. If the model already has a folder, update it instead of making a second one.
 2. Put these in the folder:
    - `model.json`: `name`, `summary` (one or two plain sentences) and `updated` (YYYY-MM-DD). Optional: `made_with`, `dimensions` (label to value), `estimates` (list of what isn't confirmed), `sources` (list).
    - `preview.glb`: a light version for the browser, ideally under 25 MB. Don't use Draco compression.

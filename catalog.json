@@ -1,8 +1,14 @@
 {
- "categories": {
-  "radars": "Radars",
+ "aircraft": {
+  "su-35s": "Su-35S",
+  "su-57": "Su-57",
+  "shared": "Used on both",
+  "other": "Other"
+ },
+ "types": {
+  "radars": "Radar",
   "infrared-targeting": "Infrared and targeting",
-  "weapons": "Weapons",
+  "weapons": "Weapon",
   "other": "Other"
  },
  "models": []
