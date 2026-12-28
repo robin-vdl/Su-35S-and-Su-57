@@ -2,6 +2,10 @@
 
 This repository holds 3D models and the gallery website that shows them. GitHub Pages serves it from the `main` branch.
 
+## Before and after modeling
+
+Read `LESSONS.md` before making or changing a model. When the model is finished, update it as that file describes and push it together with the model.
+
 ## Adding or changing a model
 
 1. Use `models/<aircraft>/<type>/<model>/`, for example `models/su-35s/radars/irbis-e/`. Both lists are in `categories.json`:
