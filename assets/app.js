@@ -1,3 +1,7 @@
+import './model-viewer.min.js';
+const Viewer = customElements.get('model-viewer');
+Viewer.meshoptDecoderLocation = new URL('meshopt_decoder.js', import.meta.url).href;
+
 const main = document.getElementById('main'), index = document.getElementById('index');
 
 function el(tag, props = {}, ...kids) {
@@ -23,18 +27,77 @@ function stage(m) {
   const set = { src: url(m.preview.path), alt: `3D model of ${m.name}`, 'camera-controls': '', 'touch-action': 'pan-y',
     'shadow-intensity': '0.9', 'shadow-softness': '0.8', 'tone-mapping': 'neutral', 'environment-image': 'neutral', 'interaction-prompt': 'none' };
   for (const [k, x] of Object.entries(set)) v.setAttribute(k, x);
+  if (m.view) v.setAttribute('camera-orbit', m.view);
   if (m.images[0]) v.setAttribute('poster', url(m.images[0].path));
   v.addEventListener('error', () => {
     if (!box.querySelector('.failed')) box.append(el('p', { className: 'failed' }, 'The 3D preview didn\u2019t load. Reload the page, or download the file below.'));
   });
-  box.append(v);
+  const view = el('div', { className: 'view' }, v);
+  box.append(view);
+  if (m.controls) box.append(controls(m, v));
   if (box.requestFullscreen) {
     const b = el('button', { type: 'button' }, 'Full screen');
     b.onclick = () => document.fullscreenElement ? document.exitFullscreen() : box.requestFullscreen();
     box.addEventListener('fullscreenchange', () => { b.textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen'; });
-    box.append(b);
+    view.append(b);
   }
   return box;
+}
+
+// Sliders that turn named parts of the model. model-viewer has no public way to move a part,
+// so this uses its internal scene. The library is kept in assets/, so that can't change by itself.
+function controls(m, v) {
+  const sceneOf = () => v[Object.getOwnPropertySymbols(v).find(s => s.description === 'scene')];
+  const parts = m.controls.map(c => ({ ...c, value: 0 }));
+  let frame = 0;
+  const apply = p => {
+    p.input.value = p.value;
+    const text = `${Math.round(p.value)}\u00b0`;
+    p.out.textContent = text;
+    p.input.setAttribute('aria-valuetext', text);
+    if (!p.obj) return;
+    p.obj.quaternion.copy(p.rest);
+    p.obj['rotate' + p.axis.toUpperCase()](p.value * Math.PI / 180);
+  };
+  const draw = () => { const s = sceneOf(); if (s) { s.updateMatrixWorld(true); s.queueRender(); } };
+  const moveTo = target => {
+    cancelAnimationFrame(frame);
+    const from = parts.map(p => p.value), to = parts.map(p => target[p.id] ?? 0);
+    const ms = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 900, t0 = performance.now();
+    const step = now => {
+      const t = ms ? Math.min(1, Math.max(0, (now - t0) / ms)) : 1, k = t * t * (3 - 2 * t);
+      parts.forEach((p, i) => { p.value = from[i] + (to[i] - from[i]) * k; apply(p); });
+      draw();
+      if (t < 1) frame = requestAnimationFrame(step);
+    };
+    frame = requestAnimationFrame(step);
+  };
+  const rows = parts.map(p => {
+    p.input = el('input', { type: 'range', min: p.min, max: p.max, step: 1, disabled: true });
+    p.out = el('output', {});
+    p.input.addEventListener('input', () => { cancelAnimationFrame(frame); p.value = +p.input.value; apply(p); draw(); });
+    apply(p);
+    return el('label', {}, el('span', {}, p.label), p.input, p.out);
+  });
+  const buttons = [{ label: 'Forward', at: {} }, ...(m.poses || [])].map(q => {
+    const b = el('button', { type: 'button', disabled: true }, q.label);
+    b.onclick = () => moveTo(q.at);
+    return b;
+  });
+  v.addEventListener('load', () => {
+    const scene = sceneOf();
+    for (const p of parts) {
+      p.obj = scene?.getObjectByName(p.node);
+      if (!p.obj) { console.error('No part called', p.node); continue; }
+      p.rest = p.obj.quaternion.clone();
+      p.input.disabled = false;
+      apply(p);
+    }
+    buttons.forEach(b => { b.disabled = !parts.every(p => p.obj); });
+    draw();
+  });
+  return el('div', { className: 'controls', role: 'group', 'aria-label': 'Move the model' },
+    el('div', { className: 'sliders' }, ...rows), el('div', { className: 'poses' }, ...buttons));
 }
 const source = s => /^https?:\/\/\S+$/.test(s) ? el('a', { href: s }, s) : s;
 const list = (title, items, fn = x => x) => items?.length

@@ -1,0 +1,60 @@
+{
+  "name": "Irbis-E",
+  "summary": "The Su-35S nose radar: a passive phased array on a moving mount. Use the sliders to roll the mount and swivel the antenna.",
+  "updated": "2026-12-28",
+  "made_with": "Blender 5.3",
+  "view": "48deg 77deg auto",
+  "controls": [
+    {
+      "id": "roll",
+      "label": "Roll",
+      "node": "CTRL_roll",
+      "axis": "x",
+      "min": -180,
+      "max": 180
+    },
+    {
+      "id": "swivel",
+      "label": "Swivel",
+      "node": "CTRL_swivel",
+      "axis": "y",
+      "min": -60,
+      "max": 60
+    }
+  ],
+  "poses": [
+    {
+      "label": "Left",
+      "at": {
+        "swivel": 60
+      }
+    },
+    {
+      "label": "Right",
+      "at": {
+        "swivel": -60
+      }
+    },
+    {
+      "label": "Up",
+      "at": {
+        "roll": 90,
+        "swivel": 60
+      }
+    },
+    {
+      "label": "Down",
+      "at": {
+        "roll": 90,
+        "swivel": -60
+      }
+    }
+  ],
+  "dimensions": {
+    "Antenna, outside the rim": "930 mm",
+    "Length, mount plate to antenna face": "777 mm",
+    "Full height": "973 mm",
+    "Roll in this model": "180° each way",
+    "Swivel in this model": "60° each way"
+  }
+}

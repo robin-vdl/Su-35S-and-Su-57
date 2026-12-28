@@ -11,5 +11,95 @@
   "weapons": "Weapon",
   "other": "Other"
  },
- "models": []
+ "models": [
+  {
+   "id": "irbis-e",
+   "aircraft": "su-35s",
+   "type": "radars",
+   "folder": "models/su-35s/radars/irbis-e",
+   "name": "Irbis-E",
+   "summary": "The Su-35S nose radar: a passive phased array on a moving mount. Use the sliders to roll the mount and swivel the antenna.",
+   "updated": "2026-12-28",
+   "made_with": "Blender 5.3",
+   "dimensions": {
+    "Antenna, outside the rim": "930 mm",
+    "Length, mount plate to antenna face": "777 mm",
+    "Full height": "973 mm",
+    "Roll in this model": "180° each way",
+    "Swivel in this model": "60° each way"
+   },
+   "controls": [
+    {
+     "id": "roll",
+     "label": "Roll",
+     "node": "CTRL_roll",
+     "axis": "x",
+     "min": -180,
+     "max": 180
+    },
+    {
+     "id": "swivel",
+     "label": "Swivel",
+     "node": "CTRL_swivel",
+     "axis": "y",
+     "min": -60,
+     "max": 60
+    }
+   ],
+   "poses": [
+    {
+     "label": "Left",
+     "at": {
+      "swivel": 60
+     }
+    },
+    {
+     "label": "Right",
+     "at": {
+      "swivel": -60
+     }
+    },
+    {
+     "label": "Up",
+     "at": {
+      "roll": 90,
+      "swivel": 60
+     }
+    },
+    {
+     "label": "Down",
+     "at": {
+      "roll": 90,
+      "swivel": -60
+     }
+    }
+   ],
+   "view": "48deg 77deg auto",
+   "preview": {
+    "path": "models/su-35s/radars/irbis-e/preview.glb",
+    "name": "preview.glb",
+    "bytes": 10760868
+   },
+   "images": [
+    {
+     "path": "models/su-35s/radars/irbis-e/images/01-front.jpg",
+     "name": "01-front.jpg",
+     "bytes": 408474
+    },
+    {
+     "path": "models/su-35s/radars/irbis-e/images/02-port-side.jpg",
+     "name": "02-port-side.jpg",
+     "bytes": 324970
+    }
+   ],
+   "videos": [],
+   "files": [
+    {
+     "path": "models/su-35s/radars/irbis-e/files/Irbis-E_radar.blend",
+     "name": "Irbis-E_radar.blend",
+     "bytes": 25016022
+    }
+   ]
+  }
+ ]
 }

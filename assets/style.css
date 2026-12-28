@@ -18,9 +18,20 @@ nav a span{display:block;font-size:.9375rem;font-weight:400;color:var(--soft)}
 nav a[aria-current] span{color:var(--ink)}
 nav a:hover{background:#cad5dc}
 nav a[aria-current]{background:var(--primer)}
-.stage{position:relative;height:min(72vh,46rem);min-height:22rem;background:radial-gradient(ellipse 75% 70% at 50% 45%,var(--stage-hi),var(--stage-lo))}
+.stage{display:flex;flex-direction:column;background:var(--sky)}
+.view{position:relative;flex:1 1 auto;height:min(72vh,46rem);min-height:19rem;background:radial-gradient(ellipse 75% 70% at 50% 45%,var(--stage-hi),var(--stage-lo))}
 model-viewer{width:100%;height:100%;background:transparent;--poster-color:transparent;--progress-bar-color:var(--ink)}
-.stage button{position:absolute;right:1rem;bottom:1rem;font:600 .9375rem/1 Archivo,sans-serif;color:var(--ink);background:var(--stage-hi);border:1px solid var(--soft);padding:.8rem 1rem;cursor:pointer}
+.stage:fullscreen .view{height:0}
+.view button{position:absolute;right:1rem;bottom:1rem}
+.controls{display:flex;flex-wrap:wrap;gap:1rem 2.5rem;align-items:center;padding:1rem 2.5rem;background:var(--stage-hi)}
+.sliders{flex:1 1 22rem;display:grid;gap:.25rem}
+.sliders label{display:grid;grid-template-columns:5.5rem minmax(0,1fr) 3.5rem;align-items:center;gap:.75rem;min-height:2.25rem}
+.sliders span{font-weight:600}
+output{text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:1.75rem;margin:0;accent-color:var(--ink);cursor:pointer}
+.poses{display:flex;flex-wrap:wrap;gap:.4rem}
+.stage button:disabled{opacity:.5;cursor:default}
+.stage button{font:600 .9375rem/1 Archivo,sans-serif;color:var(--ink);background:var(--stage-hi);border:1px solid var(--soft);padding:.8rem 1rem;cursor:pointer}
 .stage button:hover{background:#fff}
 .failed{position:absolute;inset:auto 0 45%;text-align:center;margin:0;padding:0 1rem}
 .about{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(15rem,1fr);gap:2rem 4rem;padding:2rem 2.5rem 0}
@@ -47,7 +58,8 @@ main{padding-bottom:4rem;min-width:0}
  nav h1{margin-bottom:.9rem;padding:0 1.1rem}
  nav h2{padding:0 1.1rem;margin-top:.8rem}
  nav a{padding:.65rem 1.1rem}
- .stage{height:62vh;min-height:19rem}
+ .view{height:56vh}
+ .controls{padding:.9rem 1.1rem}
  .about{grid-template-columns:minmax(0,1fr);padding:1.5rem 1.1rem 0}
  section{padding:2rem 1.1rem 0}
  .empty{padding:2rem 1.1rem}

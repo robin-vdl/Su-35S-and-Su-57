@@ -4,13 +4,14 @@
 Run from anywhere after adding or changing a model:  python3 tools/build_catalog.py
 Folder layout:
   models/<aircraft>/<type>/<model>/model.json      name, summary, updated (YYYY-MM-DD); optional:
-                                            made_with, dimensions {label: value}, estimates [], sources []
+                                            made_with, dimensions {label: value}, estimates [], sources [],
+                                            controls [], poses [] and view (see CLAUDE.md)
   models/<aircraft>/<type>/<model>/preview.glb     light version for the browser
   models/<aircraft>/<type>/<model>/files/          full files (.blend, .step, .stl ...)
   models/<aircraft>/<type>/<model>/images/         pictures; the first by name is the cover
   models/<aircraft>/<type>/<model>/videos/         .mp4 or .webm
 """
-import datetime, json, re, sys
+import datetime, json, re, struct, sys
 from pathlib import Path
 from urllib.parse import quote
 
@@ -69,6 +70,30 @@ def web_entry(p, limit):
     return e
 
 
+def check_controls(rel, m, glb):
+    """Every slider must point at a named part that exists in the preview."""
+    if not m.get("controls"):
+        return
+    data = glb.read_bytes()
+    gltf = json.loads(data[20:20 + struct.unpack("<I", data[12:16])[0]])
+    names = {n.get("name") for n in gltf.get("nodes", [])}
+    ids = {}
+    for c in m["controls"]:
+        gone = [k for k in ("id", "label", "node", "axis", "min", "max") if k not in c]
+        if gone:
+            errors.append(f"{rel}: a control is missing {', '.join(gone)}")
+            continue
+        if c["node"] not in names:
+            errors.append(f"{rel}: preview.glb has no part called {c['node']}")
+        if c["axis"] not in ("x", "y", "z") or not c["min"] <= 0 <= c["max"]:
+            errors.append(f"{rel}: control {c['id']} needs axis x, y or z and a range that includes 0")
+        ids[c["id"]] = c
+    for p in m.get("poses", []):
+        for k, v in p["at"].items():
+            if k not in ids or not ids[k]["min"] <= v <= ids[k]["max"]:
+                errors.append(f"{rel}: pose {p['label']} asks for {k} {v}, which no slider allows")
+
+
 def size_text(b):
     return f"{b / MB:.1f} MB" if b >= MB / 10 else f"{max(1, round(b / 1024))} KB"
 
@@ -110,10 +135,11 @@ for craft, kind, d in folders:
         errors.append(f"{rel}/model.json: updated must be YYYY-MM-DD")
     m = {"id": d.name, "aircraft": craft, "type": kind, "folder": rel}
     m.update({k: info[k] for k in ("name", "summary", "updated", "made_with", "dimensions",
-                                  "estimates", "sources") if info.get(k)})
+                                  "estimates", "sources", "controls", "poses", "view") if info.get(k)})
     glb = d / "preview.glb"
     if glb.exists():
         m["preview"] = web_entry(glb, 25)
+        check_controls(rel, m, glb)
     else:
         errors.append(f"{rel}: preview.glb is missing")
     m["images"] = [web_entry(p, 5) for p in files_in(d / "images", IMAGES)]
