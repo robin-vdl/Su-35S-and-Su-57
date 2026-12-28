@@ -1,0 +1,158 @@
+#!/usr/bin/env python3
+"""Check every model folder, then rebuild catalog.json, each model's README and the main README.
+
+Run from anywhere after adding or changing a model:  python3 tools/build_catalog.py
+Folder layout:
+  models/<category>/<model>/model.json      name, summary, updated (YYYY-MM-DD); optional:
+                                            made_with, dimensions {label: value}, estimates [], sources []
+  models/<category>/<model>/preview.glb     light version for the browser
+  models/<category>/<model>/files/          full files (.blend, .step, .stl ...)
+  models/<category>/<model>/images/         pictures; the first by name is the cover
+  models/<category>/<model>/videos/         .mp4 or .webm
+"""
+import datetime, json, re, sys
+from pathlib import Path
+from urllib.parse import quote
+
+ROOT = Path(__file__).resolve().parent.parent
+MB = 1024 * 1024
+IMAGES = {".png", ".jpg", ".jpeg", ".webp"}
+VIDEOS = {".mp4", ".webm"}
+errors, warnings = [], []
+
+
+def lfs_size(p):
+    """Size of the real file if p is a Git LFS pointer, else None."""
+    if p.stat().st_size < 1024:
+        t = p.read_bytes()
+        if t.startswith(b"version https://git-lfs"):
+            return int(re.search(rb"size (\d+)", t).group(1))
+    return None
+
+
+def lfs_tracked(p):
+    ga = ROOT / ".gitattributes"
+    rel = p.relative_to(ROOT).as_posix()
+    if not ga.exists():
+        return False
+    return any(l.split()[0].lstrip("/") == rel and "filter=lfs" in l
+               for l in ga.read_text().splitlines() if l.strip() and l[0] != "#")
+
+
+def files_in(folder, kinds=None):
+    if not folder.is_dir():
+        return []
+    return sorted((p for p in folder.iterdir()
+                   if p.is_file() and not p.name.startswith(".")
+                   and (kinds is None or p.suffix.lower() in kinds)), key=lambda p: p.name.lower())
+
+
+def entry(p):
+    size = lfs_size(p)
+    lfs = size is not None or lfs_tracked(p)
+    size = size or p.stat().st_size
+    rel = p.relative_to(ROOT).as_posix()
+    if size > 100 * MB and not lfs:
+        errors.append(f"{rel}: over 100 MB, GitHub will refuse it. Track this exact path with Git LFS.")
+    e = {"path": rel, "name": p.name, "bytes": size}
+    if lfs:
+        e["lfs"] = True
+    return e
+
+
+def web_entry(p, limit):
+    e = entry(p)
+    if e.get("lfs"):
+        errors.append(f"{e['path']}: shown on the website, so it can't be in Git LFS. Make it smaller.")
+    elif e["bytes"] > limit * MB:
+        warnings.append(f"{e['path']}: {e['bytes'] / MB:.0f} MB will load slowly, aim for under {limit} MB.")
+    return e
+
+
+def size_text(b):
+    return f"{b / MB:.1f} MB" if b >= MB / 10 else f"{max(1, round(b / 1024))} KB"
+
+
+categories = json.loads((ROOT / "categories.json").read_text("utf-8"))
+models, seen = [], {}
+for cat_dir in sorted(p for p in (ROOT / "models").iterdir() if p.is_dir()):
+    if cat_dir.name not in categories:
+        errors.append(f"models/{cat_dir.name}: not listed in categories.json")
+        continue
+    for d in sorted(p for p in cat_dir.iterdir() if p.is_dir()):
+        rel = d.relative_to(ROOT).as_posix()
+        if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", d.name):
+            errors.append(f"{rel}: folder names use lower-case letters, digits and single hyphens")
+        if d.name in seen:
+            errors.append(f"{rel}: same folder name as {seen[d.name]}")
+        seen[d.name] = rel
+        try:
+            info = json.loads((d / "model.json").read_text("utf-8"))
+        except FileNotFoundError:
+            errors.append(f"{rel}: model.json is missing"); continue
+        except json.JSONDecodeError as x:
+            errors.append(f"{rel}/model.json: {x}"); continue
+        missing = [k for k in ("name", "summary", "updated") if not info.get(k)]
+        if missing:
+            errors.append(f"{rel}/model.json: missing {', '.join(missing)}"); continue
+        try:
+            datetime.date.fromisoformat(info["updated"])
+        except ValueError:
+            errors.append(f"{rel}/model.json: updated must be YYYY-MM-DD")
+        m = {"id": d.name, "category": cat_dir.name, "folder": rel}
+        m.update({k: info[k] for k in ("name", "summary", "updated", "made_with", "dimensions",
+                                      "estimates", "sources") if info.get(k)})
+        glb = d / "preview.glb"
+        if glb.exists():
+            m["preview"] = web_entry(glb, 25)
+        else:
+            errors.append(f"{rel}: preview.glb is missing")
+        m["images"] = [web_entry(p, 5) for p in files_in(d / "images", IMAGES)]
+        m["videos"] = [web_entry(p, 50) for p in files_in(d / "videos", VIDEOS)]
+        m["files"] = [entry(p) for p in files_in(d / "files")]
+        if not m["images"]:
+            warnings.append(f"{rel}: no images")
+        if not m["files"]:
+            warnings.append(f"{rel}: no full file in files/")
+        models.append(m)
+
+for w in warnings:
+    print("warning:", w)
+if errors:
+    for e in errors:
+        print("ERROR:", e)
+    sys.exit("Nothing written. Fix the errors above and run again.")
+
+order = list(categories)
+models.sort(key=lambda m: (order.index(m["category"]), m["name"].lower()))
+(ROOT / "catalog.json").write_text(
+    json.dumps({"categories": categories, "models": models}, indent=1, ensure_ascii=False) + "\n", "utf-8")
+
+for m in models:
+    d = ROOT / m["folder"]
+    link = lambda e: quote(e["path"][len(m["folder"]) + 1:])
+    L = [f"# {m['name']}", "", m["summary"], ""]
+    if m["images"]:
+        L += [f"![{m['name']}]({link(m['images'][0])})", ""]
+    L += ["## Files", ""] + [f"- [{e['name']}]({link(e)}), {size_text(e['bytes'])}" for e in m["files"]]
+    L += [f"- [preview.glb]({link(m['preview'])}), {size_text(m['preview']['bytes'])}, light version for the browser", ""]
+    if m.get("dimensions"):
+        L += ["## Dimensions", ""] + [f"- {k}: {v}" for k, v in m["dimensions"].items()] + [""]
+    if m.get("estimates"):
+        L += ["## Estimated, not confirmed", ""] + [f"- {x}" for x in m["estimates"]] + [""]
+    if m.get("sources"):
+        L += ["## Sources", ""] + [f"- {x}" for x in m["sources"]] + [""]
+    L += [f"Updated {m['updated']}" + (f", made with {m['made_with']}" if m.get("made_with") else "") + "."]
+    (d / "README.md").write_text("\n".join(L) + "\n", "utf-8")
+
+L = ["# 3D models", "", "Radars, sensors and weapons in 3D. Each folder has the full file, a light preview, images and any videos.", ""]
+for c, label in categories.items():
+    rows = [m for m in models if m["category"] == c]
+    if rows:
+        L += [f"## {label}", ""] + [f"- [{m['name']}]({m['folder']}): {m['summary']}" for m in rows] + [""]
+if not models:
+    L += ["No models have been added yet.", ""]
+L += ["This page, `catalog.json` and the model pages are written by `tools/build_catalog.py`. "
+      "Edit each model's `model.json` instead."]
+(ROOT / "README.md").write_text("\n".join(L) + "\n", "utf-8")
+print(f"OK: {len(models)} model(s) in the catalog.")

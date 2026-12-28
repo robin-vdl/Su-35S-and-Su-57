@@ -1,0 +1,9 @@
+{
+ "categories": {
+  "radars": "Radars",
+  "infrared-targeting": "Infrared and targeting",
+  "weapons": "Weapons",
+  "other": "Other"
+ },
+ "models": []
+}
