@@ -25,17 +25,23 @@
     "Antenna, outside the rim": "930 mm",
     "Length, mount plate to antenna face": "777 mm",
     "Full height": "973 mm",
-    "Roll in this model": "180° each way",
+    "Roll in this model": "120° each way",
     "Swivel in this model": "60° each way"
    },
+   "estimates": [
+    "The 120° roll limit follows Wikipedia, which gives 60° in azimuth and 120° on the second axis. It isn't confirmed by the manufacturer."
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Irbis-E"
+   ],
    "controls": [
     {
      "id": "roll",
      "label": "Roll",
      "node": "CTRL_roll",
      "axis": "x",
-     "min": -180,
-     "max": 180
+     "min": -120,
+     "max": 120
     },
     {
      "id": "swivel",
@@ -155,7 +161,7 @@
     {
      "path": "models/su-35s/radars/irbis-e/files/Irbis-E_radar.blend",
      "name": "Irbis-E_radar.blend",
-     "bytes": 25016022
+     "bytes": 25041035
     }
    ]
   },
