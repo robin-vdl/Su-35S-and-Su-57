@@ -13,9 +13,10 @@ How to keep it useful:
 
 - Find a photo of both end positions before modeling anything that folds or turns. The tail fins were first folded by guesswork, and it was wrong. (Kh-69)
 - A line in a photo can be a seam between two parts, not the edge of one. Check it in a second photo. The folded wings came out 180 mm wide instead of 243 mm because a seam was read as a gap. (Kh-69)
-- Check which unit each photo shows. Two units at shows had a hatch 34 mm apart, different bands and different lettering. (Kh-69)
+- Check which unit each photo shows. Two units at shows had a hatch 34 mm apart, different bands and different lettering. If each paint scheme belongs to its own unit, give each one its own markings and switch them together with the paint. (Kh-69)
 - List the sides with no photo at the start and ask for them. The underside, rear and nozzle had to be taken from other artists' renders and a related missile. (Kh-69)
-- Don't correct something measured in a blurred part of a photo. Write it down as uncertain. (Kh-69)
+- Don't correct something measured in a blurred part of a photo. Write it down as uncertain and look for another photo. The tail block looked 7 to 10 mm too narrow, but three other photos showed it was right. (Kh-69)
+- When a review stalls, search for new photos. The wrong tail end and paint pattern got through two review rounds, and new photos showed them. (Kh-69)
 
 ## Order of work
 

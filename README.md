@@ -8,6 +8,6 @@ Radars, sensors and weapons in 3D, sorted by aircraft. Each folder has the full 
 
 ## Su-57
 
-- [Kh-69](models/su-57/weapons/kh-69), weapon: A display model of the Kh-69 cruise missile, as shown at Army-2022. Fold the wings and tail fins, and switch between the grey and camouflage paint.
+- [Kh-69](models/su-57/weapons/kh-69), weapon: A display model of the Kh-69 cruise missile. Grey is the missile shown at Army-2022. Camouflage is a second missile with its own markings, shown at Dubai and Aero India in 2025. The wings and tail fins fold.
 
 This page, `catalog.json` and the model pages are written by `tools/build_catalog.py`. Edit each model's `model.json` instead.
