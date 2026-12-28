@@ -90,6 +90,36 @@
      "path": "models/su-35s/radars/irbis-e/images/02-port-side.jpg",
      "name": "02-port-side.jpg",
      "bytes": 324970
+    },
+    {
+     "path": "models/su-35s/radars/irbis-e/images/03-rear.jpg",
+     "name": "03-rear.jpg",
+     "bytes": 189765
+    },
+    {
+     "path": "models/su-35s/radars/irbis-e/images/04-swivelled-left.jpg",
+     "name": "04-swivelled-left.jpg",
+     "bytes": 163540
+    },
+    {
+     "path": "models/su-35s/radars/irbis-e/images/05-looking-up.jpg",
+     "name": "05-looking-up.jpg",
+     "bytes": 185896
+    },
+    {
+     "path": "models/su-35s/radars/irbis-e/images/06-electronics.jpg",
+     "name": "06-electronics.jpg",
+     "bytes": 255597
+    },
+    {
+     "path": "models/su-35s/radars/irbis-e/images/07-array-close-up.jpg",
+     "name": "07-array-close-up.jpg",
+     "bytes": 364388
+    },
+    {
+     "path": "models/su-35s/radars/irbis-e/images/08-drive.jpg",
+     "name": "08-drive.jpg",
+     "bytes": 216003
     }
    ],
    "videos": [],
