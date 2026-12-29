@@ -11,7 +11,7 @@ Folder layout:
   models/<aircraft>/<type>/<model>/images/         pictures; the first by name is the cover
   models/<aircraft>/<type>/<model>/videos/         .mp4 or .webm
 """
-import datetime, json, re, struct, sys
+import datetime, hashlib, json, re, struct, sys
 from pathlib import Path
 from urllib.parse import quote
 
@@ -55,7 +55,7 @@ def entry(p):
     rel = p.relative_to(ROOT).as_posix()
     if size > 100 * MB and not lfs:
         errors.append(f"{rel}: over 100 MB, GitHub will refuse it. Track this exact path with Git LFS.")
-    e = {"path": rel, "name": p.name, "bytes": size}
+    e = {"path": rel, "name": p.name, "bytes": size, "v": hashlib.sha256(p.read_bytes()).hexdigest()[:10]}
     if lfs:
         e["lfs"] = True
     return e
@@ -219,6 +219,13 @@ a_order, t_order = list(aircraft), list(types)
 models.sort(key=lambda m: (a_order.index(m["aircraft"]), t_order.index(m["type"]), m["name"].lower()))
 (ROOT / "catalog.json").write_text(
     json.dumps({"aircraft": aircraft, "types": types, "models": models}, indent=1, ensure_ascii=False) + "\n", "utf-8")
+
+page = ROOT / "index.html"
+html = page.read_text("utf-8")
+for name in ("app.js", "style.css"):
+    mark = hashlib.sha256((ROOT / "assets" / name).read_bytes()).hexdigest()[:10]
+    html = re.sub(rf'assets/{re.escape(name)}\?v=\w+', f"assets/{name}?v={mark}", html)
+page.write_text(html, "utf-8")
 
 for m in models:
     d = ROOT / m["folder"]

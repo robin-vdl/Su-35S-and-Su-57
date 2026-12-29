@@ -1,5 +1,7 @@
 import './model-viewer.min.js';
 const Viewer = customElements.get('model-viewer');
+// Keep only the model on screen in memory. The default of five is too much for phones.
+Viewer.modelCacheSize = 0;
 Viewer.meshoptDecoderLocation = new URL('meshopt_decoder.js', import.meta.url).href;
 
 const main = document.getElementById('main'), index = document.getElementById('index');
@@ -11,6 +13,8 @@ function el(tag, props = {}, ...kids) {
   return n;
 }
 const url = p => p.split('/').map(encodeURIComponent).join('/');
+// The version is a fingerprint of the file, so a changed file is never taken from an old cache.
+const live = f => url(f.path) + (f.v ? `?v=${f.v}` : '');
 const size = b => b >= 104858 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB';
 const date = d => new Date(d + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 
@@ -19,16 +23,16 @@ const gh = location.hostname.match(/^([^.]+)\.github\.io$/);
 const seg = location.pathname.split('/').filter(s => s && !s.endsWith('.html'));
 const repo = gh && `https://github.com/${gh[1]}/${seg[0] || location.hostname}`;
 // Files in Git LFS aren't served by GitHub Pages, so those come from the repository itself.
-const fileUrl = f => f.lfs && repo ? `${repo}/raw/HEAD/${url(f.path)}` : url(f.path);
+const fileUrl = f => f.lfs && repo ? `${repo}/raw/HEAD/${url(f.path)}` : live(f);
 
 function stage(m) {
   const box = el('div', { className: 'stage' });
   const v = el('model-viewer', {});
-  const set = { src: url(m.preview.path), alt: `3D model of ${m.name}`, 'camera-controls': '', 'touch-action': 'pan-y',
+  const set = { src: live(m.preview), alt: `3D model of ${m.name}`, 'camera-controls': '', 'touch-action': 'pan-y',
     'shadow-intensity': '0.9', 'shadow-softness': '0.8', 'tone-mapping': 'neutral', 'environment-image': 'neutral', 'interaction-prompt': 'none' };
   for (const [k, x] of Object.entries(set)) v.setAttribute(k, x);
   if (m.view) v.setAttribute('camera-orbit', m.view);
-  if (m.images[0]) v.setAttribute('poster', url(m.images[0].path));
+  if (m.images[0]) v.setAttribute('poster', live(m.images[0]));
   v.addEventListener('error', () => {
     if (!box.querySelector('.failed')) box.append(el('p', { className: 'failed' }, 'The 3D preview didn\u2019t load. Reload the page, or download the file below.'));
   });
@@ -54,7 +58,16 @@ function controls(m, v) {
     ? { ...c, min: 0, max: 100, unit: '%', rest: c.rest ?? 0, value: c.rest ?? 0 }
     : { ...c, unit: '\u00b0', rest: 0, value: 0 });
   let frame = 0;
-  const draw = () => { const s = sceneOf(v); if (s) { s.updateMatrixWorld(true); s.queueRender(); } };
+  let shade = 0;
+  const draw = () => {
+    const s = sceneOf(v);
+    if (!s) return;
+    s.updateMatrixWorld(true);
+    s.queueRender();
+    // Redraw the shadow once the part has stopped, which is lighter on phones than every frame.
+    clearTimeout(shade);
+    shade = setTimeout(() => { s.queueShadowRender(); s.queueRender(); }, 120);
+  };
   const apply = p => {
     if (p.button) { p.set?.(p.value); return; }
     p.input.value = p.value;
@@ -150,7 +163,6 @@ function controls(m, v) {
       if (!o) return;
       o.visible = on;
       b.setAttribute('aria-pressed', on);
-      sceneOf(v).queueShadowRender?.();
       draw();
     });
     b.setAttribute('aria-pressed', 'true');
@@ -178,6 +190,7 @@ const list = (title, items, fn = x => x) => items?.length
 
 function show(m, focus) {
   document.title = `${m.name}, 3D model`;
+  main.querySelector('model-viewer')?.removeAttribute('src'); // frees the previous model right away
   const files = [...m.files, { ...m.preview, name: 'Light preview (.glb)' }];
   main.replaceChildren(...[
     stage(m),
@@ -189,9 +202,9 @@ function show(m, focus) {
           el('a', { href: fileUrl(f), download: f.path.split('/').pop() }, el('span', {}, f.name), el('span', {}, size(f.bytes)))))),
         repo ? el('a', { href: `${repo}/commits/HEAD/${url(m.folder)}` }, 'Earlier versions on GitHub') : null)),
     m.images.length ? el('section', {}, el('h3', {}, 'Images'), el('div', { className: 'shots' },
-      ...m.images.map((i, n) => el('a', { href: url(i.path) }, el('img', { src: url(i.path), alt: `${m.name}, image ${n + 1}`, loading: 'lazy' }))))) : null,
+      ...m.images.map((i, n) => el('a', { href: live(i) }, el('img', { src: live(i), alt: `${m.name}, image ${n + 1}`, loading: 'lazy' }))))) : null,
     m.videos.length ? el('section', {}, el('h3', {}, 'Videos'),
-      ...m.videos.map(x => el('video', { src: url(x.path), controls: true, preload: 'metadata', playsInline: true, 'aria-label': x.name }))) : null,
+      ...m.videos.map(x => el('video', { src: live(x), controls: true, preload: 'metadata', playsInline: true, 'aria-label': x.name }))) : null,
     m.dimensions ? el('section', {}, el('h3', {}, 'Dimensions'),
       el('dl', {}, ...Object.entries(m.dimensions).flatMap(([k, x]) => [el('dt', {}, k), el('dd', {}, String(x))]))) : null,
     list('Estimated, not confirmed', m.estimates),

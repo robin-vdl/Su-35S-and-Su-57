@@ -15,7 +15,7 @@ Read `LESSONS.md` before making or changing a model. When the model is finished,
    Name the model folder in lower case with hyphens. If the model already has a folder, update it instead of making a second one.
 2. Put these in the folder:
    - `model.json`: `name`, `summary` (one or two plain sentences) and `updated` (YYYY-MM-DD). Optional: `made_with`, `dimensions` (label to value), `estimates` (list of what isn't confirmed), `sources` (list).
-   - `preview.glb`: a light version for the browser, ideally under 25 MB. Don't use Draco compression; meshopt (`gltfpack -c -ce ext`) works. Procedural Blender materials don't export, so bake their colors first (vertex colors are fine). Textures unpack in graphics memory, about 85 MB for each 4096 x 4096 one, so keep them at 2048 or less except for the main body color.
+   - `preview.glb`: a light version for the browser, ideally under 25 MB. Don't use Draco compression; meshopt (`gltfpack -c -ce ext`) works. Procedural Blender materials don't export, so bake their colors first (vertex colors are fine). Textures unpack in graphics memory, about 85 MB for each 4096 x 4096 one, so keep them at 1024 or less except for the main body color, and aim for about 100 MB in all so phones can cope.
    - `files/`: the full files, such as `.blend`, `.step` or `.stl`. Pack textures into the `.blend`.
    - `images/`: renders. The first by name is the cover, so start names with `01-`, `02-`.
    - `videos/`: `.mp4` (H.264) or `.webm`, if there are any.
@@ -39,7 +39,7 @@ Read `LESSONS.md` before making or changing a model. When the model is finished,
    - `paints` are material variants in the GLB (`KHR_materials_variants`). List the one the file opens with first.
    - `switches` show and hide a named node.
    - With gltfpack, use `-kn` so named nodes survive.
-3. Run `python3 tools/build_catalog.py`. It checks everything, then rewrites `catalog.json` and the README files, so don't edit those by hand.
+3. Run `python3 tools/build_catalog.py`. It checks everything, then rewrites `catalog.json`, the README files and the version marks in `index.html`, so don't edit those by hand.
 4. Commit and push to `main`. The website updates by itself after a minute or two.
 
 When a model changes, replace its files under the same names and update the preview, images and `updated` date too. Git keeps the old versions, so don't add copies like `model-v2.blend`.

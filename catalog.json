@@ -106,62 +106,73 @@
    "preview": {
     "path": "models/su-35s/radars/irbis-e/preview.glb",
     "name": "preview.glb",
-    "bytes": 10760868
+    "bytes": 10760868,
+    "v": "1a44fa590d"
    },
    "images": [
     {
      "path": "models/su-35s/radars/irbis-e/images/01-front.jpg",
      "name": "01-front.jpg",
-     "bytes": 408474
+     "bytes": 408474,
+     "v": "d4a8fcb076"
     },
     {
      "path": "models/su-35s/radars/irbis-e/images/02-port-side.jpg",
      "name": "02-port-side.jpg",
-     "bytes": 324970
+     "bytes": 324970,
+     "v": "a325b3f57b"
     },
     {
      "path": "models/su-35s/radars/irbis-e/images/03-rear.jpg",
      "name": "03-rear.jpg",
-     "bytes": 189765
+     "bytes": 189765,
+     "v": "26c6697c4e"
     },
     {
      "path": "models/su-35s/radars/irbis-e/images/04-swivelled-left.jpg",
      "name": "04-swivelled-left.jpg",
-     "bytes": 163540
+     "bytes": 163540,
+     "v": "7fa9caae2c"
     },
     {
      "path": "models/su-35s/radars/irbis-e/images/05-looking-up.jpg",
      "name": "05-looking-up.jpg",
-     "bytes": 185896
+     "bytes": 185896,
+     "v": "ea81a7c578"
     },
     {
      "path": "models/su-35s/radars/irbis-e/images/06-electronics.jpg",
      "name": "06-electronics.jpg",
-     "bytes": 255597
+     "bytes": 255597,
+     "v": "2714e47ef0"
     },
     {
      "path": "models/su-35s/radars/irbis-e/images/07-array-close-up.jpg",
      "name": "07-array-close-up.jpg",
-     "bytes": 364388
+     "bytes": 364388,
+     "v": "d19054c923"
     },
     {
      "path": "models/su-35s/radars/irbis-e/images/08-drive.jpg",
      "name": "08-drive.jpg",
-     "bytes": 216003
+     "bytes": 216003,
+     "v": "b4613edb49"
     }
    ],
    "videos": [
     {
      "path": "models/su-35s/radars/irbis-e/videos/turntable.mp4",
      "name": "turntable.mp4",
-     "bytes": 3094773
+     "bytes": 3094773,
+     "v": "5bbb186514"
     }
    ],
    "files": [
     {
      "path": "models/su-35s/radars/irbis-e/files/Irbis-E_radar.blend",
      "name": "Irbis-E_radar.blend",
-     "bytes": 25041035
+     "bytes": 25041035,
+     "v": "0f89a93e5d"
     }
    ]
   },
@@ -236,62 +247,73 @@
    "preview": {
     "path": "models/su-57/infrared-targeting/101ks-v/preview.glb",
     "name": "preview.glb",
-    "bytes": 5408220
+    "bytes": 5408220,
+    "v": "ef07939b20"
    },
    "images": [
     {
      "path": "models/su-57/infrared-targeting/101ks-v/images/01-front.jpg",
      "name": "01-front.jpg",
-     "bytes": 162826
+     "bytes": 162826,
+     "v": "ba168118c9"
     },
     {
      "path": "models/su-57/infrared-targeting/101ks-v/images/02-dome.jpg",
      "name": "02-dome.jpg",
-     "bytes": 185841
+     "bytes": 185841,
+     "v": "624c1cd139"
     },
     {
      "path": "models/su-57/infrared-targeting/101ks-v/images/03-turned-back.jpg",
      "name": "03-turned-back.jpg",
-     "bytes": 146244
+     "bytes": 146244,
+     "v": "a6d6b5c8a9"
     },
     {
      "path": "models/su-57/infrared-targeting/101ks-v/images/04-half-way.jpg",
      "name": "04-half-way.jpg",
-     "bytes": 171194
+     "bytes": 171194,
+     "v": "98a3a06514"
     },
     {
      "path": "models/su-57/infrared-targeting/101ks-v/images/05-side.jpg",
      "name": "05-side.jpg",
-     "bytes": 140309
+     "bytes": 140309,
+     "v": "2871c2aaec"
     },
     {
      "path": "models/su-57/infrared-targeting/101ks-v/images/06-rear.jpg",
      "name": "06-rear.jpg",
-     "bytes": 167039
+     "bytes": 167039,
+     "v": "77fa175d0c"
     },
     {
      "path": "models/su-57/infrared-targeting/101ks-v/images/07-test-cap.jpg",
      "name": "07-test-cap.jpg",
-     "bytes": 203187
+     "bytes": 203187,
+     "v": "80fd5e7f41"
     },
     {
      "path": "models/su-57/infrared-targeting/101ks-v/images/08-gold-dome.jpg",
      "name": "08-gold-dome.jpg",
-     "bytes": 181239
+     "bytes": 181239,
+     "v": "f2fe40a3fa"
     }
    ],
    "videos": [
     {
      "path": "models/su-57/infrared-targeting/101ks-v/videos/rotation.mp4",
      "name": "rotation.mp4",
-     "bytes": 695386
+     "bytes": 695386,
+     "v": "1754770b32"
     }
    ],
    "files": [
     {
      "path": "models/su-57/infrared-targeting/101ks-v/files/101KS-V.blend",
      "name": "101KS-V.blend",
-     "bytes": 5416937
+     "bytes": 5416937,
+     "v": "755ce3be16"
     }
    ]
   },
@@ -396,43 +418,51 @@
    "preview": {
     "path": "models/su-57/weapons/kh-69/preview.glb",
     "name": "preview.glb",
-    "bytes": 12172572
+    "bytes": 12172572,
+    "v": "528ff37802"
    },
    "images": [
     {
      "path": "models/su-57/weapons/kh-69/images/01-grey.jpg",
      "name": "01-grey.jpg",
-     "bytes": 89374
+     "bytes": 89374,
+     "v": "0371fb2b1b"
     },
     {
      "path": "models/su-57/weapons/kh-69/images/02-camouflage.jpg",
      "name": "02-camouflage.jpg",
-     "bytes": 94536
+     "bytes": 94536,
+     "v": "f18b276ece"
     },
     {
      "path": "models/su-57/weapons/kh-69/images/03-folded.jpg",
      "name": "03-folded.jpg",
-     "bytes": 85581
+     "bytes": 85581,
+     "v": "51e19f4dc5"
     },
     {
      "path": "models/su-57/weapons/kh-69/images/04-rear.jpg",
      "name": "04-rear.jpg",
-     "bytes": 98855
+     "bytes": 98855,
+     "v": "4550cf916c"
     },
     {
      "path": "models/su-57/weapons/kh-69/images/05-nose.jpg",
      "name": "05-nose.jpg",
-     "bytes": 98606
+     "bytes": 98606,
+     "v": "bf53bc0e6a"
     },
     {
      "path": "models/su-57/weapons/kh-69/images/06-tail-fins.jpg",
      "name": "06-tail-fins.jpg",
-     "bytes": 118279
+     "bytes": 118279,
+     "v": "70ad85e91c"
     },
     {
      "path": "models/su-57/weapons/kh-69/images/07-underside.jpg",
      "name": "07-underside.jpg",
-     "bytes": 107017
+     "bytes": 107017,
+     "v": "81be7f007e"
     }
    ],
    "videos": [],
@@ -440,7 +470,8 @@
     {
      "path": "models/su-57/weapons/kh-69/files/Kh-69.blend",
      "name": "Kh-69.blend",
-     "bytes": 10646673
+     "bytes": 10646673,
+     "v": "00f5889ce5"
     }
    ]
   },
@@ -527,43 +558,51 @@
    "preview": {
     "path": "models/su-57/weapons/s-71m/preview.glb",
     "name": "preview.glb",
-    "bytes": 7130000
+    "bytes": 6438588,
+    "v": "1701214662"
    },
    "images": [
     {
      "path": "models/su-57/weapons/s-71m/images/01-front.jpg",
      "name": "01-front.jpg",
-     "bytes": 105567
+     "bytes": 105567,
+     "v": "ce6a416bda"
     },
     {
      "path": "models/su-57/weapons/s-71m/images/02-wings-open.jpg",
      "name": "02-wings-open.jpg",
-     "bytes": 109788
+     "bytes": 109788,
+     "v": "9201577846"
     },
     {
      "path": "models/su-57/weapons/s-71m/images/03-rear.jpg",
      "name": "03-rear.jpg",
-     "bytes": 107794
+     "bytes": 107794,
+     "v": "abb0dd4030"
     },
     {
      "path": "models/su-57/weapons/s-71m/images/04-wings-folded.jpg",
      "name": "04-wings-folded.jpg",
-     "bytes": 110695
+     "bytes": 110695,
+     "v": "3d82af4922"
     },
     {
      "path": "models/su-57/weapons/s-71m/images/05-nose-window.jpg",
      "name": "05-nose-window.jpg",
-     "bytes": 100193
+     "bytes": 100193,
+     "v": "af70089f5b"
     },
     {
      "path": "models/su-57/weapons/s-71m/images/06-side.jpg",
      "name": "06-side.jpg",
-     "bytes": 84714
+     "bytes": 84714,
+     "v": "1dbfc264f0"
     },
     {
      "path": "models/su-57/weapons/s-71m/images/07-top.jpg",
      "name": "07-top.jpg",
-     "bytes": 94577
+     "bytes": 94577,
+     "v": "b28b0327a7"
     }
    ],
    "videos": [],
@@ -571,7 +610,8 @@
     {
      "path": "models/su-57/weapons/s-71m/files/S-71M.blend",
      "name": "S-71M.blend",
-     "bytes": 35372165
+     "bytes": 35372165,
+     "v": "fa8697c383"
     }
    ]
   }

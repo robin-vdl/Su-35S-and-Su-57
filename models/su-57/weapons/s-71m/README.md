@@ -7,7 +7,7 @@ The larger, 4.2 m version of Sukhoi's air-launched S-71M "Monochrome", in two-to
 ## Files
 
 - [S-71M.blend](files/S-71M.blend), 33.7 MB
-- [preview.glb](preview.glb), 6.8 MB, light version for the browser
+- [preview.glb](preview.glb), 6.1 MB, light version for the browser
 
 ## Dimensions
 

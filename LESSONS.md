@@ -37,5 +37,5 @@ How to keep it useful:
 - Procedural Blender materials don't survive the export. Bake the colors first. (Irbis-E)
 - The browser shows no contact shadows or tinted film, so deep slots look flat. Darken them in the preview's colors. (Irbis-E)
 - Baked shading on strips narrower than about a texel picks up the shade of hidden faces. Use fewer, wider segments on small fillets. (101KS-V)
-- A small file can still lag. Textures of 4096 and 8192 pixels took 1 GB of graphics memory in a 10 MB file, and shrinking them to 190 MB made no visible difference. (S-71M)
+- A small file can still lag. Textures of 4096 and 8192 pixels took 1 GB of graphics memory in a 10 MB file, and phones couldn't show it. Shrinking them to 84 MB made no visible difference. Test with phone settings before uploading, and open several models in a row. (S-71M)
 - Compare the web preview with a Blender render from the same angle before uploading. (Irbis-E)
