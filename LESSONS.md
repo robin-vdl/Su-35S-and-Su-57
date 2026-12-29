@@ -16,6 +16,7 @@ How to keep it useful:
 - Check which unit each photo shows. Two units at shows had a hatch 34 mm apart, different bands and different lettering. If each paint scheme belongs to its own unit, give each one its own markings and switch them together with the paint. (Kh-69)
 - List the sides with no photo at the start and ask for them. The underside, rear and nozzle had to be taken from other artists' renders and a related missile. (Kh-69)
 - Don't correct something measured in a blurred part of a photo. Write it down as uncertain and look for another photo. The tail block looked 7 to 10 mm too narrow, but three other photos showed it was right. (Kh-69)
+- A sharp change of color can be a shadow. Check whether white markings darken across it too before painting it. The orange test round looked two-tone because of the aircraft's wing. (S-71M)
 - When a review stalls, search for new photos. The wrong tail end and paint pattern got through two review rounds, and new photos showed them. (Kh-69)
 - Before modeling a cover, find a photo of a unit where the opening underneath is bare. It shows what the cover has to close. The test cap was built as a plain disc and left part of the opening uncovered. (101KS-V)
 - When an outline looks cut off, check whether another part stands in front of it. Trace it on a plane further back: if it becomes a full circle, it is hidden, not cut. (101KS-V)
@@ -32,6 +33,11 @@ How to keep it useful:
 - Test the whole range for parts running into each other, not only the two ends. Measure how deep an overlap is too, because small ones don't show in renders: the folded wings cut up to 10 mm into each other at the roots. (Kh-69, Irbis-E, S-71M)
 - If a part changes shape as it moves (shape keys), include that when testing for overlaps, and check that it plays on the website. Ignoring it gave a false alarm of wings cutting into the body. (S-71M)
 - Cables that cross a joint don't bend with it, so check how they look at the end positions. (Irbis-E)
+
+## Adding a paint scheme
+
+- The old scheme is also baked into the roughness, metal, specular and normal maps, and shows as faint marks. Switch those together with the color. Give seams and screws under a sticker the sticker's color. (S-71M)
+- Solve the camera position from known corners of the model and place markings from two photos at once. Then render from that same position and blend it with the photo. That showed a top panel 45% too wide. (S-71M)
 
 ## Web preview
 
