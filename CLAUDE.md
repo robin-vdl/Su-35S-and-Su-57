@@ -15,7 +15,7 @@ Read `LESSONS.md` before making or changing a model. When the model is finished,
    Name the model folder in lower case with hyphens. If the model already has a folder, update it instead of making a second one.
 2. Put these in the folder:
    - `model.json`: `name`, `summary` (one or two plain sentences) and `updated` (YYYY-MM-DD). Optional: `made_with`, `dimensions` (label to value), `estimates` (list of what isn't confirmed), `sources` (list).
-   - `preview.glb`: a light version for the browser, ideally under 25 MB. Don't use Draco compression; meshopt (`gltfpack -c -ce ext`) works. Procedural Blender materials don't export, so bake their colors first (vertex colors are fine).
+   - `preview.glb`: a light version for the browser, ideally under 25 MB. Don't use Draco compression; meshopt (`gltfpack -c -ce ext`) works. Procedural Blender materials don't export, so bake their colors first (vertex colors are fine). Textures unpack in graphics memory, about 85 MB for each 4096 x 4096 one, so keep them at 2048 or less except for the main body color.
    - `files/`: the full files, such as `.blend`, `.step` or `.stl`. Pack textures into the `.blend`.
    - `images/`: renders. The first by name is the cover, so start names with `01-`, `02-`.
    - `videos/`: `.mp4` (H.264) or `.webm`, if there are any.

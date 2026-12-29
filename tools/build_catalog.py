@@ -70,6 +70,38 @@ def web_entry(p, limit):
     return e
 
 
+def image_size(d):
+    """Width and height of a PNG or JPEG, or None."""
+    if d[:8] == b"\x89PNG\r\n\x1a\n":
+        return struct.unpack(">II", d[16:24])
+    i = 2
+    while d[:2] == b"\xff\xd8" and i + 9 < len(d):
+        if d[i] != 0xFF:
+            break
+        if d[i + 1] in (0xC0, 0xC1, 0xC2):
+            h, w = struct.unpack(">HH", d[i + 5:i + 9])
+            return w, h
+        i += 2 + struct.unpack(">H", d[i + 2:i + 4])[0]
+    return None
+
+
+def check_textures(rel, glb):
+    """Textures unpack in graphics memory, so a small file can still lag."""
+    data = glb.read_bytes()
+    n = struct.unpack("<I", data[12:16])[0]
+    gltf, body = json.loads(data[20:20 + n]), data[28 + n:]
+    total = 0
+    for i in gltf.get("images", []):
+        if "bufferView" in i:
+            v = gltf["bufferViews"][i["bufferView"]]
+            o = v.get("byteOffset", 0)
+            w, h = image_size(body[o:o + v["byteLength"]]) or (0, 0)
+            total += w * h * 16 / 3
+    if total > 350e6:
+        warnings.append(f"{rel}: preview.glb needs {total / 1e6:.0f} MB of graphics memory for textures and will lag. "
+                        "Shrink them until it is under 350 MB.")
+
+
 def check_controls(rel, m, glb):
     """Everything the page offers to move, paint or hide must exist in the preview."""
     if not any(m.get(k) for k in ("controls", "poses", "paints", "views", "switches")):
@@ -164,6 +196,7 @@ for craft, kind, d in folders:
     if glb.exists():
         m["preview"] = web_entry(glb, 25)
         check_controls(rel, m, glb)
+        check_textures(rel, glb)
     else:
         errors.append(f"{rel}: preview.glb is missing")
     m["images"] = [web_entry(p, 5) for p in files_in(d / "images", IMAGES)]
