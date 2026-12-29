@@ -17,11 +17,15 @@ How to keep it useful:
 - List the sides with no photo at the start and ask for them. The underside, rear and nozzle had to be taken from other artists' renders and a related missile. (Kh-69)
 - Don't correct something measured in a blurred part of a photo. Write it down as uncertain and look for another photo. The tail block looked 7 to 10 mm too narrow, but three other photos showed it was right. (Kh-69)
 - When a review stalls, search for new photos. The wrong tail end and paint pattern got through two review rounds, and new photos showed them. (Kh-69)
+- Before modeling a cover, find a photo of a unit where the opening underneath is bare. It shows what the cover has to close. The test cap was built as a plain disc and left part of the opening uncovered. (101KS-V)
+- When an outline looks cut off, check whether another part stands in front of it. Trace it on a plane further back: if it becomes a full circle, it is hidden, not cut. (101KS-V)
+- Work out small parts in 3D from the photo before naming them. Two "wire loops" turned out to be round screw heads, and two "clips" were pins. (101KS-V)
 
 ## Order of work
 
 - Make videos and final renders last. Several clips ended up showing old folding because the model changed after they were made. (Kh-69)
 - After the last change, review again. Changes made after the final review were never scored. (Kh-69)
+- Look at the model from free angles too, not only from the photo's viewpoint. Gaps, loose ends and steps were hidden from the photo cameras. (101KS-V)
 
 ## Moving parts
 
@@ -32,4 +36,5 @@ How to keep it useful:
 
 - Procedural Blender materials don't survive the export. Bake the colors first. (Irbis-E)
 - The browser shows no contact shadows or tinted film, so deep slots look flat. Darken them in the preview's colors. (Irbis-E)
+- Baked shading on strips narrower than about a texel picks up the shade of hidden faces. Use fewer, wider segments on small fillets. (101KS-V)
 - Compare the web preview with a Blender render from the same angle before uploading. (Irbis-E)

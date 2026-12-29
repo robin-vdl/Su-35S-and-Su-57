@@ -56,6 +56,7 @@ function controls(m, v) {
   let frame = 0;
   const draw = () => { const s = sceneOf(v); if (s) { s.updateMatrixWorld(true); s.queueRender(); } };
   const apply = p => {
+    if (p.button) { p.set?.(p.value); return; }
     p.input.value = p.value;
     const text = Math.round(p.value) + p.unit;
     p.out.textContent = text;
@@ -102,6 +103,7 @@ function controls(m, v) {
     el('span', {}, label), el('div', { className: 'buttons' }, ...buttons));
 
   const sliders = parts.map(p => {
+    if (p.button) return null;
     p.input = el('input', { type: 'range', min: p.min, max: p.max, step: 1, disabled: true });
     p.out = el('output', {});
     p.input.addEventListener('input', () => { cancelAnimationFrame(frame); p.value = +p.input.value; apply(p); draw(); });
@@ -109,6 +111,18 @@ function controls(m, v) {
     return el('label', {}, el('span', {}, p.label), p.input, p.out);
   });
   const rows = [];
+  // A control with "button" swings between its two ends with one press instead of a slider.
+  const swings = parts.filter(p => p.button);
+  if (swings.length) rows.push(row('Move', ...swings.map(p => {
+    const away = Math.abs(p.max) > Math.abs(p.min) ? p.max : p.min;
+    const b = button(p.button, () => {
+      const on = b.getAttribute('aria-pressed') !== 'true';
+      b.setAttribute('aria-pressed', on);
+      moveTo({ ...Object.fromEntries(parts.map(x => [x.id, x.value])), [p.id]: on ? away : p.rest });
+    });
+    b.setAttribute('aria-pressed', 'false');
+    return b;
+  })));
   if (m.poses) rows.push(row('Position', ...m.poses.map(q => button(q.label, () => moveTo(q.at)))));
   if (m.paints) {
     const bs = m.paints.map((q, i) => {
@@ -144,14 +158,14 @@ function controls(m, v) {
     for (const p of parts) {
       p.set = p.animation ? holder(scene, p) : turner(scene, p);
       if (!p.set) { console.error('Not in this model:', p.node || p.animation); continue; }
-      p.input.disabled = false;
+      if (p.input) p.input.disabled = false;
       apply(p);
     }
     all.forEach(b => { b.disabled = false; });
     draw();
   }, { once: true });
   return el('div', { className: 'controls' },
-    sliders.length ? el('div', { className: 'sliders' }, ...sliders) : null,
+    sliders.some(Boolean) ? el('div', { className: 'sliders' }, ...sliders.filter(Boolean)) : null,
     rows.length ? el('div', { className: 'rows' }, ...rows) : null);
 }
 const source = s => /^https?:\/\/\S+$/.test(s) ? el('a', { href: s }, s) : s;

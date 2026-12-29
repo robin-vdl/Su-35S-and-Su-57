@@ -1,0 +1,65 @@
+{
+  "name": "101KS-V",
+  "summary": "The infrared search and track sensor in front of the Su-57's cockpit, as shown at trade fairs, with the rainbow-coated dome. Press Rotate to turn the ball half a turn.",
+  "updated": "2026-12-29",
+  "made_with": "Blender 5.3",
+  "view": "-38deg 74deg auto",
+  "views": [
+    {
+      "label": "Front",
+      "orbit": "-62deg 76deg auto"
+    },
+    {
+      "label": "Side",
+      "orbit": "0deg 82deg auto"
+    },
+    {
+      "label": "Rear",
+      "orbit": "62deg 66deg auto"
+    },
+    {
+      "label": "Top",
+      "orbit": "-10deg 18deg auto"
+    }
+  ],
+  "controls": [
+    {
+      "id": "ball",
+      "label": "Ball",
+      "node": "turret",
+      "axis": "y",
+      "min": -180,
+      "max": 0,
+      "button": "Rotate 180°"
+    }
+  ],
+  "paints": [
+    {
+      "label": "Rainbow dome",
+      "variant": "Rainbow"
+    },
+    {
+      "label": "Gold dome",
+      "variant": "Gold"
+    }
+  ],
+  "dimensions": {
+    "Lower box length": "1000 (relative)",
+    "Lower box width": "485 (relative)",
+    "Lower box height": "399 (relative)",
+    "Overall height": "902 (relative)",
+    "Ball diameter": "323 (relative)",
+    "Rotation": "180°"
+  },
+  "estimates": [
+    "No official dimensions are published. All lengths are relative, with the lower box set to 1000, and were solved from five photos of display units.",
+    "The far side and the underside are not visible in any photo and are assumed. The rear follows photos of other display units.",
+    "Which way round the ball turns between its two end positions is assumed.",
+    "How the thin wire runs between the two pins on the front, and the slot direction of the two screws below the test cap, are assumed.",
+    "The second line on the nameplate is only partly legible."
+  ],
+  "sources": [
+    "https://www.recomonkey.com/Air-Platforms/Equipment/101KS/101KS-V",
+    "https://forum.warthunder.com/t/sukhoi-su-57-felon-technical-details-analysis-and-discussion/243359"
+  ]
+}
