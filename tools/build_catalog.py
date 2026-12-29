@@ -92,6 +92,9 @@ def check_controls(rel, m, glb):
             if need(c, ("id", "label"), "a control"):
                 if c["animation"] not in clips:
                     errors.append(f"{rel}: preview.glb has no animation called {c['animation']}")
+                part = c.get("span", [0, 100])
+                if len(part) != 2 or not 0 <= part[0] < part[1] <= 100:
+                    errors.append(f"{rel}: control {c['id']} needs a span of two rising percentages, such as [0, 50]")
                 span[c["id"]] = (0, 100)
         elif need(c, ("id", "label", "node", "axis", "min", "max"), "a control"):
             if c["node"] not in names:

@@ -29,7 +29,7 @@ How to keep it useful:
 
 ## Moving parts
 
-- Test the whole range for parts running into each other, not only the two ends. (Kh-69, Irbis-E)
+- Test the whole range for parts running into each other, not only the two ends. Measure how deep an overlap is too, because small ones don't show in renders: the folded wings cut up to 10 mm into each other at the roots. (Kh-69, Irbis-E, S-71M)
 - Cables that cross a joint don't bend with it, so check how they look at the end positions. (Irbis-E)
 
 ## Web preview

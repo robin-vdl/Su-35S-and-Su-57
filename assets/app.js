@@ -78,7 +78,11 @@ function controls(m, v) {
       const dot = t.name.lastIndexOf('.');
       return { o: scene.getObjectByName(t.name.slice(0, dot)), prop: t.name.slice(dot + 1), at: t.createInterpolant() };
     }).filter(t => t.o);
-    return x => tracks.forEach(t => t.o[t.prop].fromArray(t.at.evaluate(clip.duration * (p.reverse ? 100 - x : x) / 100)));
+    const [a, b] = p.span || [0, 100];
+    return x => {
+      const time = clip.duration * (a + (b - a) * (p.reverse ? 100 - x : x) / 100) / 100;
+      tracks.forEach(t => t.o[t.prop].fromArray(t.at.evaluate(time)));
+    };
   };
   const moveTo = target => {
     cancelAnimationFrame(frame);

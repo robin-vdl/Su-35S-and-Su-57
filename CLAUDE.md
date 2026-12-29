@@ -34,7 +34,7 @@ Read `LESSONS.md` before making or changing a model. When the model is finished,
    ```
 
    - `view` is the angle the model opens at, and `views` are buttons for other angles. Both are model-viewer camera orbits. 0deg looks at the side facing Blender's -Y, 90deg at the side facing +X.
-   - A control either turns a named node, in degrees from the pose in the file, or holds an animation from the file at 0 to 100 percent. `rest` is where an animation starts, and `"reverse": true` runs it the other way. Add `"button": "Rotate 180°"` to show one button that swings between the two ends instead of a slider.
+   - A control either turns a named node, in degrees from the pose in the file, or holds an animation from the file at 0 to 100 percent. `rest` is where an animation starts, and `"reverse": true` runs it the other way. If the animation goes there and back again, use only the first half with `"span": [0, 50]`. Add `"button": "Rotate 180°"` to show one button that swings between the two ends instead of a slider.
    - `axis` is the node's own axis in glTF, where Y is up: Blender's X stays `x`, Blender's Z becomes `y`, and Blender's Y becomes `z` with the sign flipped.
    - `paints` are material variants in the GLB (`KHR_materials_variants`). List the one the file opens with first.
    - `switches` show and hide a named node.
