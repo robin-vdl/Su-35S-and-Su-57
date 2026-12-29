@@ -62,14 +62,13 @@
   "dimensions": {
     "Length with nose probe": "4,259 mm",
     "Length without probe": "4,220 mm",
-    "Span, wings open": "3,583 mm",
-    "Span, wings folded": "1,172 mm across the tail fins",
+    "Span, wings open": "3,610 mm",
+    "Span, wings folded": "1,173 mm across the tail fins",
     "Body width": "360 mm",
     "Body height": "400 mm"
   },
   "estimates": [
-    "All dimensions are measured from this model, not published figures.",
-    "When folded, the wings cut up to about 10 mm into each other near the hinges."
+    "All dimensions are measured from this model, not published figures."
   ],
   "sources": [
     "https://news.d.ua/war/rosiiani-predstavili-dvi-modifikaciyi-raketi-drona-s-71-ta-rozkrili-yihni-harakteristiki-foto/"

@@ -89,12 +89,17 @@ function controls(m, v) {
     if (!clip) return null;
     const tracks = clip.tracks.map(t => {
       const dot = t.name.lastIndexOf('.');
-      return { o: scene.getObjectByName(t.name.slice(0, dot)), prop: t.name.slice(dot + 1), at: t.createInterpolant() };
+      const id = t.name.slice(0, dot);
+      return { o: scene.getObjectByName(id) || scene.getObjectByProperty('uuid', id), prop: t.name.slice(dot + 1), at: t.createInterpolant() };
     }).filter(t => t.o);
     const [a, b] = p.span || [0, 100];
     return x => {
       const time = clip.duration * (a + (b - a) * (p.reverse ? 100 - x : x) / 100) / 100;
-      tracks.forEach(t => t.o[t.prop].fromArray(t.at.evaluate(time)));
+      for (const t of tracks) {
+        const value = t.at.evaluate(time), into = t.o[t.prop];
+        if (into?.fromArray) into.fromArray(value);
+        else if (into) for (let i = 0; i < value.length; i++) into[i] = value[i]; // shape keys
+      }
     };
   };
   const moveTo = target => {

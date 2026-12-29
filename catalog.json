@@ -487,14 +487,13 @@
    "dimensions": {
     "Length with nose probe": "4,259 mm",
     "Length without probe": "4,220 mm",
-    "Span, wings open": "3,583 mm",
-    "Span, wings folded": "1,172 mm across the tail fins",
+    "Span, wings open": "3,610 mm",
+    "Span, wings folded": "1,173 mm across the tail fins",
     "Body width": "360 mm",
     "Body height": "400 mm"
    },
    "estimates": [
-    "All dimensions are measured from this model, not published figures.",
-    "When folded, the wings cut up to about 10 mm into each other near the hinges."
+    "All dimensions are measured from this model, not published figures."
    ],
    "sources": [
     "https://news.d.ua/war/rosiiani-predstavili-dvi-modifikaciyi-raketi-drona-s-71-ta-rozkrili-yihni-harakteristiki-foto/"
@@ -558,51 +557,75 @@
    "preview": {
     "path": "models/su-57/weapons/s-71m/preview.glb",
     "name": "preview.glb",
-    "bytes": 6438588,
-    "v": "1701214662"
+    "bytes": 8307388,
+    "v": "f72f2efb70"
    },
    "images": [
     {
      "path": "models/su-57/weapons/s-71m/images/01-front.jpg",
      "name": "01-front.jpg",
-     "bytes": 105567,
-     "v": "ce6a416bda"
+     "bytes": 105361,
+     "v": "8f33546c83"
     },
     {
      "path": "models/su-57/weapons/s-71m/images/02-wings-open.jpg",
      "name": "02-wings-open.jpg",
-     "bytes": 109788,
-     "v": "9201577846"
+     "bytes": 109691,
+     "v": "5fdc5f385a"
     },
     {
      "path": "models/su-57/weapons/s-71m/images/03-rear.jpg",
      "name": "03-rear.jpg",
-     "bytes": 107794,
-     "v": "abb0dd4030"
+     "bytes": 107617,
+     "v": "a2a2b8040d"
     },
     {
      "path": "models/su-57/weapons/s-71m/images/04-wings-folded.jpg",
      "name": "04-wings-folded.jpg",
-     "bytes": 110695,
-     "v": "3d82af4922"
+     "bytes": 108484,
+     "v": "1937bfc866"
     },
     {
-     "path": "models/su-57/weapons/s-71m/images/05-nose-window.jpg",
-     "name": "05-nose-window.jpg",
-     "bytes": 100193,
-     "v": "af70089f5b"
+     "path": "models/su-57/weapons/s-71m/images/05-underside.jpg",
+     "name": "05-underside.jpg",
+     "bytes": 107072,
+     "v": "a8937c82a3"
     },
     {
-     "path": "models/su-57/weapons/s-71m/images/06-side.jpg",
-     "name": "06-side.jpg",
-     "bytes": 84714,
-     "v": "1dbfc264f0"
+     "path": "models/su-57/weapons/s-71m/images/06-wing-roots.jpg",
+     "name": "06-wing-roots.jpg",
+     "bytes": 108299,
+     "v": "5d49bd6d9f"
     },
     {
-     "path": "models/su-57/weapons/s-71m/images/07-top.jpg",
-     "name": "07-top.jpg",
-     "bytes": 94577,
-     "v": "b28b0327a7"
+     "path": "models/su-57/weapons/s-71m/images/07-right-side.jpg",
+     "name": "07-right-side.jpg",
+     "bytes": 109819,
+     "v": "9bcc2caa97"
+    },
+    {
+     "path": "models/su-57/weapons/s-71m/images/08-nose-window.jpg",
+     "name": "08-nose-window.jpg",
+     "bytes": 99406,
+     "v": "bac3d85f15"
+    },
+    {
+     "path": "models/su-57/weapons/s-71m/images/09-top-and-intake.jpg",
+     "name": "09-top-and-intake.jpg",
+     "bytes": 130417,
+     "v": "f2c43a572e"
+    },
+    {
+     "path": "models/su-57/weapons/s-71m/images/10-tail.jpg",
+     "name": "10-tail.jpg",
+     "bytes": 112969,
+     "v": "dd02196af3"
+    },
+    {
+     "path": "models/su-57/weapons/s-71m/images/11-fin-roots.jpg",
+     "name": "11-fin-roots.jpg",
+     "bytes": 122920,
+     "v": "a28eb2af27"
     }
    ],
    "videos": [],
@@ -610,8 +633,8 @@
     {
      "path": "models/su-57/weapons/s-71m/files/S-71M.blend",
      "name": "S-71M.blend",
-     "bytes": 35372165,
-     "v": "fa8697c383"
+     "bytes": 35602331,
+     "v": "4061a9acdb"
     }
    ]
   }
