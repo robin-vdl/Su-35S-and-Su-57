@@ -1,12 +1,12 @@
-# S-71M
+# S-71M v1
 
 The larger, 4.2 m version of Sukhoi's air-launched S-71M "Monochrome". Switch between the two-tone camouflage and the orange paint of the test round carried by a Su-57 in April 2024. The wings fold back under the body.
 
-![S-71M](images/01-front.jpg)
+![S-71M v1](images/01-front.jpg)
 
 ## Files
 
-- [S-71M.blend](files/S-71M.blend), 34.8 MB
+- [S-71M-v1.blend](files/S-71M-v1.blend), 34.8 MB
 - [preview.glb](preview.glb), 8.5 MB, light version for the browser
 
 ## Dimensions
@@ -31,4 +31,4 @@ The larger, 4.2 m version of Sukhoi's air-launched S-71M "Monochrome". Switch be
 - https://news.d.ua/war/rosiiani-predstavili-dvi-modifikaciyi-raketi-drona-s-71-ta-rozkrili-yihni-harakteristiki-foto/
 - Prototype photos: Sukhoi, published by Aviation Week (August 2024), TWZ and Redstar.gr, used for measuring only
 
-Updated 2026-12-29, made with Blender 5.3.
+Updated 2026-12-30, made with Blender 5.3.

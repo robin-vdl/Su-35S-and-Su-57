@@ -476,13 +476,13 @@
    ]
   },
   {
-   "id": "s-71m",
+   "id": "s-71m-v1",
    "aircraft": "su-57",
    "type": "weapons",
-   "folder": "models/su-57/weapons/s-71m",
-   "name": "S-71M",
+   "folder": "models/su-57/weapons/s-71m-v1",
+   "name": "S-71M v1",
    "summary": "The larger, 4.2 m version of Sukhoi's air-launched S-71M \"Monochrome\". Switch between the two-tone camouflage and the orange paint of the test round carried by a Su-57 in April 2024. The wings fold back under the body.",
-   "updated": "2026-12-29",
+   "updated": "2026-12-30",
    "made_with": "Blender 5.3",
    "dimensions": {
     "Length with nose probe": "4,259 mm",
@@ -570,92 +570,92 @@
    ],
    "view": "57deg 74deg 82%",
    "preview": {
-    "path": "models/su-57/weapons/s-71m/preview.glb",
+    "path": "models/su-57/weapons/s-71m-v1/preview.glb",
     "name": "preview.glb",
     "bytes": 8964208,
     "v": "e36c3a7e6f"
    },
    "images": [
     {
-     "path": "models/su-57/weapons/s-71m/images/01-front.jpg",
+     "path": "models/su-57/weapons/s-71m-v1/images/01-front.jpg",
      "name": "01-front.jpg",
      "bytes": 105361,
      "v": "8f33546c83"
     },
     {
-     "path": "models/su-57/weapons/s-71m/images/02-wings-open.jpg",
+     "path": "models/su-57/weapons/s-71m-v1/images/02-wings-open.jpg",
      "name": "02-wings-open.jpg",
      "bytes": 109691,
      "v": "5fdc5f385a"
     },
     {
-     "path": "models/su-57/weapons/s-71m/images/03-rear.jpg",
+     "path": "models/su-57/weapons/s-71m-v1/images/03-rear.jpg",
      "name": "03-rear.jpg",
      "bytes": 107617,
      "v": "a2a2b8040d"
     },
     {
-     "path": "models/su-57/weapons/s-71m/images/04-wings-folded.jpg",
+     "path": "models/su-57/weapons/s-71m-v1/images/04-wings-folded.jpg",
      "name": "04-wings-folded.jpg",
      "bytes": 108484,
      "v": "1937bfc866"
     },
     {
-     "path": "models/su-57/weapons/s-71m/images/05-underside.jpg",
+     "path": "models/su-57/weapons/s-71m-v1/images/05-underside.jpg",
      "name": "05-underside.jpg",
      "bytes": 107072,
      "v": "a8937c82a3"
     },
     {
-     "path": "models/su-57/weapons/s-71m/images/06-wing-roots.jpg",
+     "path": "models/su-57/weapons/s-71m-v1/images/06-wing-roots.jpg",
      "name": "06-wing-roots.jpg",
      "bytes": 108299,
      "v": "5d49bd6d9f"
     },
     {
-     "path": "models/su-57/weapons/s-71m/images/07-right-side.jpg",
+     "path": "models/su-57/weapons/s-71m-v1/images/07-right-side.jpg",
      "name": "07-right-side.jpg",
      "bytes": 109819,
      "v": "9bcc2caa97"
     },
     {
-     "path": "models/su-57/weapons/s-71m/images/08-nose-window.jpg",
+     "path": "models/su-57/weapons/s-71m-v1/images/08-nose-window.jpg",
      "name": "08-nose-window.jpg",
      "bytes": 99406,
      "v": "bac3d85f15"
     },
     {
-     "path": "models/su-57/weapons/s-71m/images/09-top-and-intake.jpg",
+     "path": "models/su-57/weapons/s-71m-v1/images/09-top-and-intake.jpg",
      "name": "09-top-and-intake.jpg",
      "bytes": 130417,
      "v": "f2c43a572e"
     },
     {
-     "path": "models/su-57/weapons/s-71m/images/10-tail.jpg",
+     "path": "models/su-57/weapons/s-71m-v1/images/10-tail.jpg",
      "name": "10-tail.jpg",
      "bytes": 112969,
      "v": "dd02196af3"
     },
     {
-     "path": "models/su-57/weapons/s-71m/images/11-fin-roots.jpg",
+     "path": "models/su-57/weapons/s-71m-v1/images/11-fin-roots.jpg",
      "name": "11-fin-roots.jpg",
      "bytes": 122920,
      "v": "a28eb2af27"
     },
     {
-     "path": "models/su-57/weapons/s-71m/images/12-prototype-front.jpg",
+     "path": "models/su-57/weapons/s-71m-v1/images/12-prototype-front.jpg",
      "name": "12-prototype-front.jpg",
      "bytes": 98351,
      "v": "9a1e6b725d"
     },
     {
-     "path": "models/su-57/weapons/s-71m/images/13-prototype-side-folded.jpg",
+     "path": "models/su-57/weapons/s-71m-v1/images/13-prototype-side-folded.jpg",
      "name": "13-prototype-side-folded.jpg",
      "bytes": 85016,
      "v": "4cb78ed72c"
     },
     {
-     "path": "models/su-57/weapons/s-71m/images/14-prototype-rear.jpg",
+     "path": "models/su-57/weapons/s-71m-v1/images/14-prototype-rear.jpg",
      "name": "14-prototype-rear.jpg",
      "bytes": 85160,
      "v": "378ac7d0cd"
@@ -664,19 +664,19 @@
    "videos": [],
    "files": [
     {
-     "path": "models/su-57/weapons/s-71m/files/S-71M.blend",
-     "name": "S-71M.blend",
+     "path": "models/su-57/weapons/s-71m-v1/files/S-71M-v1.blend",
+     "name": "S-71M-v1.blend",
      "bytes": 36449198,
      "v": "ab171e536f"
     }
    ]
   },
   {
-   "id": "s-71m-version-1",
+   "id": "s-71m-v2",
    "aircraft": "su-57",
    "type": "weapons",
-   "folder": "models/su-57/weapons/s-71m-version-1",
-   "name": "S-71M Version 1",
+   "folder": "models/su-57/weapons/s-71m-v2",
+   "name": "S-71M v2",
    "summary": "The smaller of the two S-71M \"Monochrome\" versions Sukhoi showed at Airshow China 2026 in Zhuhai, with a top air intake and four tail fins. The wings fold into slots in the sides, and the slot covers open and close with them.",
    "updated": "2026-12-30",
    "made_with": "Blender 5.3",
@@ -689,6 +689,7 @@
     "Body height": "271 mm"
    },
    "estimates": [
+    "\"v1\" and \"v2\" are this collection's own names. The sign at the show called this one \"Version 1\".",
     "All dimensions are measured from this model. The only published size found is a length of about 1.8 m."
    ],
    "sources": [
@@ -751,68 +752,68 @@
    ],
    "view": "57deg 72deg 94%",
    "preview": {
-    "path": "models/su-57/weapons/s-71m-version-1/preview.glb",
+    "path": "models/su-57/weapons/s-71m-v2/preview.glb",
     "name": "preview.glb",
     "bytes": 7406656,
     "v": "e55a268210"
    },
    "images": [
     {
-     "path": "models/su-57/weapons/s-71m-version-1/images/01-front.jpg",
+     "path": "models/su-57/weapons/s-71m-v2/images/01-front.jpg",
      "name": "01-front.jpg",
      "bytes": 111753,
      "v": "d98a7743a7"
     },
     {
-     "path": "models/su-57/weapons/s-71m-version-1/images/02-rear.jpg",
+     "path": "models/su-57/weapons/s-71m-v2/images/02-rear.jpg",
      "name": "02-rear.jpg",
      "bytes": 118018,
      "v": "5ff0b88fe5"
     },
     {
-     "path": "models/su-57/weapons/s-71m-version-1/images/03-nose-window.jpg",
+     "path": "models/su-57/weapons/s-71m-v2/images/03-nose-window.jpg",
      "name": "03-nose-window.jpg",
      "bytes": 117925,
      "v": "d942f32555"
     },
     {
-     "path": "models/su-57/weapons/s-71m-version-1/images/04-tail-fins.jpg",
+     "path": "models/su-57/weapons/s-71m-v2/images/04-tail-fins.jpg",
      "name": "04-tail-fins.jpg",
      "bytes": 137595,
      "v": "6b5eb9d459"
     },
     {
-     "path": "models/su-57/weapons/s-71m-version-1/images/05-intake-and-hatches.jpg",
+     "path": "models/su-57/weapons/s-71m-v2/images/05-intake-and-hatches.jpg",
      "name": "05-intake-and-hatches.jpg",
      "bytes": 139259,
      "v": "ace8d855aa"
     },
     {
-     "path": "models/su-57/weapons/s-71m-version-1/images/06-underside.jpg",
+     "path": "models/su-57/weapons/s-71m-v2/images/06-underside.jpg",
      "name": "06-underside.jpg",
      "bytes": 101663,
      "v": "70d6ce2f08"
     },
     {
-     "path": "models/su-57/weapons/s-71m-version-1/images/07-wings-folded.jpg",
+     "path": "models/su-57/weapons/s-71m-v2/images/07-wings-folded.jpg",
      "name": "07-wings-folded.jpg",
      "bytes": 111424,
      "v": "59fef0c668"
     },
     {
-     "path": "models/su-57/weapons/s-71m-version-1/images/08-wing-root.jpg",
+     "path": "models/su-57/weapons/s-71m-v2/images/08-wing-root.jpg",
      "name": "08-wing-root.jpg",
      "bytes": 186436,
      "v": "90ad6f77fb"
     },
     {
-     "path": "models/su-57/weapons/s-71m-version-1/images/09-wing-slot-half-open.jpg",
+     "path": "models/su-57/weapons/s-71m-v2/images/09-wing-slot-half-open.jpg",
      "name": "09-wing-slot-half-open.jpg",
      "bytes": 138619,
      "v": "20b21d9a98"
     },
     {
-     "path": "models/su-57/weapons/s-71m-version-1/images/10-top.jpg",
+     "path": "models/su-57/weapons/s-71m-v2/images/10-top.jpg",
      "name": "10-top.jpg",
      "bytes": 106122,
      "v": "9f98f80ac6"
@@ -821,8 +822,8 @@
    "videos": [],
    "files": [
     {
-     "path": "models/su-57/weapons/s-71m-version-1/files/S-71M-Version-1.blend",
-     "name": "S-71M-Version-1.blend",
+     "path": "models/su-57/weapons/s-71m-v2/files/S-71M-v2.blend",
+     "name": "S-71M-v2.blend",
      "bytes": 80302055,
      "v": "bd0b81561d"
     }

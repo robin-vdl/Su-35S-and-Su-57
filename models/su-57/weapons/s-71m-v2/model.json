@@ -1,5 +1,5 @@
 {
-  "name": "S-71M Version 1",
+  "name": "S-71M v2",
   "summary": "The smaller of the two S-71M \"Monochrome\" versions Sukhoi showed at Airshow China 2026 in Zhuhai, with a top air intake and four tail fins. The wings fold into slots in the sides, and the slot covers open and close with them.",
   "updated": "2026-12-30",
   "made_with": "Blender 5.3",
@@ -68,6 +68,7 @@
     "Body height": "271 mm"
   },
   "estimates": [
+    "\"v1\" and \"v2\" are this collection's own names. The sign at the show called this one \"Version 1\".",
     "All dimensions are measured from this model. The only published size found is a length of about 1.8 m."
   ],
   "sources": [
