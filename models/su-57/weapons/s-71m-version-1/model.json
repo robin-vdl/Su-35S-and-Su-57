@@ -1,0 +1,76 @@
+{
+  "name": "S-71M Version 1",
+  "summary": "The smaller of the two S-71M \"Monochrome\" versions Sukhoi showed at Airshow China 2026 in Zhuhai, with a top air intake and four tail fins. The wings fold into slots in the sides, and the slot covers open and close with them.",
+  "updated": "2026-12-30",
+  "made_with": "Blender 5.3",
+  "view": "57deg 72deg 94%",
+  "views": [
+    {
+      "label": "Side",
+      "orbit": "0deg 84deg 82%"
+    },
+    {
+      "label": "Front",
+      "orbit": "90deg 80deg auto"
+    },
+    {
+      "label": "Rear",
+      "orbit": "-50deg 66deg 82%"
+    },
+    {
+      "label": "Top",
+      "orbit": "0deg 3deg auto"
+    },
+    {
+      "label": "Underside",
+      "orbit": "40deg 130deg 82%"
+    }
+  ],
+  "controls": [
+    {
+      "id": "wings",
+      "label": "Wings",
+      "animation": "Scene",
+      "span": [
+        0,
+        50
+      ],
+      "reverse": true,
+      "rest": 100
+    }
+  ],
+  "poses": [
+    {
+      "label": "Open",
+      "at": {
+        "wings": 100
+      }
+    },
+    {
+      "label": "Half open",
+      "at": {
+        "wings": 50
+      }
+    },
+    {
+      "label": "Folded",
+      "at": {
+        "wings": 0
+      }
+    }
+  ],
+  "dimensions": {
+    "Length with nose probe": "1,942 mm",
+    "Length without probe": "1,832 mm",
+    "Span, wings open": "1,609 mm",
+    "Span, wings folded": "384 mm across the tail fins",
+    "Body width": "312 mm",
+    "Body height": "271 mm"
+  },
+  "estimates": [
+    "All dimensions are measured from this model. The only published size found is a length of about 1.8 m."
+  ],
+  "sources": [
+    "https://news.d.ua/war/rosiiani-predstavili-dvi-modifikaciyi-raketi-drona-s-71-ta-rozkrili-yihni-harakteristiki-foto/"
+  ]
+}
