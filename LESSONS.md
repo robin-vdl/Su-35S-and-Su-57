@@ -26,8 +26,7 @@ How to keep it useful:
 
 - Make videos and final renders last. Several clips ended up showing old folding because the model changed after they were made. (Kh-69)
 - After the last change, review again. Changes made after the final review were never scored. (Kh-69)
-- Fit windows and covers to the real skin, not to a flat plane, and measure the step and the gap all the way round. A flat ring stood 3 mm out on a belly that looked flat. (Kh-69)
-- Look at the model from free angles too, not only from the photo's viewpoint. Gaps, loose ends and steps were hidden from the photo cameras. (101KS-V)
+- Look at the model from free angles too, not only from the photo's viewpoint. Gaps, loose ends and steps were hidden from the photo cameras. Where a window or cover meets the skin, measure the step and gap all the way round: a flat ring stood 3 mm out on a belly that looked flat. (101KS-V, Kh-69)
 
 ## Moving parts
 
@@ -44,8 +43,7 @@ How to keep it useful:
 
 - Procedural Blender materials don't survive the export. Bake the colors first. (Irbis-E)
 - The browser shows no contact shadows or tinted film, so deep slots look flat. Darken them in the preview's colors, or bake the shading into an occlusion map for the big parts. (Irbis-E, 101KS-O)
-- Two things look right in Blender and break in the browser: refracting glass turns white and blurs what is inside, so use plain see-through glass, and printed layers closer than about 0.2 mm to their plate flicker, so lift them in the preview. (101KS-O)
+- Two things look right in Blender and break in the browser: refracting glass turns white and blurs what is inside, so use plain see-through glass, and printed layers closer than about 0.2 mm to their plate flicker, so lift them in the preview. Check glass from flat angles in Blender too: a Fresnel node on unbent rays needs an IOR of 1/1.5 on back faces, or the pane turns into a black mirror. (101KS-O, Kh-69)
 - Baked shading on strips narrower than about a texel picks up the shade of hidden faces. Use fewer, wider segments on small fillets. (101KS-V)
 - A small file can still lag. Textures of 4096 and 8192 pixels took 1 GB of graphics memory in a 10 MB file, and phones couldn't show it. Shrinking them to 84 MB made no visible difference. Test with phone settings before uploading, and open several models in a row. (S-71M)
 - Compare the web preview with a Blender render from the same angle before uploading. (Irbis-E)
-- Check see-through glass from flat angles too. In Blender, a Fresnel node needs an IOR of 1/1.5 on back faces when the rays aren't bent, or the pane turns into a black mirror beyond about 42 degrees. (Kh-69)
