@@ -39,20 +39,6 @@
       "rest": 100
     }
   ],
-  "poses": [
-    {
-      "label": "Deployed",
-      "at": {
-        "wings": 100
-      }
-    },
-    {
-      "label": "Folded",
-      "at": {
-        "wings": 0
-      }
-    }
-  ],
   "paints": [
     {
       "label": "Camo",

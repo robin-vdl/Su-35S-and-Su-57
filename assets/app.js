@@ -36,24 +36,16 @@ function stage(m) {
   v.addEventListener('error', () => {
     if (!box.querySelector('.failed')) box.append(el('p', { className: 'failed' }, 'Didn\u2019t load. Reload the page.'));
   });
-  const view = el('div', { className: 'view' }, v);
-  box.append(view);
-  if (m.controls || m.poses || m.paints || m.views || m.switches) box.append(controls(m, v));
-  if (box.requestFullscreen) {
-    const b = el('button', { type: 'button' }, 'Full screen');
-    b.onclick = () => document.fullscreenElement ? document.exitFullscreen() : box.requestFullscreen();
-    box.addEventListener('fullscreenchange', () => { b.textContent = document.fullscreenElement ? 'Exit' : 'Full screen'; });
-    view.append(b);
-  }
+  box.append(v, controls(m, v, box));
   return box;
 }
 
-// Sliders, paint schemes and view buttons, as listed in the model's model.json.
+// Sliders and buttons, as listed in the model's model.json.
 // model-viewer has no public way to move or hide one part, so this uses its internal scene.
 // The library is kept in assets/, so that can't change by itself.
 const sceneOf = v => v[Object.getOwnPropertySymbols(v).find(s => s.description === 'scene')];
 
-function controls(m, v) {
+function controls(m, v, box) {
   const spinners = (m.controls || []).filter(c => c.speeds).map(c => ({ ...c, value: 0, rate: 0, goal: 0 }));
   const parts = (m.controls || []).filter(c => !c.speeds).map(c => c.animation
     ? { ...c, min: 0, max: 100, unit: '%', rest: c.rest ?? 0, value: c.rest ?? 0 }
@@ -141,8 +133,8 @@ function controls(m, v) {
     all.push(b);
     return b;
   };
-  const row = (label, ...buttons) => el('div', { className: 'row', role: 'group', 'aria-label': label },
-    el('span', {}, label), el('div', { className: 'buttons' }, ...buttons));
+  const row = (label, ...buttons) => el('div', { className: 'row', role: 'group', 'aria-label': label }, ...buttons);
+  const resets = [];
 
   const sliders = parts.map(p => {
     if (p.button) return null;
@@ -163,6 +155,7 @@ function controls(m, v) {
       moveTo({ ...Object.fromEntries(parts.map(x => [x.id, x.value])), [p.id]: on ? away : p.rest });
     });
     b.setAttribute('aria-pressed', 'false');
+    resets.push(() => b.setAttribute('aria-pressed', 'false'));
     rows.push(row(p.label, b));
   }
   for (const p of spinners) {
@@ -175,9 +168,9 @@ function controls(m, v) {
       b.setAttribute('aria-pressed', q.rate === 0);
       return b;
     });
+    resets.push(() => { bs[0].click(); p.rate = p.value = 0; p.set?.(0); });
     rows.push(row(p.label, ...bs));
   }
-  if (m.poses) rows.push(row('Position', ...m.poses.map(q => button(q.label, () => moveTo(q.at)))));
   if (m.paints) {
     const bs = m.paints.map((q, i) => {
       const b = button(q.label, () => {
@@ -187,16 +180,19 @@ function controls(m, v) {
       b.setAttribute('aria-pressed', i === 0);
       return b;
     });
-    rows.push(row(m.paints_label || 'Paint', ...bs));
+    resets.push(() => bs[0].click());
+    rows.push(row('Paint', ...bs));
   }
-  if (m.views) rows.push(row('View', ...m.views.map(q => button(q.label, () => {
+  const look = q => {
     // A close-up looks at one spot and may come nearer than the whole model would allow.
     v.minCameraOrbit = q.target ? 'auto auto 0.2m' : 'auto auto auto';
     v.cameraTarget = q.target || 'auto auto auto';
     v.fieldOfView = 'auto';
     v.cameraOrbit = q.orbit;
-  }))));
-  if (m.switches) rows.push(row('Show', ...m.switches.map(q => {
+  };
+  resets.push(() => look({ orbit: m.view || 'auto auto auto' }));
+  if (m.views) rows.push(row('View', ...m.views.map(q => button(q.label, () => look(q)))));
+  const general = (m.switches || []).map(q => {
     const b = button(q.label, () => {
       const on = b.getAttribute('aria-pressed') !== 'true', o = sceneOf(v).getObjectByName(q.node);
       if (!o) return;
@@ -205,8 +201,17 @@ function controls(m, v) {
       draw();
     });
     b.setAttribute('aria-pressed', 'true');
+    resets.push(() => { if (b.getAttribute('aria-pressed') !== 'true') b.click(); });
     return b;
-  })));
+  });
+  general.push(button('Reset', () => { resets.forEach(f => f()); moveTo({}); }));
+  if (box.requestFullscreen) {
+    const b = el('button', { type: 'button' }, 'Full screen');
+    b.onclick = () => document.fullscreenElement ? document.exitFullscreen() : box.requestFullscreen();
+    box.addEventListener('fullscreenchange', () => { b.textContent = document.fullscreenElement ? 'Exit' : 'Full screen'; });
+    general.push(b);
+  }
+  rows.push(row('Viewer', ...general));
 
   v.addEventListener('load', () => {
     const scene = sceneOf(v);
@@ -223,13 +228,11 @@ function controls(m, v) {
     all.forEach(b => { b.disabled = false; });
     draw();
   }, { once: true });
-  return el('div', { className: 'controls' },
-    sliders.some(Boolean) ? el('div', { className: 'sliders' }, ...sliders.filter(Boolean)) : null,
-    rows.length ? el('div', { className: 'rows' }, ...rows) : null);
+  return el('div', { className: 'controls' }, ...sliders.filter(Boolean), ...rows);
 }
 const source = s => /^https?:\/\/\S+$/.test(s) ? el('a', { href: s }, s) : s;
+const part = (title, body) => [el('h3', {}, title), body];
 const list = (items, fn = x => x) => el('ul', {}, ...items.map(i => el('li', {}, fn(i))));
-const fold = (title, ...kids) => el('details', {}, el('summary', {}, title), ...kids);
 
 function show(m, focus) {
   document.title = `${m.name}, 3D model`;
@@ -238,22 +241,20 @@ function show(m, focus) {
   const files = [...m.files, m.preview], name = f => files.filter(x => kind(x) === kind(f)).length > 1 ? f.name : kind(f);
   main.replaceChildren(...[
     stage(m),
-    el('div', { className: 'about' },
-      el('div', {}, el('h2', {}, m.name), el('p', {}, m.summary)),
-      el('ul', { className: 'files', 'aria-label': 'Download' }, ...files.map(f => el('li', {},
-          el('a', { href: fileUrl(f), download: f.path.split('/').pop() },
-          el('span', {}, `Download ${name(f)}`), el('span', {}, size(f.bytes))))))),
-    m.images.length ? el('section', { 'aria-label': 'Images' }, el('div', { className: 'shots' },
-      ...m.images.map((i, n) => el('a', { href: live(i) }, el('img', { src: live(i), alt: `${m.name}, image ${n + 1}`, loading: 'lazy' }))))) : null,
-    m.videos.length ? el('section', { 'aria-label': 'Videos' },
-      ...m.videos.map(x => el('video', { src: live(x), controls: true, preload: 'metadata', playsInline: true, 'aria-label': x.name }))) : null,
-    el('section', { className: 'more' },
-      m.dimensions ? fold('Dimensions', el('dl', {}, ...Object.entries(m.dimensions).flatMap(([k, x]) => [el('dt', {}, k), el('dd', {}, String(x))]))) : null,
-      m.estimates ? fold('Notes', list(m.estimates)) : null,
-      m.sources ? fold('Sources', list(m.sources, source)) : null),
+    el('h2', {}, m.name),
+    el('p', {}, m.summary),
+    el('p', { className: 'row' }, ...files.map(f => el('a', { className: 'button', href: fileUrl(f), download: f.path.split('/').pop() },
+      `Download ${name(f)} (${size(f.bytes)})`))),
+    m.images.length ? el('div', { className: 'shots' },
+      ...m.images.map((i, n) => el('a', { href: live(i) }, el('img', { src: live(i), alt: `${m.name}, image ${n + 1}`, loading: 'lazy' })))) : null,
+    ...m.videos.map(x => el('video', { src: live(x), controls: true, preload: 'metadata', playsInline: true, 'aria-label': x.name })),
+    m.dimensions || m.estimates || m.sources ? el('details', {}, el('summary', {}, 'Details'),
+      ...(m.dimensions ? part('Dimensions', el('dl', {}, ...Object.entries(m.dimensions).flatMap(([k, x]) => [el('dt', {}, k), el('dd', {}, String(x))]))) : []),
+      ...(m.estimates ? part('Notes', list(m.estimates)) : []),
+      ...(m.sources ? part('Sources', list(m.sources, source)) : [])) : null,
   ].filter(Boolean));
   index.querySelectorAll('a').forEach(a => a.hash === '#' + m.id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  if (focus) { scrollTo(0, matchMedia('(max-width:56rem)').matches ? main.offsetTop : 0); main.focus({ preventScroll: true }); }
+  if (focus) { scrollTo(0, 0); main.focus({ preventScroll: true }); }
 }
 
 try {
@@ -262,7 +263,7 @@ try {
   const { aircraft, models } = await r.json();
   for (const [id, label] of Object.entries(aircraft)) {
     const own = models.filter(m => m.aircraft === id);
-    if (own.length) index.append(el('h2', {}, label), el('ul', {}, ...own.map(m => el('li', {}, el('a', { href: '#' + m.id }, m.name)))));
+    if (own.length) index.append(el('p', {}, label + ':', ...own.map(m => el('a', { href: '#' + m.id }, m.name))));
   }
   const newest = [...models].sort((a, b) => b.updated.localeCompare(a.updated))[0];
   const route = focus => {

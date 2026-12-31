@@ -7,17 +7,16 @@ Air-launched cruise missile
 [View in 3D](https://robin-vdl.github.io/Su-35S-and-Su-57/#kh-69) · [.blend](files/Kh-69.blend) (10.2 MB) · [.glb](preview.glb) (13.5 MB)
 
 <details>
-<summary>Dimensions</summary>
+<summary>Details</summary>
+
+**Dimensions**
 
 - Length: 4,190 mm
 - Span, wings open: 2,450 mm
 - Width, folded: 420 mm
 - Height, folded: 410 mm
 
-</details>
-
-<details>
-<summary>Notes</summary>
+**Notes**
 
 - Grey is the display missile shown at Army-2022. Camo is a second one with its own markings, shown at Dubai and Aero India in 2025.
 - The two grey panels and the air intake on the underside follow other artists' renders, not photos.
@@ -29,10 +28,7 @@ Air-launched cruise missile
 - On the camouflaged missile, the rear black bands may sit up to 20 mm wrong lengthwise, and single squares at the tail end on the right side can be wrong.
 - The nose underside fits one sharp photo and is about 8 mm off in another. The photos don't agree.
 
-</details>
-
-<details>
-<summary>Sources</summary>
+**Sources**
 
 - Mike1979 Russia (Mikhail Lyganov), Army-2022, Wikimedia Commons, CC BY-SA 4.0
 - Boevaya mashina, Army-2022, Wikimedia Commons, CC BY-SA 3.0

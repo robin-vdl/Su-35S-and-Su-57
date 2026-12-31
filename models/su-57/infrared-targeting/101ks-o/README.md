@@ -7,7 +7,9 @@ DIRCM laser turret
 [View in 3D](https://robin-vdl.github.io/Su-35S-and-Su-57/#101ks-o) · [.blend](files/101KS-O.blend) (7.9 MB) · [.glb](preview.glb) (7.3 MB)
 
 <details>
-<summary>Dimensions</summary>
+<summary>Details</summary>
+
+**Dimensions**
 
 - Dome diameter: 200 (relative)
 - Overall length: 539 (relative)
@@ -17,10 +19,7 @@ DIRCM laser turret
 - Fast spin: 5 turns per second (300 rpm)
 - Spin-up from slow to fast: under 0.2 s
 
-</details>
-
-<details>
-<summary>Notes</summary>
+**Notes**
 
 - No official dimensions are published. All lengths are relative, with the dome set to 200.
 - Both speeds and the direction, counterclockwise seen from above, were measured frame by frame in one shot of the factory footage. The fast speed is only on screen for about half a second.
@@ -28,10 +27,7 @@ DIRCM laser turret
 - How the head slows down again isn't shown in the footage.
 - The mirror moves further in the footage than the 17° this model shows. Its real limits aren't known.
 
-</details>
-
-<details>
-<summary>Sources</summary>
+**Sources**
 
 - Factory footage of a working unit, shown on the Russian TV channel Zvezda
 - https://militarywatchmagazine.com/article/footage-updates-russia-su57

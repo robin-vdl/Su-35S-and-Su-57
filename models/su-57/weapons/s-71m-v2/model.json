@@ -39,20 +39,6 @@
       "rest": 100
     }
   ],
-  "poses": [
-    {
-      "label": "Deployed",
-      "at": {
-        "wings": 100
-      }
-    },
-    {
-      "label": "Folded",
-      "at": {
-        "wings": 0
-      }
-    }
-  ],
   "dimensions": {
     "Length with nose probe": "1,942 mm",
     "Length without probe": "1,832 mm",

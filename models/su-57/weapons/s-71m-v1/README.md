@@ -7,7 +7,9 @@ Air-launched strike drone, 4.2 m
 [View in 3D](https://robin-vdl.github.io/Su-35S-and-Su-57/#s-71m-v1) · [.blend](files/S-71M-v1.blend) (34.8 MB) · [.glb](preview.glb) (8.5 MB)
 
 <details>
-<summary>Dimensions</summary>
+<summary>Details</summary>
+
+**Dimensions**
 
 - Length with nose probe: 4,259 mm
 - Length without probe: 4,220 mm
@@ -16,10 +18,7 @@ Air-launched strike drone, 4.2 m
 - Body width: 360 mm
 - Body height: 400 mm
 
-</details>
-
-<details>
-<summary>Notes</summary>
+**Notes**
 
 - Orange is the test round carried by a Su-57 in April 2024.
 - All dimensions are measured from this model, not published figures.
@@ -28,10 +27,7 @@ Air-launched strike drone, 4.2 m
 - No photo shows the prototype's right side, underside, wings opened out, rear or the deck under the pylon. The right side repeats the left, and the rest is plain orange.
 - The orange is judged from photos in sunlight, so the exact shade is an estimate.
 
-</details>
-
-<details>
-<summary>Sources</summary>
+**Sources**
 
 - https://news.d.ua/war/rosiiani-predstavili-dvi-modifikaciyi-raketi-drona-s-71-ta-rozkrili-yihni-harakteristiki-foto/
 - Prototype photos: Sukhoi, published by Aviation Week (August 2024), TWZ and Redstar.gr, used for measuring only

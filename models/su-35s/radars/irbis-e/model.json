@@ -22,38 +22,6 @@
       "max": 60
     }
   ],
-  "poses": [
-    {
-      "label": "Forward",
-      "at": {}
-    },
-    {
-      "label": "Left",
-      "at": {
-        "swivel": 60
-      }
-    },
-    {
-      "label": "Right",
-      "at": {
-        "swivel": -60
-      }
-    },
-    {
-      "label": "Up",
-      "at": {
-        "roll": 90,
-        "swivel": 60
-      }
-    },
-    {
-      "label": "Down",
-      "at": {
-        "roll": 90,
-        "swivel": -60
-      }
-    }
-  ],
   "dimensions": {
     "Antenna, outside the rim": "930 mm",
     "Length, mount plate to antenna face": "777 mm",

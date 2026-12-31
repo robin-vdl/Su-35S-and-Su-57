@@ -5,7 +5,7 @@ Run from anywhere after adding or changing a model:  python3 tools/build_catalog
 Folder layout:
   models/<aircraft>/<type>/<model>/model.json      name, summary, updated (YYYY-MM-DD); optional:
                                             made_with, dimensions {label: value}, estimates [], sources [],
-                                            view, views, controls, poses, paints, paints_label, switches (see CLAUDE.md)
+                                            view, views, controls, paints, switches (see CLAUDE.md)
   models/<aircraft>/<type>/<model>/preview.glb     light version for the browser
   models/<aircraft>/<type>/<model>/files/          full files (.blend, .step, .stl ...)
   models/<aircraft>/<type>/<model>/images/         pictures; the first by name is the cover
@@ -105,14 +105,13 @@ def check_textures(rel, glb):
 
 def check_controls(rel, m, glb):
     """Everything the page offers to move, paint or hide must exist in the preview."""
-    if not any(m.get(k) for k in ("controls", "poses", "paints", "views", "switches")):
+    if not any(m.get(k) for k in ("controls", "paints", "views", "switches")):
         return
     data = glb.read_bytes()
     gltf = json.loads(data[20:20 + struct.unpack("<I", data[12:16])[0]])
     names = {n.get("name") for n in gltf.get("nodes", [])}
     clips = {a.get("name") for a in gltf.get("animations", [])}
     variants = {v["name"] for v in gltf.get("extensions", {}).get("KHR_materials_variants", {}).get("variants", [])}
-    span = {}
 
     def need(item, keys, what):
         gone = [k for k in keys if k not in item]
@@ -137,18 +136,11 @@ def check_controls(rel, m, glb):
                 part = c.get("span", [0, 100])
                 if len(part) != 2 or not 0 <= part[0] < part[1] <= 100:
                     errors.append(f"{rel}: control {c['id']} needs a span of two rising percentages, such as [0, 50]")
-                span[c["id"]] = (0, 100)
         elif need(c, ("id", "label", "node", "axis", "min", "max"), "a control"):
             if c["node"] not in names:
                 errors.append(f"{rel}: preview.glb has no part called {c['node']}")
             if c["axis"] not in ("x", "y", "z") or not c["min"] <= 0 <= c["max"]:
                 errors.append(f"{rel}: control {c['id']} needs axis x, y or z and a range that includes 0")
-            span[c["id"]] = (c["min"], c["max"])
-    for p in m.get("poses", []):
-        if need(p, ("label", "at"), "a pose"):
-            for k, v in p["at"].items():
-                if k not in span or not span[k][0] <= v <= span[k][1]:
-                    errors.append(f"{rel}: pose {p['label']} asks for {k} {v}, which no slider allows")
     for p in m.get("paints", []):
         if need(p, ("label", "variant"), "a paint") and p["variant"] not in variants:
             errors.append(f"{rel}: preview.glb has no material variant called {p['variant']}")
@@ -202,7 +194,7 @@ for craft, kind, d in folders:
         warnings.append(f"{rel}: summary is {len(info['summary'])} characters. Keep it to a few words, under 45.")
     m = {"id": d.name, "aircraft": craft, "type": kind, "folder": rel}
     m.update({k: info[k] for k in ("name", "summary", "updated", "made_with", "dimensions",
-                                  "estimates", "sources", "controls", "poses", "paints", "paints_label",
+                                  "estimates", "sources", "controls", "paints",
                                   "views", "switches", "view") if info.get(k)})
     glb = d / "preview.glb"
     if glb.exists():
@@ -244,8 +236,8 @@ def file_label(e, every):
     return kind(e) if [kind(x) for x in every].count(kind(e)) == 1 else e["name"]
 
 
-def fold(title, lines):
-    return ["<details>", f"<summary>{title}</summary>", ""] + [f"- {x}" for x in lines] + ["", "</details>", ""]
+def part(title, lines):
+    return [f"**{title}**", ""] + [f"- {x}" for x in lines] + [""]
 
 
 for m in models:
@@ -257,12 +249,15 @@ for m in models:
         L += [f"[![{m['name']}]({link(m['images'][0])})]({SITE}#{m['id']})", ""]
     L += [" · ".join([f"[View in 3D]({SITE}#{m['id']})"]
                      + [f"[{file_label(e, every)}]({link(e)}) ({size_text(e['bytes'])})" for e in every]), ""]
+    more = []
     if m.get("dimensions"):
-        L += fold("Dimensions", [f"{k}: {v}" for k, v in m["dimensions"].items()])
+        more += part("Dimensions", [f"{k}: {v}" for k, v in m["dimensions"].items()])
     if m.get("estimates"):
-        L += fold("Notes", m["estimates"])
+        more += part("Notes", m["estimates"])
     if m.get("sources"):
-        L += fold("Sources", m["sources"])
+        more += part("Sources", m["sources"])
+    if more:
+        L += ["<details>", "<summary>Details</summary>", ""] + more + ["</details>"]
     (d / "README.md").write_text("\n".join(L).rstrip() + "\n", "utf-8")
 
 L = ["# 3D models", "", f"[Open the gallery]({SITE})", ""]

@@ -26,7 +26,7 @@
       "orbit": "40deg 135deg auto"
     },
     {
-      "label": "EO sensor",
+      "label": "Sensor",
       "orbit": "40deg 152deg 0.62m",
       "target": "3.841m -0.21m 0m"
     }
@@ -43,22 +43,6 @@
       "label": "Tail fins",
       "animation": "TailFins",
       "rest": 100
-    }
-  ],
-  "poses": [
-    {
-      "label": "Deployed",
-      "at": {
-        "wings": 100,
-        "fins": 100
-      }
-    },
-    {
-      "label": "Folded",
-      "at": {
-        "wings": 0,
-        "fins": 0
-      }
     }
   ],
   "paints": [
