@@ -54,7 +54,8 @@ function stage(m) {
 const sceneOf = v => v[Object.getOwnPropertySymbols(v).find(s => s.description === 'scene')];
 
 function controls(m, v) {
-  const parts = (m.controls || []).map(c => c.animation
+  const spinners = (m.controls || []).filter(c => c.speeds).map(c => ({ ...c, value: 0, rate: 0, goal: 0 }));
+  const parts = (m.controls || []).filter(c => !c.speeds).map(c => c.animation
     ? { ...c, min: 0, max: 100, unit: '%', rest: c.rest ?? 0, value: c.rest ?? 0 }
     : { ...c, unit: '\u00b0', rest: 0, value: 0 });
   let frame = 0;
@@ -115,6 +116,25 @@ function controls(m, v) {
     frame = requestAnimationFrame(step);
   };
 
+  // Keep a part turning at a chosen speed, in turns per second. "ramp" is the time from standstill to
+  // the highest speed, in seconds. The angle follows the clock, so the speed is right at any frame rate.
+  let spinning = 0, last = 0;
+  const spin = now => {
+    spinning = 0;
+    if (!v.isConnected) return;
+    const dt = Math.max(0, (now - last) / 1000);
+    last = now;
+    for (const p of spinners) {
+      const most = Math.max(...p.speeds.map(q => Math.abs(q.rate))), change = p.ramp ? most / p.ramp * dt : Infinity;
+      const before = p.rate;
+      p.rate += Math.max(-change, Math.min(change, p.goal - p.rate));
+      p.value = (p.value + (before + p.rate) / 2 * 360 * dt) % 360;
+      p.set?.(p.value);
+    }
+    draw();
+    if (spinners.some(p => p.rate || p.goal)) spinning = requestAnimationFrame(spin);
+  };
+
   const all = [];
   const button = (label, onclick) => {
     const b = el('button', { type: 'button', disabled: true, onclick }, label);
@@ -145,6 +165,18 @@ function controls(m, v) {
     b.setAttribute('aria-pressed', 'false');
     return b;
   })));
+  for (const p of spinners) {
+    const bs = [{ label: 'Stop', rate: 0 }, ...p.speeds].map(q => {
+      const b = button(q.label, () => {
+        p.goal = q.rate;
+        bs.forEach(x => x.setAttribute('aria-pressed', x === b));
+        if (!spinning) { last = performance.now(); spinning = requestAnimationFrame(spin); }
+      });
+      b.setAttribute('aria-pressed', q.rate === 0);
+      return b;
+    });
+    rows.push(row(p.label, ...bs));
+  }
   if (m.poses) rows.push(row('Position', ...m.poses.map(q => button(q.label, () => moveTo(q.at)))));
   if (m.paints) {
     const bs = m.paints.map((q, i) => {
@@ -181,6 +213,10 @@ function controls(m, v) {
       if (!p.set) { console.error('Not in this model:', p.node || p.animation); continue; }
       if (p.input) p.input.disabled = false;
       apply(p);
+    }
+    for (const p of spinners) {
+      p.set = turner(scene, p);
+      if (!p.set) console.error('Not in this model:', p.node);
     }
     all.forEach(b => { b.disabled = false; });
     draw();

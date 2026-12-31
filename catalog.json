@@ -177,6 +177,130 @@
    ]
   },
   {
+   "id": "101ks-o",
+   "aircraft": "su-57",
+   "type": "infrared-targeting",
+   "folder": "models/su-57/infrared-targeting/101ks-o",
+   "name": "101KS-O",
+   "summary": "The Su-57's laser turret against heat-seeking missiles. Press 1 turn/s or 5 turns/s to spin the mirror head at the two speeds seen in factory footage.",
+   "updated": "2026-12-31",
+   "made_with": "Blender 5.3",
+   "dimensions": {
+    "Dome diameter": "200 (relative)",
+    "Overall length": "539 (relative)",
+    "Overall width": "398 (relative)",
+    "Overall height": "576 (relative)",
+    "Slow spin": "1 turn per second (60 rpm)",
+    "Fast spin": "5 turns per second (300 rpm)",
+    "Spin-up from slow to fast": "under 0.2 s"
+   },
+   "estimates": [
+    "No official dimensions are published. All lengths are relative, with the dome set to 200.",
+    "Both speeds and the direction, counterclockwise seen from above, were measured frame by frame in one shot of the factory footage. The fast speed is only on screen for about half a second.",
+    "Close-ups in the same footage turn 2.4 times slower. They are taken to be slow motion, 60 fps played at 25 fps, not a third speed.",
+    "How the head slows down again isn't shown in the footage.",
+    "The mirror moves further in the footage than the 17° this model shows. Its real limits aren't known."
+   ],
+   "sources": [
+    "Factory footage of a working unit, shown on the Russian TV channel Zvezda",
+    "https://militarywatchmagazine.com/article/footage-updates-russia-su57",
+    "https://theaviationist.com/2020/07/08/lets-talk-about-the-vitebsk-l370-the-russian-new-generation-directional-ir-countermeasure-dircm-system/"
+   ],
+   "controls": [
+    {
+     "id": "spin",
+     "label": "Spin",
+     "node": "Spin",
+     "axis": "y",
+     "ramp": 0.2,
+     "speeds": [
+      {
+       "label": "1 turn/s",
+       "rate": 1
+      },
+      {
+       "label": "5 turns/s",
+       "rate": 5
+      }
+     ]
+    },
+    {
+     "id": "tilt",
+     "label": "Mirror",
+     "node": "Tilt",
+     "axis": "x",
+     "min": 0,
+     "max": 17
+    }
+   ],
+   "views": [
+    {
+     "label": "Laser side",
+     "orbit": "115deg 68deg auto"
+    },
+    {
+     "label": "Connectors",
+     "orbit": "12deg 74deg auto"
+    },
+    {
+     "label": "Ribbed side",
+     "orbit": "-75deg 78deg auto"
+    },
+    {
+     "label": "Top",
+     "orbit": "15deg 20deg auto"
+    }
+   ],
+   "view": "38deg 66deg auto",
+   "preview": {
+    "path": "models/su-57/infrared-targeting/101ks-o/preview.glb",
+    "name": "preview.glb",
+    "bytes": 7659600,
+    "v": "1469804ddc"
+   },
+   "images": [
+    {
+     "path": "models/su-57/infrared-targeting/101ks-o/images/01-overview.jpg",
+     "name": "01-overview.jpg",
+     "bytes": 201999,
+     "v": "fc8f3010f8"
+    },
+    {
+     "path": "models/su-57/infrared-targeting/101ks-o/images/02-laser-side.jpg",
+     "name": "02-laser-side.jpg",
+     "bytes": 191160,
+     "v": "9a954d65b1"
+    },
+    {
+     "path": "models/su-57/infrared-targeting/101ks-o/images/03-connector-side.jpg",
+     "name": "03-connector-side.jpg",
+     "bytes": 155453,
+     "v": "9edda16380"
+    },
+    {
+     "path": "models/su-57/infrared-targeting/101ks-o/images/04-top.jpg",
+     "name": "04-top.jpg",
+     "bytes": 215643,
+     "v": "0288e6642a"
+    },
+    {
+     "path": "models/su-57/infrared-targeting/101ks-o/images/05-ribbed-side.jpg",
+     "name": "05-ribbed-side.jpg",
+     "bytes": 195366,
+     "v": "3b265da58f"
+    }
+   ],
+   "videos": [],
+   "files": [
+    {
+     "path": "models/su-57/infrared-targeting/101ks-o/files/101KS-O.blend",
+     "name": "101KS-O.blend",
+     "bytes": 8276911,
+     "v": "3aa58e2c65"
+    }
+   ]
+  },
+  {
    "id": "101ks-v",
    "aircraft": "su-57",
    "type": "infrared-targeting",

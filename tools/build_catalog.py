@@ -120,7 +120,16 @@ def check_controls(rel, m, glb):
         return not gone
 
     for c in m.get("controls", []):
-        if "animation" in c:
+        if "speeds" in c:
+            if need(c, ("id", "label", "node", "axis"), "a control"):
+                if c["node"] not in names:
+                    errors.append(f"{rel}: preview.glb has no part called {c['node']}")
+                if c["axis"] not in ("x", "y", "z") or not c["speeds"] or c.get("ramp", 0) < 0:
+                    errors.append(f"{rel}: control {c['id']} needs axis x, y or z, at least one speed and no negative ramp")
+                for q in c["speeds"]:
+                    if need(q, ("label", "rate"), "a speed") and not q["rate"]:
+                        errors.append(f"{rel}: speed {q['label']} needs a rate other than 0, in turns per second")
+        elif "animation" in c:
             if need(c, ("id", "label"), "a control"):
                 if c["animation"] not in clips:
                     errors.append(f"{rel}: preview.glb has no animation called {c['animation']}")

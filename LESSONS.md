@@ -30,8 +30,8 @@ How to keep it useful:
 
 ## Moving parts
 
-- Test the whole range for parts running into each other, not only the two ends. Measure how deep an overlap is too, because small ones don't show in renders: the folded wings cut up to 10 mm into each other at the roots. (Kh-69, Irbis-E, S-71M)
-- If a part changes shape as it moves (shape keys), include that when testing for overlaps, and check that it plays on the website. Ignoring it gave a false alarm of wings cutting into the body. (S-71M)
+- Test the whole range for parts running into each other, not only the two ends. Measure how deep an overlap is too, because small ones don't show in renders: the folded wings cut up to 10 mm into each other at the roots. Include shape keys in the test, and check that they play on the website: leaving them out gave a false alarm of wings cutting into the body. (Kh-69, Irbis-E, S-71M)
+- To copy a speed from a video, measure it in every shot. Close-ups can be slow motion: 60 fps footage played at 25 fps turns 2.4 times too slowly. Look for a shot where all speeds appear without a cut. (101KS-O)
 - Cables that cross a joint don't bend with it, so check how they look at the end positions. (Irbis-E)
 
 ## Adding a paint scheme
@@ -42,7 +42,8 @@ How to keep it useful:
 ## Web preview
 
 - Procedural Blender materials don't survive the export. Bake the colors first. (Irbis-E)
-- The browser shows no contact shadows or tinted film, so deep slots look flat. Darken them in the preview's colors. (Irbis-E)
+- The browser shows no contact shadows or tinted film, so deep slots look flat. Darken them in the preview's colors, or bake the shading into an occlusion map for the big parts. (Irbis-E, 101KS-O)
+- Two things look right in Blender and break in the browser: refracting glass turns white and blurs what is inside, so use plain see-through glass, and printed layers closer than about 0.2 mm to their plate flicker, so lift them in the preview. (101KS-O)
 - Baked shading on strips narrower than about a texel picks up the shade of hidden faces. Use fewer, wider segments on small fillets. (101KS-V)
 - A small file can still lag. Textures of 4096 and 8192 pixels took 1 GB of graphics memory in a 10 MB file, and phones couldn't show it. Shrinking them to 84 MB made no visible difference. Test with phone settings before uploading, and open several models in a row. (S-71M)
 - Compare the web preview with a Blender render from the same angle before uploading. (Irbis-E)

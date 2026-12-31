@@ -1,0 +1,39 @@
+{
+  "name": "101KS-O",
+  "summary": "The Su-57's laser turret against heat-seeking missiles. Press 1 turn/s or 5 turns/s to spin the mirror head at the two speeds seen in factory footage.",
+  "updated": "2026-12-31",
+  "made_with": "Blender 5.3",
+  "view": "38deg 66deg auto",
+  "views": [
+    {"label": "Laser side", "orbit": "115deg 68deg auto"},
+    {"label": "Connectors", "orbit": "12deg 74deg auto"},
+    {"label": "Ribbed side", "orbit": "-75deg 78deg auto"},
+    {"label": "Top", "orbit": "15deg 20deg auto"}
+  ],
+  "controls": [
+    {"id": "spin", "label": "Spin", "node": "Spin", "axis": "y", "ramp": 0.2,
+      "speeds": [{"label": "1 turn/s", "rate": 1}, {"label": "5 turns/s", "rate": 5}]},
+    {"id": "tilt", "label": "Mirror", "node": "Tilt", "axis": "x", "min": 0, "max": 17}
+  ],
+  "dimensions": {
+    "Dome diameter": "200 (relative)",
+    "Overall length": "539 (relative)",
+    "Overall width": "398 (relative)",
+    "Overall height": "576 (relative)",
+    "Slow spin": "1 turn per second (60 rpm)",
+    "Fast spin": "5 turns per second (300 rpm)",
+    "Spin-up from slow to fast": "under 0.2 s"
+  },
+  "estimates": [
+    "No official dimensions are published. All lengths are relative, with the dome set to 200.",
+    "Both speeds and the direction, counterclockwise seen from above, were measured frame by frame in one shot of the factory footage. The fast speed is only on screen for about half a second.",
+    "Close-ups in the same footage turn 2.4 times slower. They are taken to be slow motion, 60 fps played at 25 fps, not a third speed.",
+    "How the head slows down again isn't shown in the footage.",
+    "The mirror moves further in the footage than the 17° this model shows. Its real limits aren't known."
+  ],
+  "sources": [
+    "Factory footage of a working unit, shown on the Russian TV channel Zvezda",
+    "https://militarywatchmagazine.com/article/footage-updates-russia-su57",
+    "https://theaviationist.com/2020/07/08/lets-talk-about-the-vitebsk-l370-the-russian-new-generation-directional-ir-countermeasure-dircm-system/"
+  ]
+}
