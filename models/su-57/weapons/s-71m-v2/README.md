@@ -1,15 +1,13 @@
 # S-71M v2
 
-The smaller of the two S-71M "Monochrome" versions Sukhoi showed at Airshow China 2026 in Zhuhai, with a top air intake and four tail fins. The wings fold into slots in the sides, and the slot covers open and close with them.
+Air-launched strike drone, 1.8 m
 
-![S-71M v2](images/01-front.jpg)
+[![S-71M v2](images/01-front.jpg)](https://robin-vdl.github.io/Su-35S-and-Su-57/#s-71m-v2)
 
-## Files
+[View in 3D](https://robin-vdl.github.io/Su-35S-and-Su-57/#s-71m-v2) · [.blend](files/S-71M-v2.blend) (76.6 MB) · [.glb](preview.glb) (7.1 MB)
 
-- [S-71M-v2.blend](files/S-71M-v2.blend), 76.6 MB
-- [preview.glb](preview.glb), 7.1 MB, light version for the browser
-
-## Dimensions
+<details>
+<summary>Dimensions</summary>
 
 - Length with nose probe: 1,942 mm
 - Length without probe: 1,832 mm
@@ -18,13 +16,19 @@ The smaller of the two S-71M "Monochrome" versions Sukhoi showed at Airshow Chin
 - Body width: 312 mm
 - Body height: 271 mm
 
-## Estimated, not confirmed
+</details>
+
+<details>
+<summary>Notes</summary>
 
 - "v1" and "v2" are this collection's own names. The sign at the show called this one "Version 1".
 - All dimensions are measured from this model. The only published size found is a length of about 1.8 m.
 
-## Sources
+</details>
+
+<details>
+<summary>Sources</summary>
 
 - https://news.d.ua/war/rosiiani-predstavili-dvi-modifikaciyi-raketi-drona-s-71-ta-rozkrili-yihni-harakteristiki-foto/
 
-Updated 2026-12-30, made with Blender 5.3.
+</details>

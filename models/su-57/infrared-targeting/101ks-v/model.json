@@ -1,6 +1,6 @@
 {
   "name": "101KS-V",
-  "summary": "The infrared search and track sensor in front of the Su-57's cockpit, as shown at trade fairs, with the rainbow-coated dome. Press Rotate to turn the ball half a turn.",
+  "summary": "IRST sensor",
   "updated": "2026-12-29",
   "made_with": "Blender 5.3",
   "view": "-38deg 74deg auto",
@@ -25,21 +25,22 @@
   "controls": [
     {
       "id": "ball",
-      "label": "Ball",
+      "label": "Sensor",
       "node": "turret",
       "axis": "y",
       "min": -180,
       "max": 0,
-      "button": "Rotate 180°"
+      "button": "Stow"
     }
   ],
+  "paints_label": "Coating",
   "paints": [
     {
-      "label": "Rainbow dome",
+      "label": "Rainbow",
       "variant": "Rainbow"
     },
     {
-      "label": "Gold dome",
+      "label": "Gold",
       "variant": "Gold"
     }
   ],

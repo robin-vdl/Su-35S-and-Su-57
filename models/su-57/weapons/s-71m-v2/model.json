@@ -1,17 +1,17 @@
 {
   "name": "S-71M v2",
-  "summary": "The smaller of the two S-71M \"Monochrome\" versions Sukhoi showed at Airshow China 2026 in Zhuhai, with a top air intake and four tail fins. The wings fold into slots in the sides, and the slot covers open and close with them.",
+  "summary": "Air-launched strike drone, 1.8 m",
   "updated": "2026-12-30",
   "made_with": "Blender 5.3",
   "view": "57deg 72deg 94%",
   "views": [
     {
-      "label": "Side",
-      "orbit": "0deg 84deg 82%"
-    },
-    {
       "label": "Front",
       "orbit": "90deg 80deg auto"
+    },
+    {
+      "label": "Side",
+      "orbit": "0deg 84deg 82%"
     },
     {
       "label": "Rear",
@@ -22,7 +22,7 @@
       "orbit": "0deg 3deg auto"
     },
     {
-      "label": "Underside",
+      "label": "Bottom",
       "orbit": "40deg 130deg 82%"
     }
   ],
@@ -41,15 +41,9 @@
   ],
   "poses": [
     {
-      "label": "Open",
+      "label": "Deployed",
       "at": {
         "wings": 100
-      }
-    },
-    {
-      "label": "Half open",
-      "at": {
-        "wings": 50
       }
     },
     {

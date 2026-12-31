@@ -1,15 +1,13 @@
 # S-71M v1
 
-The larger, 4.2 m version of Sukhoi's air-launched S-71M "Monochrome". Switch between the two-tone camouflage and the orange paint of the test round carried by a Su-57 in April 2024. The wings fold back under the body.
+Air-launched strike drone, 4.2 m
 
-![S-71M v1](images/01-front.jpg)
+[![S-71M v1](images/01-front.jpg)](https://robin-vdl.github.io/Su-35S-and-Su-57/#s-71m-v1)
 
-## Files
+[View in 3D](https://robin-vdl.github.io/Su-35S-and-Su-57/#s-71m-v1) · [.blend](files/S-71M-v1.blend) (34.8 MB) · [.glb](preview.glb) (8.5 MB)
 
-- [S-71M-v1.blend](files/S-71M-v1.blend), 34.8 MB
-- [preview.glb](preview.glb), 8.5 MB, light version for the browser
-
-## Dimensions
+<details>
+<summary>Dimensions</summary>
 
 - Length with nose probe: 4,259 mm
 - Length without probe: 4,220 mm
@@ -18,17 +16,24 @@ The larger, 4.2 m version of Sukhoi's air-launched S-71M "Monochrome". Switch be
 - Body width: 360 mm
 - Body height: 400 mm
 
-## Estimated, not confirmed
+</details>
 
+<details>
+<summary>Notes</summary>
+
+- Orange is the test round carried by a Su-57 in April 2024.
 - All dimensions are measured from this model, not published figures.
 - The prototype paint is shown on the body of the camouflaged show unit. The real test round has a sharper nose and no visible probe or nose holes.
 - Prototype markings on the left side are measured from two photos and can be off by about 20 mm. The dark cracks in the targets' white paint are left out.
 - No photo shows the prototype's right side, underside, wings opened out, rear or the deck under the pylon. The right side repeats the left, and the rest is plain orange.
 - The orange is judged from photos in sunlight, so the exact shade is an estimate.
 
-## Sources
+</details>
+
+<details>
+<summary>Sources</summary>
 
 - https://news.d.ua/war/rosiiani-predstavili-dvi-modifikaciyi-raketi-drona-s-71-ta-rozkrili-yihni-harakteristiki-foto/
 - Prototype photos: Sukhoi, published by Aviation Week (August 2024), TWZ and Redstar.gr, used for measuring only
 
-Updated 2026-12-30, made with Blender 5.3.
+</details>

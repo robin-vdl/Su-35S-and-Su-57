@@ -5,7 +5,7 @@ Run from anywhere after adding or changing a model:  python3 tools/build_catalog
 Folder layout:
   models/<aircraft>/<type>/<model>/model.json      name, summary, updated (YYYY-MM-DD); optional:
                                             made_with, dimensions {label: value}, estimates [], sources [],
-                                            view, views, controls, poses, paints, switches (see CLAUDE.md)
+                                            view, views, controls, poses, paints, paints_label, switches (see CLAUDE.md)
   models/<aircraft>/<type>/<model>/preview.glb     light version for the browser
   models/<aircraft>/<type>/<model>/files/          full files (.blend, .step, .stl ...)
   models/<aircraft>/<type>/<model>/images/         pictures; the first by name is the cover
@@ -16,6 +16,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
+SITE = "https://robin-vdl.github.io/Su-35S-and-Su-57/"
 MB = 1024 * 1024
 IMAGES = {".png", ".jpg", ".jpeg", ".webp"}
 VIDEOS = {".mp4", ".webm"}
@@ -197,9 +198,11 @@ for craft, kind, d in folders:
         datetime.date.fromisoformat(info["updated"])
     except ValueError:
         errors.append(f"{rel}/model.json: updated must be YYYY-MM-DD")
+    if len(info["summary"]) > 45:
+        warnings.append(f"{rel}: summary is {len(info['summary'])} characters. Keep it to a few words, under 45.")
     m = {"id": d.name, "aircraft": craft, "type": kind, "folder": rel}
     m.update({k: info[k] for k in ("name", "summary", "updated", "made_with", "dimensions",
-                                  "estimates", "sources", "controls", "poses", "paints",
+                                  "estimates", "sources", "controls", "poses", "paints", "paints_label",
                                   "views", "switches", "view") if info.get(k)})
     glb = d / "preview.glb"
     if glb.exists():
@@ -236,31 +239,37 @@ for name in ("app.js", "style.css"):
     html = re.sub(rf'assets/{re.escape(name)}\?v=\w+', f"assets/{name}?v={mark}", html)
 page.write_text(html, "utf-8")
 
+def file_label(e, every):
+    kind = lambda x: "." + x["name"].rsplit(".", 1)[-1].lower()
+    return kind(e) if [kind(x) for x in every].count(kind(e)) == 1 else e["name"]
+
+
+def fold(title, lines):
+    return ["<details>", f"<summary>{title}</summary>", ""] + [f"- {x}" for x in lines] + ["", "</details>", ""]
+
+
 for m in models:
     d = ROOT / m["folder"]
     link = lambda e: quote(e["path"][len(m["folder"]) + 1:])
+    every = m["files"] + [m["preview"]]
     L = [f"# {m['name']}", "", m["summary"], ""]
     if m["images"]:
-        L += [f"![{m['name']}]({link(m['images'][0])})", ""]
-    L += ["## Files", ""] + [f"- [{e['name']}]({link(e)}), {size_text(e['bytes'])}" for e in m["files"]]
-    L += [f"- [preview.glb]({link(m['preview'])}), {size_text(m['preview']['bytes'])}, light version for the browser", ""]
+        L += [f"[![{m['name']}]({link(m['images'][0])})]({SITE}#{m['id']})", ""]
+    L += [" · ".join([f"[View in 3D]({SITE}#{m['id']})"]
+                     + [f"[{file_label(e, every)}]({link(e)}) ({size_text(e['bytes'])})" for e in every]), ""]
     if m.get("dimensions"):
-        L += ["## Dimensions", ""] + [f"- {k}: {v}" for k, v in m["dimensions"].items()] + [""]
+        L += fold("Dimensions", [f"{k}: {v}" for k, v in m["dimensions"].items()])
     if m.get("estimates"):
-        L += ["## Estimated, not confirmed", ""] + [f"- {x}" for x in m["estimates"]] + [""]
+        L += fold("Notes", m["estimates"])
     if m.get("sources"):
-        L += ["## Sources", ""] + [f"- {x}" for x in m["sources"]] + [""]
-    L += [f"Updated {m['updated']}" + (f", made with {m['made_with']}" if m.get("made_with") else "") + "."]
-    (d / "README.md").write_text("\n".join(L) + "\n", "utf-8")
+        L += fold("Sources", m["sources"])
+    (d / "README.md").write_text("\n".join(L).rstrip() + "\n", "utf-8")
 
-L = ["# 3D models", "", "Radars, sensors and weapons in 3D, sorted by aircraft. Each folder has the full file, a light preview, images and any videos.", ""]
+L = ["# 3D models", "", f"[Open the gallery]({SITE})", ""]
 for c, label in aircraft.items():
     rows = [m for m in models if m["aircraft"] == c]
     if rows:
-        L += [f"## {label}", ""] + [f"- [{m['name']}]({m['folder']}), {types[m['type']].lower()}: {m['summary']}" for m in rows] + [""]
-if not models:
-    L += ["No models have been added yet.", ""]
-L += ["This page, `catalog.json` and the model pages are written by `tools/build_catalog.py`. "
-      "Edit each model's `model.json` instead."]
+        L += [f"## {label}", ""] + [f"- [{m['name']}]({m['folder']}): {m['summary']}" for m in rows] + [""]
+L = L[:-1]
 (ROOT / "README.md").write_text("\n".join(L) + "\n", "utf-8")
 print(f"OK: {len(models)} model(s) in the catalog.")

@@ -1,17 +1,17 @@
 {
   "name": "S-71M v1",
-  "summary": "The larger, 4.2 m version of Sukhoi's air-launched S-71M \"Monochrome\". Switch between the two-tone camouflage and the orange paint of the test round carried by a Su-57 in April 2024. The wings fold back under the body.",
+  "summary": "Air-launched strike drone, 4.2 m",
   "updated": "2026-12-30",
   "made_with": "Blender 5.3",
   "view": "57deg 74deg 82%",
   "views": [
     {
-      "label": "Side",
-      "orbit": "0deg 84deg 82%"
-    },
-    {
       "label": "Front",
       "orbit": "90deg 80deg auto"
+    },
+    {
+      "label": "Side",
+      "orbit": "0deg 84deg 82%"
     },
     {
       "label": "Rear",
@@ -22,7 +22,7 @@
       "orbit": "0deg 3deg auto"
     },
     {
-      "label": "Underside",
+      "label": "Bottom",
       "orbit": "40deg 130deg 82%"
     }
   ],
@@ -41,15 +41,9 @@
   ],
   "poses": [
     {
-      "label": "Open",
+      "label": "Deployed",
       "at": {
         "wings": 100
-      }
-    },
-    {
-      "label": "Half open",
-      "at": {
-        "wings": 52
       }
     },
     {
@@ -61,11 +55,11 @@
   ],
   "paints": [
     {
-      "label": "Camouflage",
+      "label": "Camo",
       "variant": "Camouflage"
     },
     {
-      "label": "Prototype",
+      "label": "Orange",
       "variant": "Prototype, 2024"
     }
   ],
@@ -78,6 +72,7 @@
     "Body height": "400 mm"
   },
   "estimates": [
+    "Orange is the test round carried by a Su-57 in April 2024.",
     "All dimensions are measured from this model, not published figures.",
     "The prototype paint is shown on the body of the camouflaged show unit. The real test round has a sharper nose and no visible probe or nose holes.",
     "Prototype markings on the left side are measured from two photos and can be off by about 20 mm. The dark cracks in the targets' white paint are left out.",

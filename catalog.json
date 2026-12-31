@@ -18,7 +18,7 @@
    "type": "radars",
    "folder": "models/su-35s/radars/irbis-e",
    "name": "Irbis-E",
-   "summary": "The Su-35S nose radar: a passive phased array on a moving mount. Use the sliders to roll the mount and swivel the antenna.",
+   "summary": "PESA nose radar",
    "updated": "2026-12-28",
    "made_with": "Blender 5.3",
    "dimensions": {
@@ -182,7 +182,7 @@
    "type": "infrared-targeting",
    "folder": "models/su-57/infrared-targeting/101ks-o",
    "name": "101KS-O",
-   "summary": "The Su-57's laser turret against heat-seeking missiles. Press 1 turn/s or 5 turns/s to spin the mirror head at the two speeds seen in factory footage.",
+   "summary": "DIRCM laser turret",
    "updated": "2026-12-31",
    "made_with": "Blender 5.3",
    "dimensions": {
@@ -215,11 +215,11 @@
      "ramp": 0.2,
      "speeds": [
       {
-       "label": "1 turn/s",
+       "label": "60 rpm",
        "rate": 1
       },
       {
-       "label": "5 turns/s",
+       "label": "300 rpm",
        "rate": 5
       }
      ]
@@ -235,16 +235,16 @@
    ],
    "views": [
     {
-     "label": "Laser side",
-     "orbit": "115deg 68deg auto"
-    },
-    {
-     "label": "Connectors",
+     "label": "Front",
      "orbit": "12deg 74deg auto"
     },
     {
-     "label": "Ribbed side",
+     "label": "Left",
      "orbit": "-75deg 78deg auto"
+    },
+    {
+     "label": "Right",
+     "orbit": "115deg 68deg auto"
     },
     {
      "label": "Top",
@@ -313,7 +313,7 @@
    "type": "infrared-targeting",
    "folder": "models/su-57/infrared-targeting/101ks-v",
    "name": "101KS-V",
-   "summary": "The infrared search and track sensor in front of the Su-57's cockpit, as shown at trade fairs, with the rainbow-coated dome. Press Rotate to turn the ball half a turn.",
+   "summary": "IRST sensor",
    "updated": "2026-12-29",
    "made_with": "Blender 5.3",
    "dimensions": {
@@ -338,24 +338,25 @@
    "controls": [
     {
      "id": "ball",
-     "label": "Ball",
+     "label": "Sensor",
      "node": "turret",
      "axis": "y",
      "min": -180,
      "max": 0,
-     "button": "Rotate 180°"
+     "button": "Stow"
     }
    ],
    "paints": [
     {
-     "label": "Rainbow dome",
+     "label": "Rainbow",
      "variant": "Rainbow"
     },
     {
-     "label": "Gold dome",
+     "label": "Gold",
      "variant": "Gold"
     }
    ],
+   "paints_label": "Coating",
    "views": [
     {
      "label": "Front",
@@ -454,7 +455,7 @@
    "type": "weapons",
    "folder": "models/su-57/weapons/kh-69",
    "name": "Kh-69",
-   "summary": "A display model of the Kh-69 cruise missile. Grey is the missile shown at Army-2022. Camouflage is a second missile with its own markings, shown at Dubai and Aero India in 2025. The wings and tail fins fold.",
+   "summary": "Air-launched cruise missile",
    "updated": "2026-12-31",
    "made_with": "Blender 5.3",
    "dimensions": {
@@ -464,6 +465,7 @@
     "Height, folded": "410 mm"
    },
    "estimates": [
+    "Grey is the display missile shown at Army-2022. Camo is a second one with its own markings, shown at Dubai and Aero India in 2025.",
     "The two grey panels and the air intake on the underside follow other artists' renders, not photos.",
     "The three-lens unit behind the round window is measured from one photo of a recovered missile. Its proportions fit that photo, but its size rests on the estimated body width, so all of it could be about 5% off.",
     "The window sits flush with the skin and follows its slight curve. The photo shows the unit without the nose skin, so the exact fit is a guess. The glass is darker than in the photo on purpose, and a pale mark on the ring (a tab or chipped paint) is left out.",
@@ -496,7 +498,7 @@
    ],
    "poses": [
     {
-     "label": "Open",
+     "label": "Deployed",
      "at": {
       "wings": 100,
       "fins": 100
@@ -516,18 +518,18 @@
      "variant": "Grey, Army-2022"
     },
     {
-     "label": "Camouflage",
+     "label": "Camo",
      "variant": "Camouflage"
     }
    ],
    "views": [
     {
-     "label": "Side",
-     "orbit": "0deg 86deg 82%"
-    },
-    {
      "label": "Front",
      "orbit": "90deg 84deg auto"
+    },
+    {
+     "label": "Side",
+     "orbit": "0deg 86deg 82%"
     },
     {
      "label": "Rear",
@@ -538,11 +540,11 @@
      "orbit": "0deg 3deg 82%"
     },
     {
-     "label": "Underside",
+     "label": "Bottom",
      "orbit": "40deg 135deg auto"
     },
     {
-     "label": "EO window",
+     "label": "EO sensor",
      "orbit": "40deg 152deg 0.62m",
      "target": "3.841m -0.21m 0m"
     }
@@ -638,7 +640,7 @@
    "type": "weapons",
    "folder": "models/su-57/weapons/s-71m-v1",
    "name": "S-71M v1",
-   "summary": "The larger, 4.2 m version of Sukhoi's air-launched S-71M \"Monochrome\". Switch between the two-tone camouflage and the orange paint of the test round carried by a Su-57 in April 2024. The wings fold back under the body.",
+   "summary": "Air-launched strike drone, 4.2 m",
    "updated": "2026-12-30",
    "made_with": "Blender 5.3",
    "dimensions": {
@@ -650,6 +652,7 @@
     "Body height": "400 mm"
    },
    "estimates": [
+    "Orange is the test round carried by a Su-57 in April 2024.",
     "All dimensions are measured from this model, not published figures.",
     "The prototype paint is shown on the body of the camouflaged show unit. The real test round has a sharper nose and no visible probe or nose holes.",
     "Prototype markings on the left side are measured from two photos and can be off by about 20 mm. The dark cracks in the targets' white paint are left out.",
@@ -675,15 +678,9 @@
    ],
    "poses": [
     {
-     "label": "Open",
+     "label": "Deployed",
      "at": {
       "wings": 100
-     }
-    },
-    {
-     "label": "Half open",
-     "at": {
-      "wings": 52
      }
     },
     {
@@ -695,22 +692,22 @@
    ],
    "paints": [
     {
-     "label": "Camouflage",
+     "label": "Camo",
      "variant": "Camouflage"
     },
     {
-     "label": "Prototype",
+     "label": "Orange",
      "variant": "Prototype, 2024"
     }
    ],
    "views": [
     {
-     "label": "Side",
-     "orbit": "0deg 84deg 82%"
-    },
-    {
      "label": "Front",
      "orbit": "90deg 80deg auto"
+    },
+    {
+     "label": "Side",
+     "orbit": "0deg 84deg 82%"
     },
     {
      "label": "Rear",
@@ -721,7 +718,7 @@
      "orbit": "0deg 3deg auto"
     },
     {
-     "label": "Underside",
+     "label": "Bottom",
      "orbit": "40deg 130deg 82%"
     }
    ],
@@ -834,7 +831,7 @@
    "type": "weapons",
    "folder": "models/su-57/weapons/s-71m-v2",
    "name": "S-71M v2",
-   "summary": "The smaller of the two S-71M \"Monochrome\" versions Sukhoi showed at Airshow China 2026 in Zhuhai, with a top air intake and four tail fins. The wings fold into slots in the sides, and the slot covers open and close with them.",
+   "summary": "Air-launched strike drone, 1.8 m",
    "updated": "2026-12-30",
    "made_with": "Blender 5.3",
    "dimensions": {
@@ -867,15 +864,9 @@
    ],
    "poses": [
     {
-     "label": "Open",
+     "label": "Deployed",
      "at": {
       "wings": 100
-     }
-    },
-    {
-     "label": "Half open",
-     "at": {
-      "wings": 50
      }
     },
     {
@@ -887,12 +878,12 @@
    ],
    "views": [
     {
-     "label": "Side",
-     "orbit": "0deg 84deg 82%"
-    },
-    {
      "label": "Front",
      "orbit": "90deg 80deg auto"
+    },
+    {
+     "label": "Side",
+     "orbit": "0deg 84deg 82%"
     },
     {
      "label": "Rear",
@@ -903,7 +894,7 @@
      "orbit": "0deg 3deg auto"
     },
     {
-     "label": "Underside",
+     "label": "Bottom",
      "orbit": "40deg 130deg 82%"
     }
    ],

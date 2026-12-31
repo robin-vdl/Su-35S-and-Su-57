@@ -1,18 +1,18 @@
 {
   "name": "101KS-O",
-  "summary": "The Su-57's laser turret against heat-seeking missiles. Press 1 turn/s or 5 turns/s to spin the mirror head at the two speeds seen in factory footage.",
+  "summary": "DIRCM laser turret",
   "updated": "2026-12-31",
   "made_with": "Blender 5.3",
   "view": "38deg 66deg auto",
   "views": [
-    {"label": "Laser side", "orbit": "115deg 68deg auto"},
-    {"label": "Connectors", "orbit": "12deg 74deg auto"},
-    {"label": "Ribbed side", "orbit": "-75deg 78deg auto"},
+    {"label": "Front", "orbit": "12deg 74deg auto"},
+    {"label": "Left", "orbit": "-75deg 78deg auto"},
+    {"label": "Right", "orbit": "115deg 68deg auto"},
     {"label": "Top", "orbit": "15deg 20deg auto"}
   ],
   "controls": [
     {"id": "spin", "label": "Spin", "node": "Spin", "axis": "y", "ramp": 0.2,
-      "speeds": [{"label": "1 turn/s", "rate": 1}, {"label": "5 turns/s", "rate": 5}]},
+      "speeds": [{"label": "60 rpm", "rate": 1}, {"label": "300 rpm", "rate": 5}]},
     {"id": "tilt", "label": "Mirror", "node": "Tilt", "axis": "x", "min": 0, "max": 17}
   ],
   "dimensions": {

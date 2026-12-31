@@ -8,14 +8,12 @@ a{color:inherit;text-underline-offset:.18em}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 main:focus{outline:none}
 .skip{position:absolute;left:-99rem}.skip:focus{left:1rem;top:1rem;background:#fff;padding:.5rem 1rem;z-index:9}
-h1,h2,h3{text-wrap:balance;margin:0}
+h1,h2{text-wrap:balance;margin:0}
 nav{padding:1.75rem 0 2rem;position:sticky;top:0;height:100vh;overflow:auto}
 nav h1{font-size:1.25rem;line-height:1.2;font-weight:700;font-stretch:112%;padding:0 1.5rem;margin-bottom:1.75rem}
 nav h2{font-size:1.125rem;font-weight:700;font-stretch:112%;padding:0 1.5rem;margin:1.5rem 0 .25rem}
 nav ul{list-style:none;margin:0;padding:0}
 nav a{display:block;padding:.45rem 1.5rem;text-decoration:none;font-weight:600;line-height:1.3}
-nav a span{display:block;font-size:.9375rem;font-weight:400;color:var(--soft)}
-nav a[aria-current] span{color:var(--ink)}
 nav a:hover{background:#cad5dc}
 nav a[aria-current]{background:var(--primer)}
 .stage{display:flex;flex-direction:column;background:var(--sky)}
@@ -42,9 +40,7 @@ input[type=range]{width:100%;height:1.75rem;margin:0;accent-color:var(--ink);cur
 .about{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(15rem,1fr);gap:2rem 4rem;padding:2rem 2.5rem 0}
 .about h2{font-size:clamp(2rem,4.2vw,3.5rem);line-height:1.02;font-weight:760;font-stretch:122%;letter-spacing:-.015em;margin-bottom:.9rem;overflow-wrap:break-word}
 .about p{margin:0 0 .75rem;max-width:62ch}
-.quiet{color:var(--soft)}
-h3{font-size:1.125rem;font-weight:700;margin-bottom:.6rem}
-.files{list-style:none;margin:0 0 .75rem;padding:0}
+.files{list-style:none;margin:0;padding:0}
 .files a{display:flex;justify-content:space-between;gap:1rem;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;padding:.8rem 1rem;margin-bottom:.4rem;overflow-wrap:anywhere}
 .files a:hover{background:#24495e}
 .files span+span{font-weight:400;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -54,6 +50,10 @@ section{padding:2.5rem 2.5rem 0}
 video{display:block;width:100%;max-width:60rem;margin-bottom:.75rem;background:#000}
 dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:.35rem 2rem;max-width:44rem}
 dt{color:var(--soft)}dd{margin:0;font-variant-numeric:tabular-nums}
+.more:empty{display:none}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
+summary{padding:.8rem 0;font-weight:600;cursor:pointer}
+details dl,details ul{padding-bottom:1.1rem}
 section ul{margin:0;padding-left:1.1rem;max-width:70ch;overflow-wrap:anywhere}
 main{padding-bottom:4rem;min-width:0}
 .empty{padding:4rem 2.5rem;max-width:40rem}
@@ -61,8 +61,11 @@ main{padding-bottom:4rem;min-width:0}
  body{display:flex;flex-direction:column}
  nav{position:static;height:auto;padding:1.1rem 0 .9rem}
  nav h1{margin-bottom:.9rem;padding:0 1.1rem}
- nav h2{padding:0 1.1rem;margin-top:.8rem}
- nav a{padding:.65rem 1.1rem}
+ nav h2{padding:0 1.1rem;margin:.7rem 0 .3rem;font-size:1rem}
+ nav ul{display:flex;flex-wrap:wrap;gap:.35rem;padding:0 1.1rem}
+ nav a{padding:.55rem .75rem;border:1px solid var(--line)}
+ nav a[aria-current]{border-color:var(--ink)}
+ .shots{grid-template-columns:repeat(2,minmax(0,1fr))}
  .view{height:56vh}
  .controls{padding:.9rem 1.1rem}
  .about{grid-template-columns:minmax(0,1fr);padding:1.5rem 1.1rem 0}

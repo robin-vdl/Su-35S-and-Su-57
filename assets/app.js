@@ -16,7 +16,7 @@ const url = p => p.split('/').map(encodeURIComponent).join('/');
 // The version is a fingerprint of the file, so a changed file is never taken from an old cache.
 const live = f => url(f.path) + (f.v ? `?v=${f.v}` : '');
 const size = b => b >= 104858 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB';
-const date = d => new Date(d + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const kind = f => '.' + f.path.split('.').pop().toLowerCase();
 
 // On <owner>.github.io/<repo>/ the repository address follows from the page address.
 const gh = location.hostname.match(/^([^.]+)\.github\.io$/);
@@ -34,7 +34,7 @@ function stage(m) {
   if (m.view) v.setAttribute('camera-orbit', m.view);
   if (m.images[0]) v.setAttribute('poster', live(m.images[0]));
   v.addEventListener('error', () => {
-    if (!box.querySelector('.failed')) box.append(el('p', { className: 'failed' }, 'The 3D preview didn\u2019t load. Reload the page, or download the file below.'));
+    if (!box.querySelector('.failed')) box.append(el('p', { className: 'failed' }, 'Didn\u2019t load. Reload the page.'));
   });
   const view = el('div', { className: 'view' }, v);
   box.append(view);
@@ -42,7 +42,7 @@ function stage(m) {
   if (box.requestFullscreen) {
     const b = el('button', { type: 'button' }, 'Full screen');
     b.onclick = () => document.fullscreenElement ? document.exitFullscreen() : box.requestFullscreen();
-    box.addEventListener('fullscreenchange', () => { b.textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen'; });
+    box.addEventListener('fullscreenchange', () => { b.textContent = document.fullscreenElement ? 'Exit' : 'Full screen'; });
     view.append(b);
   }
   return box;
@@ -155,7 +155,7 @@ function controls(m, v) {
   const rows = [];
   // A control with "button" swings between its two ends with one press instead of a slider.
   const swings = parts.filter(p => p.button);
-  if (swings.length) rows.push(row('Move', ...swings.map(p => {
+  for (const p of swings) {
     const away = Math.abs(p.max) > Math.abs(p.min) ? p.max : p.min;
     const b = button(p.button, () => {
       const on = b.getAttribute('aria-pressed') !== 'true';
@@ -163,8 +163,8 @@ function controls(m, v) {
       moveTo({ ...Object.fromEntries(parts.map(x => [x.id, x.value])), [p.id]: on ? away : p.rest });
     });
     b.setAttribute('aria-pressed', 'false');
-    return b;
-  })));
+    rows.push(row(p.label, b));
+  }
   for (const p of spinners) {
     const bs = [{ label: 'Stop', rate: 0 }, ...p.speeds].map(q => {
       const b = button(q.label, () => {
@@ -187,7 +187,7 @@ function controls(m, v) {
       b.setAttribute('aria-pressed', i === 0);
       return b;
     });
-    rows.push(row('Paint', ...bs));
+    rows.push(row(m.paints_label || 'Paint', ...bs));
   }
   if (m.views) rows.push(row('View', ...m.views.map(q => button(q.label, () => {
     // A close-up looks at one spot and may come nearer than the whole model would allow.
@@ -228,30 +228,29 @@ function controls(m, v) {
     rows.length ? el('div', { className: 'rows' }, ...rows) : null);
 }
 const source = s => /^https?:\/\/\S+$/.test(s) ? el('a', { href: s }, s) : s;
-const list = (title, items, fn = x => x) => items?.length
-  ? el('section', {}, el('h3', {}, title), el('ul', {}, ...items.map(i => el('li', {}, fn(i))))) : null;
+const list = (items, fn = x => x) => el('ul', {}, ...items.map(i => el('li', {}, fn(i))));
+const fold = (title, ...kids) => el('details', {}, el('summary', {}, title), ...kids);
 
 function show(m, focus) {
   document.title = `${m.name}, 3D model`;
   main.querySelector('model-viewer')?.removeAttribute('src'); // frees the previous model right away
-  const files = [...m.files, { ...m.preview, name: 'Light preview (.glb)' }];
+  // Two files of the same kind need their names to tell them apart.
+  const files = [...m.files, m.preview], name = f => files.filter(x => kind(x) === kind(f)).length > 1 ? f.name : kind(f);
   main.replaceChildren(...[
     stage(m),
     el('div', { className: 'about' },
-      el('div', {}, el('h2', {}, m.name), el('p', {}, m.summary),
-        el('p', { className: 'quiet' }, `Updated ${date(m.updated)}` + (m.made_with ? `, made with ${m.made_with}` : ''))),
-      el('div', {}, el('h3', {}, 'Download'),
-        el('ul', { className: 'files' }, ...files.map(f => el('li', {},
-          el('a', { href: fileUrl(f), download: f.path.split('/').pop() }, el('span', {}, f.name), el('span', {}, size(f.bytes)))))),
-        repo ? el('a', { href: `${repo}/commits/HEAD/${url(m.folder)}` }, 'Earlier versions on GitHub') : null)),
-    m.images.length ? el('section', {}, el('h3', {}, 'Images'), el('div', { className: 'shots' },
+      el('div', {}, el('h2', {}, m.name), el('p', {}, m.summary)),
+      el('ul', { className: 'files', 'aria-label': 'Download' }, ...files.map(f => el('li', {},
+          el('a', { href: fileUrl(f), download: f.path.split('/').pop() },
+          el('span', {}, `Download ${name(f)}`), el('span', {}, size(f.bytes))))))),
+    m.images.length ? el('section', { 'aria-label': 'Images' }, el('div', { className: 'shots' },
       ...m.images.map((i, n) => el('a', { href: live(i) }, el('img', { src: live(i), alt: `${m.name}, image ${n + 1}`, loading: 'lazy' }))))) : null,
-    m.videos.length ? el('section', {}, el('h3', {}, 'Videos'),
+    m.videos.length ? el('section', { 'aria-label': 'Videos' },
       ...m.videos.map(x => el('video', { src: live(x), controls: true, preload: 'metadata', playsInline: true, 'aria-label': x.name }))) : null,
-    m.dimensions ? el('section', {}, el('h3', {}, 'Dimensions'),
-      el('dl', {}, ...Object.entries(m.dimensions).flatMap(([k, x]) => [el('dt', {}, k), el('dd', {}, String(x))]))) : null,
-    list('Estimated, not confirmed', m.estimates),
-    list('Sources', m.sources, source),
+    el('section', { className: 'more' },
+      m.dimensions ? fold('Dimensions', el('dl', {}, ...Object.entries(m.dimensions).flatMap(([k, x]) => [el('dt', {}, k), el('dd', {}, String(x))]))) : null,
+      m.estimates ? fold('Notes', list(m.estimates)) : null,
+      m.sources ? fold('Sources', list(m.sources, source)) : null),
   ].filter(Boolean));
   index.querySelectorAll('a').forEach(a => a.hash === '#' + m.id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   if (focus) { scrollTo(0, matchMedia('(max-width:56rem)').matches ? main.offsetTop : 0); main.focus({ preventScroll: true }); }
@@ -260,20 +259,20 @@ function show(m, focus) {
 try {
   const r = await fetch('catalog.json', { cache: 'no-cache' });
   if (!r.ok) throw new Error(r.status);
-  const { aircraft, types, models } = await r.json();
+  const { aircraft, models } = await r.json();
   for (const [id, label] of Object.entries(aircraft)) {
     const own = models.filter(m => m.aircraft === id);
-    if (own.length) index.append(el('h2', {}, label), el('ul', {}, ...own.map(m => el('li', {}, el('a', { href: '#' + m.id }, m.name, el('span', {}, types[m.type]))))));
+    if (own.length) index.append(el('h2', {}, label), el('ul', {}, ...own.map(m => el('li', {}, el('a', { href: '#' + m.id }, m.name)))));
   }
   const newest = [...models].sort((a, b) => b.updated.localeCompare(a.updated))[0];
   const route = focus => {
     const m = models.find(m => m.id === location.hash.slice(1)) || newest;
     if (m) show(m, focus);
-    else main.replaceChildren(el('p', { className: 'empty' }, 'No models yet. The first one shows up here as soon as it\u2019s added.'));
+    else main.replaceChildren(el('p', { className: 'empty' }, 'No models yet.'));
   };
   addEventListener('hashchange', () => { if (location.hash !== '#main') route(true); });
   route(false);
 } catch (e) {
   console.error(e);
-  main.replaceChildren(el('p', { className: 'empty' }, 'The list of models didn\u2019t load. Reload the page to try again.'));
+  main.replaceChildren(el('p', { className: 'empty' }, 'Didn\u2019t load. Reload the page.'));
 }
