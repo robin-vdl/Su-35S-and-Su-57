@@ -286,11 +286,18 @@
     {
      "path": "models/su-57/infrared-targeting/101ks-o/images/05-ribbed-side.jpg",
      "name": "05-ribbed-side.jpg",
-     "bytes": 195366,
-     "v": "3b265da58f"
+     "bytes": 165694,
+     "v": "6177ae30dd"
     }
    ],
-   "videos": [],
+   "videos": [
+    {
+     "path": "models/su-57/infrared-targeting/101ks-o/videos/two-speeds.mp4",
+     "name": "two-speeds.mp4",
+     "bytes": 2004254,
+     "v": "941c8a2170"
+    }
+   ],
    "files": [
     {
      "path": "models/su-57/infrared-targeting/101ks-o/files/101KS-O.blend",
