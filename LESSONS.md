@@ -26,6 +26,7 @@ How to keep it useful:
 
 - Make videos and final renders last. Several clips ended up showing old folding because the model changed after they were made. (Kh-69)
 - After the last change, review again. Changes made after the final review were never scored. (Kh-69)
+- Fit windows and covers to the real skin, not to a flat plane, and measure the step and the gap all the way round. A flat ring stood 3 mm out on a belly that looked flat. (Kh-69)
 - Look at the model from free angles too, not only from the photo's viewpoint. Gaps, loose ends and steps were hidden from the photo cameras. (101KS-V)
 
 ## Moving parts
@@ -47,3 +48,4 @@ How to keep it useful:
 - Baked shading on strips narrower than about a texel picks up the shade of hidden faces. Use fewer, wider segments on small fillets. (101KS-V)
 - A small file can still lag. Textures of 4096 and 8192 pixels took 1 GB of graphics memory in a 10 MB file, and phones couldn't show it. Shrinking them to 84 MB made no visible difference. Test with phone settings before uploading, and open several models in a row. (S-71M)
 - Compare the web preview with a Blender render from the same angle before uploading. (Irbis-E)
+- Check see-through glass from flat angles too. In Blender, a Fresnel node needs an IOR of 1/1.5 on back faces when the rays aren't bent, or the pane turns into a black mirror beyond about 42 degrees. (Kh-69)

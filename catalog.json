@@ -455,7 +455,7 @@
    "folder": "models/su-57/weapons/kh-69",
    "name": "Kh-69",
    "summary": "A display model of the Kh-69 cruise missile. Grey is the missile shown at Army-2022. Camouflage is a second missile with its own markings, shown at Dubai and Aero India in 2025. The wings and tail fins fold.",
-   "updated": "2026-12-28",
+   "updated": "2026-12-31",
    "made_with": "Blender 5.3",
    "dimensions": {
     "Length": "4,190 mm",
@@ -464,7 +464,9 @@
     "Height, folded": "410 mm"
    },
    "estimates": [
-    "The underside follows other artists' renders, not photos. That covers the round window, the two grey panels and the air intake.",
+    "The two grey panels and the air intake on the underside follow other artists' renders, not photos.",
+    "The three-lens unit behind the round window is measured from one photo of a recovered missile. Its proportions fit that photo, but its size rests on the estimated body width, so all of it could be about 5% off.",
+    "The window sits flush with the skin and follows its slight curve. The photo shows the unit without the nose skin, so the exact fit is a guess. The glass is darker than in the photo on purpose, and a pale mark on the ring (a tab or chipped paint) is left out.",
     "The rear face and exhaust nozzle take their look from the related Kh-59MK2. Their sizes are estimated.",
     "The wing section, groove depths, wear marks and the rear half of the wings' thickness are guesses.",
     "Camouflage on the underside, rear face, wing tips and middle of the deck is made up. So is the part hidden behind the wing.",
@@ -475,7 +477,8 @@
     "Mike1979 Russia (Mikhail Lyganov), Army-2022, Wikimedia Commons, CC BY-SA 4.0",
     "Boevaya mashina, Army-2022, Wikimedia Commons, CC BY-SA 3.0",
     "Vitaly Kuzmin, Kh-59MK2 at MAKS 2015, and Mztourist, Dubai 2023, Wikimedia Commons",
-    "Photos by Michael Jerdev, Vasily Ivanov / IA Regnum, Army Recognition, N. Novichkov / EDR Magazine (Dubai 2025), BMPD (2020), KTRV and Rosoboronexport, used for measuring only"
+    "Photos by Michael Jerdev, Vasily Ivanov / IA Regnum, Army Recognition, N. Novichkov / EDR Magazine (Dubai 2025), BMPD (2020), KTRV and Rosoboronexport, used for measuring only",
+    "https://war-sanctions.gur.gov.ua/components/part/5800 (photo of the optical unit, used for measuring only)"
    ],
    "controls": [
     {
@@ -537,6 +540,11 @@
     {
      "label": "Underside",
      "orbit": "40deg 135deg auto"
+    },
+    {
+     "label": "EO window",
+     "orbit": "40deg 152deg 0.62m",
+     "target": "3.841m -0.21m 0m"
     }
    ],
    "switches": [
@@ -549,8 +557,8 @@
    "preview": {
     "path": "models/su-57/weapons/kh-69/preview.glb",
     "name": "preview.glb",
-    "bytes": 12172572,
-    "v": "528ff37802"
+    "bytes": 14191276,
+    "v": "3e43b1449a"
    },
    "images": [
     {
@@ -592,8 +600,26 @@
     {
      "path": "models/su-57/weapons/kh-69/images/07-underside.jpg",
      "name": "07-underside.jpg",
-     "bytes": 107017,
-     "v": "81be7f007e"
+     "bytes": 109198,
+     "v": "d5603bb472"
+    },
+    {
+     "path": "models/su-57/weapons/kh-69/images/08-eo-window.jpg",
+     "name": "08-eo-window.jpg",
+     "bytes": 107398,
+     "v": "fabc698ede"
+    },
+    {
+     "path": "models/su-57/weapons/kh-69/images/09-eo-window-below.jpg",
+     "name": "09-eo-window-below.jpg",
+     "bytes": 102991,
+     "v": "e49e5f998f"
+    },
+    {
+     "path": "models/su-57/weapons/kh-69/images/10-eo-unit.jpg",
+     "name": "10-eo-unit.jpg",
+     "bytes": 62302,
+     "v": "3e15360201"
     }
    ],
    "videos": [],
@@ -601,8 +627,8 @@
     {
      "path": "models/su-57/weapons/kh-69/files/Kh-69.blend",
      "name": "Kh-69.blend",
-     "bytes": 10646673,
-     "v": "00f5889ce5"
+     "bytes": 10697093,
+     "v": "34f3d8d437"
     }
    ]
   },

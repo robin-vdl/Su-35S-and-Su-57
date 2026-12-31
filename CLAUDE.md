@@ -35,7 +35,7 @@ Read `LESSONS.md` before making or changing a model. When the model is finished,
    "switches": [{"label": "Stand", "node": "Stand"}]
    ```
 
-   - `view` is the angle the model opens at, and `views` are buttons for other angles. Both are model-viewer camera orbits. 0deg looks at the side facing Blender's -Y, 90deg at the side facing +X.
+   - `view` is the angle the model opens at, and `views` are buttons for other angles. Both are model-viewer camera orbits. 0deg looks at the side facing Blender's -Y, 90deg at the side facing +X. For a close-up of one part, add `"target": "3.841m -0.21m 0m"` (the spot in glTF axes) to the view and give `orbit` a distance in meters.
    - A control either turns a named node, in degrees from the pose in the file, or holds an animation from the file at 0 to 100 percent, shape keys included. `rest` is where an animation starts, and `"reverse": true` runs it the other way. If the animation goes there and back again, use only the first half with `"span": [0, 50]`. Add `"button": "Rotate 180°"` to show one button that swings between the two ends instead of a slider.
    - A control with `speeds` keeps a part turning. It shows a Stop button and one button per speed. `rate` is in turns per second, positive is counterclockwise seen from the + end of the axis, and `ramp` is the time in seconds from standstill to the highest speed. Poses don't affect it.
    - `axis` is the node's own axis in glTF, where Y is up: Blender's X stays `x`, Blender's Z becomes `y`, and Blender's Y becomes `z` with the sign flipped.

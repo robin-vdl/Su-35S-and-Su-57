@@ -190,7 +190,9 @@ function controls(m, v) {
     rows.push(row('Paint', ...bs));
   }
   if (m.views) rows.push(row('View', ...m.views.map(q => button(q.label, () => {
-    v.cameraTarget = 'auto auto auto';
+    // A close-up looks at one spot and may come nearer than the whole model would allow.
+    v.minCameraOrbit = q.target ? 'auto auto 0.2m' : 'auto auto auto';
+    v.cameraTarget = q.target || 'auto auto auto';
     v.fieldOfView = 'auto';
     v.cameraOrbit = q.orbit;
   }))));
