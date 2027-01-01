@@ -8,6 +8,7 @@
 
 ## Su-57
 
+- [N036B](models/su-57/radars/n036b): Side-looking AESA radar
 - [101KS-O](models/su-57/infrared-targeting/101ks-o): DIRCM laser turret
 - [101KS-V](models/su-57/infrared-targeting/101ks-v): IRST sensor
 - [Kh-69](models/su-57/weapons/kh-69): Air-launched cruise missile

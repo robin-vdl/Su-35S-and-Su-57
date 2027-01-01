@@ -21,11 +21,11 @@ How to keep it useful:
 - Before modeling a cover, find a photo of a unit where the opening underneath is bare. It shows what the cover has to close. The test cap was built as a plain disc and left part of the opening uncovered. (101KS-V)
 - When an outline looks cut off, check whether another part stands in front of it. Trace it on a plane further back: if it becomes a full circle, it is hidden, not cut. (101KS-V)
 - Work out small parts in 3D from the photo before naming them. Two "wire loops" turned out to be round screw heads, and two "clips" were pins. (101KS-V)
+- No published size? Scale from a pattern shared with a related part, then check with a second ruler such as standard nuts. Measure how much of that part the pattern really covers: assuming all of it made the first estimate 9% too big. (N036B)
 
 ## Order of work
 
-- Make videos and final renders last. Several clips ended up showing old folding because the model changed after they were made. (Kh-69)
-- After the last change, review again. Changes made after the final review were never scored. (Kh-69)
+- Make videos and final renders last, and review again after the last change. Several clips ended up showing old folding, and the final changes were never scored. (Kh-69)
 - Look at the model from free angles too, not only from the photo's viewpoint. Gaps, loose ends and steps were hidden from the photo cameras. Where a window or cover meets the skin, measure the step and gap all the way round: a flat ring stood 3 mm out on a belly that looked flat. (101KS-V, Kh-69)
 
 ## Moving parts
@@ -37,13 +37,13 @@ How to keep it useful:
 ## Adding a paint scheme
 
 - The old scheme is also baked into the roughness, metal, specular and normal maps, and shows as faint marks. Switch those together with the color. Give seams and screws under a sticker the sticker's color. (S-71M)
-- Solve the camera position from known corners of the model and place markings from two photos at once. Then render from that same position and blend it with the photo. That showed a top panel 45% too wide. (S-71M)
+- Solve the camera position from known corners of the model, or better from a regular grid such as antenna slots, which gives proportions to about 1%. Place markings from two photos at once. Then render from that same position and blend it with the photo. That showed a top panel 45% too wide. (S-71M, N036B)
 
 ## Web preview
 
 - Procedural Blender materials don't survive the export. Bake the colors first. (Irbis-E)
 - The browser shows no contact shadows or tinted film, so deep slots look flat. Darken them in the preview's colors, or bake the shading into an occlusion map for the big parts. (Irbis-E, 101KS-O)
 - Two things look right in Blender and break in the browser: refracting glass turns white and blurs what is inside, so use plain see-through glass, and printed layers closer than about 0.2 mm to their plate flicker, so lift them in the preview. Check glass from flat angles in Blender too: a Fresnel node on unbent rays needs an IOR of 1/1.5 on back faces, or the pane turns into a black mirror. (101KS-O, Kh-69)
-- Baked shading on strips narrower than about a texel picks up the shade of hidden faces. Use fewer, wider segments on small fillets. (101KS-V)
+- Baked shading on strips narrower than about a texel picks up the shade of hidden faces. Use fewer, wider segments on small fillets. Bake with removable parts hidden, and include every object that shares the material: a hidden plate and the screws came out black. (101KS-V, N036B)
 - A small file can still lag. Textures of 4096 and 8192 pixels took 1 GB of graphics memory in a 10 MB file, and phones couldn't show it. Shrinking them to 84 MB made no visible difference. Test with phone settings before uploading, and open several models in a row. (S-71M)
-- Compare the web preview with a Blender render from the same angle before uploading. (Irbis-E)
+- Compare the web preview with a Blender render from the same angle before uploading, and click every button. A switch did nothing because its part had a space in its name. (Irbis-E, N036B)

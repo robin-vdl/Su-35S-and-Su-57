@@ -145,6 +145,144 @@
    ]
   },
   {
+   "id": "n036b",
+   "aircraft": "su-57",
+   "type": "radars",
+   "folder": "models/su-57/radars/n036b",
+   "name": "N036B",
+   "summary": "Side-looking AESA radar",
+   "updated": "2027-01-01",
+   "made_with": "Blender 5.3",
+   "dimensions": {
+    "Front face": "632 x 314 mm",
+    "Housing": "680 x 357 mm, 360 mm over the rear cover",
+    "Depth with rear cover": "358 mm",
+    "Element spacing": "15.4 mm between columns, 18.1 mm along a column",
+    "Elements": "358"
+   },
+   "estimates": [
+    "No official size is published. The proportions were measured from five photos of the unit shown at MAKS-2013. The scale was estimated from the published size of the N036 and from the nuts on the display stand, so every length may be about 5 to 7% off.",
+    "The rear, the underside and everything behind the rear cover are not visible in any photo and are assumed.",
+    "The lower mounting lugs are hidden by the stand in every photo. Their hole positions follow the stand's bolts, and their outline is copied from the upper right lug.",
+    "The bare metal under the amber film is assumed.",
+    "The element count, 358, was counted in the photos. Some sources give 404."
+   ],
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:MAKS_Airshow_2013_(Ramenskoye_Airport,_Russia)_(523-37).jpg",
+    "https://trishul-trident.blogspot.com/2013/08/snapshots-of-maks-2013.html",
+    "https://rusarmy.com/forum/threads/su-57-pak-fa-rossijskij-istrebitel-pjatogo-pokolenija-chast-3.9847/page-51",
+    "https://www.key.aero/article/enter-su-57"
+   ],
+   "views": [
+    {
+     "label": "Front",
+     "orbit": "0deg 88deg auto"
+    },
+    {
+     "label": "Left",
+     "orbit": "-90deg 85deg auto"
+    },
+    {
+     "label": "Right",
+     "orbit": "90deg 85deg auto"
+    },
+    {
+     "label": "Rear",
+     "orbit": "142deg 68deg auto"
+    },
+    {
+     "label": "Top",
+     "orbit": "0deg 5deg auto"
+    },
+    {
+     "label": "Bottom",
+     "orbit": "0deg 175deg auto"
+    }
+   ],
+   "switches": [
+    {
+     "label": "Film",
+     "node": "Film"
+    },
+    {
+     "label": "Rear cover",
+     "node": "RearCover"
+    }
+   ],
+   "view": "38deg 72deg auto",
+   "preview": {
+    "path": "models/su-57/radars/n036b/preview.glb",
+    "name": "preview.glb",
+    "bytes": 5779344,
+    "v": "ee4e85ce3c"
+   },
+   "images": [
+    {
+     "path": "models/su-57/radars/n036b/images/01-front-right.jpg",
+     "name": "01-front-right.jpg",
+     "bytes": 214800,
+     "v": "62f5471762"
+    },
+    {
+     "path": "models/su-57/radars/n036b/images/02-front.jpg",
+     "name": "02-front.jpg",
+     "bytes": 222454,
+     "v": "668cea8097"
+    },
+    {
+     "path": "models/su-57/radars/n036b/images/03-front-left.jpg",
+     "name": "03-front-left.jpg",
+     "bytes": 186652,
+     "v": "3e8c78d8b3"
+    },
+    {
+     "path": "models/su-57/radars/n036b/images/04-rear.jpg",
+     "name": "04-rear.jpg",
+     "bytes": 80377,
+     "v": "033b2bdf98"
+    },
+    {
+     "path": "models/su-57/radars/n036b/images/05-mounting-lug.jpg",
+     "name": "05-mounting-lug.jpg",
+     "bytes": 83274,
+     "v": "f5adb10425"
+    },
+    {
+     "path": "models/su-57/radars/n036b/images/06-array-and-film.jpg",
+     "name": "06-array-and-film.jpg",
+     "bytes": 225307,
+     "v": "513d1c7f59"
+    },
+    {
+     "path": "models/su-57/radars/n036b/images/07-lower-tape.jpg",
+     "name": "07-lower-tape.jpg",
+     "bytes": 190906,
+     "v": "0040d6be63"
+    },
+    {
+     "path": "models/su-57/radars/n036b/images/08-without-film.jpg",
+     "name": "08-without-film.jpg",
+     "bytes": 191211,
+     "v": "f84a866ef9"
+    },
+    {
+     "path": "models/su-57/radars/n036b/images/09-without-rear-cover.jpg",
+     "name": "09-without-rear-cover.jpg",
+     "bytes": 80050,
+     "v": "1fb857432f"
+    }
+   ],
+   "videos": [],
+   "files": [
+    {
+     "path": "models/su-57/radars/n036b/files/N036B.blend",
+     "name": "N036B.blend",
+     "bytes": 16599424,
+     "v": "9f847c82a9"
+    }
+   ]
+  },
+  {
    "id": "101ks-o",
    "aircraft": "su-57",
    "type": "infrared-targeting",
