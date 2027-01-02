@@ -4,7 +4,7 @@ IRST sensor
 
 [![101KS-V](images/01-front.jpg)](https://robin-vdl.github.io/Su-35S-and-Su-57/#101ks-v)
 
-[View in 3D](https://robin-vdl.github.io/Su-35S-and-Su-57/#101ks-v) · [.blend](files/101KS-V.blend) (5.2 MB) · [.glb](preview.glb) (5.2 MB)
+[View in 3D](https://robin-vdl.github.io/Su-35S-and-Su-57/#101ks-v) · [.blend](files/101KS-V.blend) (5.2 MB) · [.stl](files/101KS-V.stl) (10.2 MB) · [.glb](preview.glb) (5.2 MB)
 
 <details>
 <summary>Details</summary>

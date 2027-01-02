@@ -4,7 +4,7 @@ PESA nose radar
 
 [![Irbis-E](images/01-front.jpg)](https://robin-vdl.github.io/Su-35S-and-Su-57/#irbis-e)
 
-[View in 3D](https://robin-vdl.github.io/Su-35S-and-Su-57/#irbis-e) · [.blend](files/Irbis-E_radar.blend) (23.9 MB) · [.glb](preview.glb) (10.3 MB)
+[View in 3D](https://robin-vdl.github.io/Su-35S-and-Su-57/#irbis-e) · [.blend](files/Irbis-E_radar.blend) (23.9 MB) · [.stl](files/Irbis-E_radar.stl) (65.6 MB) · [.glb](preview.glb) (10.3 MB)
 
 <details>
 <summary>Details</summary>

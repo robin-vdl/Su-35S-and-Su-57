@@ -3,6 +3,7 @@
   "summary": "PESA nose radar",
   "updated": "2026-12-28",
   "made_with": "Blender 5.3",
+  "stl": {"skip": ["film", "ink", "*.label*", "*_print*"], "tolerance": 0.05},
   "view": "48deg 77deg auto",
   "controls": [
     {

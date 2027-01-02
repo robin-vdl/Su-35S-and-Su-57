@@ -16,7 +16,7 @@ Read `LESSONS.md` before making or changing a model. When the model is finished,
 2. Put these in the folder:
    - `model.json`: `name`, `summary` (what it is in a few words, such as "PESA nose radar", under 45 characters) and `updated` (YYYY-MM-DD). Optional: `made_with`, `dimensions` (label to value), `estimates` (what isn't confirmed and which real example a paint copies, shown under "Details"), `sources` (list).
    - `preview.glb`: a light version for the browser, ideally under 25 MB. Don't use Draco compression; meshopt (`gltfpack -c -ce ext`) works. Procedural Blender materials don't export, so bake their colors first (vertex colors are fine). Textures unpack in graphics memory, about 85 MB for each 4096 x 4096 one, so keep them at 1024 or less except for the main body color, and aim for about 100 MB in all so phones can cope.
-   - `files/`: the full files, such as `.blend`, `.step` or `.stl`. Pack textures into the `.blend`.
+   - `files/`: the full files, such as `.blend` or `.step`. Pack textures into the `.blend`. Every model also gets an `.stl` here, made from the `.blend` with `python3 tools/export_stl.py <model>`. Run it again whenever the `.blend` changes, and render the result once to check it. What to leave out, such as clear film over an array or flat lettering, goes under `stl` in `model.json`. The top of the script explains it.
    - `images/`: renders. The first by name is the cover, so start names with `01-`, `02-`.
    - `videos/`: `.mp4` (H.264) or `.webm`, if there are any.
 

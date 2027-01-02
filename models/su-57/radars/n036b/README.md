@@ -4,7 +4,7 @@ Side-looking AESA radar
 
 [![N036B](images/01-front-right.jpg)](https://robin-vdl.github.io/Su-35S-and-Su-57/#n036b)
 
-[View in 3D](https://robin-vdl.github.io/Su-35S-and-Su-57/#n036b) · [.blend](files/N036B.blend) (15.8 MB) · [.glb](preview.glb) (5.5 MB)
+[View in 3D](https://robin-vdl.github.io/Su-35S-and-Su-57/#n036b) · [.blend](files/N036B.blend) (15.8 MB) · [.stl](files/N036B.stl) (3.2 MB) · [.glb](preview.glb) (5.5 MB)
 
 <details>
 <summary>Details</summary>

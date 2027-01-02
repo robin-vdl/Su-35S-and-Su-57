@@ -3,6 +3,7 @@
   "summary": "Side-looking AESA radar",
   "updated": "2027-01-01",
   "made_with": "Blender 5.3",
+  "stl": {"skip": ["Film"]},
   "view": "38deg 72deg auto",
   "views": [
     {"label": "Front", "orbit": "0deg 88deg auto"},

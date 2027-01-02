@@ -4,7 +4,7 @@ Air-launched cruise missile
 
 [![Kh-69](images/01-grey.jpg)](https://robin-vdl.github.io/Su-35S-and-Su-57/#kh-69)
 
-[View in 3D](https://robin-vdl.github.io/Su-35S-and-Su-57/#kh-69) · [.blend](files/Kh-69.blend) (10.2 MB) · [.glb](preview.glb) (13.5 MB)
+[View in 3D](https://robin-vdl.github.io/Su-35S-and-Su-57/#kh-69) · [.blend](files/Kh-69.blend) (10.2 MB) · [.stl](files/Kh-69.stl) (17.8 MB) · [.glb](preview.glb) (13.5 MB)
 
 <details>
 <summary>Details</summary>

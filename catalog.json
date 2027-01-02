@@ -141,6 +141,12 @@
      "name": "Irbis-E_radar.blend",
      "bytes": 25041035,
      "v": "0f89a93e5d"
+    },
+    {
+     "path": "models/su-35s/radars/irbis-e/files/Irbis-E_radar.stl",
+     "name": "Irbis-E_radar.stl",
+     "bytes": 68740484,
+     "v": "f0ef552382"
     }
    ]
   },
@@ -280,6 +286,12 @@
      "name": "N036.blend",
      "bytes": 13135153,
      "v": "dc333a893b"
+    },
+    {
+     "path": "models/su-57/radars/n036/files/N036.stl",
+     "name": "N036.stl",
+     "bytes": 20725784,
+     "v": "e83f7935ae"
     }
    ]
   },
@@ -418,6 +430,12 @@
      "name": "N036B.blend",
      "bytes": 16599424,
      "v": "9f847c82a9"
+    },
+    {
+     "path": "models/su-57/radars/n036b/files/N036B.stl",
+     "name": "N036B.stl",
+     "bytes": 3347284,
+     "v": "ee4d27986e"
     }
    ]
   },
@@ -549,6 +567,12 @@
      "name": "101KS-O.blend",
      "bytes": 8276911,
      "v": "3aa58e2c65"
+    },
+    {
+     "path": "models/su-57/infrared-targeting/101ks-o/files/101KS-O.stl",
+     "name": "101KS-O.stl",
+     "bytes": 26711484,
+     "v": "8191b86cfc"
     }
    ]
   },
@@ -690,6 +714,12 @@
      "name": "101KS-V.blend",
      "bytes": 5416937,
      "v": "755ce3be16"
+    },
+    {
+     "path": "models/su-57/infrared-targeting/101ks-v/files/101KS-V.stl",
+     "name": "101KS-V.stl",
+     "bytes": 10668934,
+     "v": "d1ae6db845"
     }
    ]
   },
@@ -859,6 +889,12 @@
      "name": "Kh-69.blend",
      "bytes": 10697093,
      "v": "34f3d8d437"
+    },
+    {
+     "path": "models/su-57/weapons/kh-69/files/Kh-69.stl",
+     "name": "Kh-69.stl",
+     "bytes": 18624534,
+     "v": "683bdee0e0"
     }
    ]
   },
@@ -1036,6 +1072,12 @@
      "name": "S-71M-v1.blend",
      "bytes": 36449198,
      "v": "ab171e536f"
+    },
+    {
+     "path": "models/su-57/weapons/s-71m-v1/files/S-71M-v1.stl",
+     "name": "S-71M-v1.stl",
+     "bytes": 11671084,
+     "v": "9fa0532099"
     }
    ]
   },
@@ -1174,6 +1216,12 @@
      "name": "S-71M-v2.blend",
      "bytes": 80302055,
      "v": "bd0b81561d"
+    },
+    {
+     "path": "models/su-57/weapons/s-71m-v2/files/S-71M-v2.stl",
+     "name": "S-71M-v2.stl",
+     "bytes": 13717484,
+     "v": "4268142a53"
     }
    ]
   }

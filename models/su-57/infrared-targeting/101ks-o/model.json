@@ -3,6 +3,7 @@
   "summary": "DIRCM laser turret",
   "updated": "2026-12-31",
   "made_with": "Blender 5.3",
+  "stl": {"skip": ["*_Print", "Clear_*Film", "*_Brushed", "*_Triangle", "Rear_Case_Plate", "SideBox_Lower_Plate", "SideBox_Warning"]},
   "view": "38deg 66deg auto",
   "views": [
     {"label": "Front", "orbit": "12deg 74deg auto"},

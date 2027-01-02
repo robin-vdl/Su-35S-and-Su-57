@@ -3,6 +3,7 @@
   "summary": "IRST sensor",
   "updated": "2026-12-29",
   "made_with": "Blender 5.3",
+  "stl": {"skip": ["ink_body", "silverink_body"]},
   "view": "-38deg 74deg auto",
   "views": [
     {

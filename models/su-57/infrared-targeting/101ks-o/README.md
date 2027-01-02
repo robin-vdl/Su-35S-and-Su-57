@@ -4,7 +4,7 @@ DIRCM laser turret
 
 [![101KS-O](images/01-overview.jpg)](https://robin-vdl.github.io/Su-35S-and-Su-57/#101ks-o)
 
-[View in 3D](https://robin-vdl.github.io/Su-35S-and-Su-57/#101ks-o) · [.blend](files/101KS-O.blend) (7.9 MB) · [.glb](preview.glb) (7.3 MB)
+[View in 3D](https://robin-vdl.github.io/Su-35S-and-Su-57/#101ks-o) · [.blend](files/101KS-O.blend) (7.9 MB) · [.stl](files/101KS-O.stl) (25.5 MB) · [.glb](preview.glb) (7.3 MB)
 
 <details>
 <summary>Details</summary>

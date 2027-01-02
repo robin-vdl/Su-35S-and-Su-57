@@ -3,6 +3,7 @@
   "summary": "Air-launched strike drone, 4.2 m",
   "updated": "2026-12-30",
   "made_with": "Blender 5.3",
+  "stl": {"set": {"S-71M_Zhuhai_root": {"wing_sweep_deg": 19}}},
   "view": "57deg 74deg 82%",
   "views": [
     {

@@ -3,6 +3,7 @@
   "summary": "Air-launched cruise missile",
   "updated": "2026-12-31",
   "made_with": "Blender 5.3",
+  "stl": {"skip": ["*_Stencil_*", "*_X69_*", "*_Unreadable_*", "*_Mark_*", "*_Bands_*"]},
   "view": "58deg 78deg 82%",
   "views": [
     {

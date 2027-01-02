@@ -4,7 +4,7 @@ Air-launched strike drone, 4.2 m
 
 [![S-71M v1](images/01-front.jpg)](https://robin-vdl.github.io/Su-35S-and-Su-57/#s-71m-v1)
 
-[View in 3D](https://robin-vdl.github.io/Su-35S-and-Su-57/#s-71m-v1) · [.blend](files/S-71M-v1.blend) (34.8 MB) · [.glb](preview.glb) (8.5 MB)
+[View in 3D](https://robin-vdl.github.io/Su-35S-and-Su-57/#s-71m-v1) · [.blend](files/S-71M-v1.blend) (34.8 MB) · [.stl](files/S-71M-v1.stl) (11.1 MB) · [.glb](preview.glb) (8.5 MB)
 
 <details>
 <summary>Details</summary>

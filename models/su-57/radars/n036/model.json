@@ -3,6 +3,7 @@
   "summary": "AESA nose radar on its display stand",
   "updated": "2027-01-02",
   "made_with": "Blender 5.3",
+  "stl": {"skip": ["Amber film", "Film edge", "Film glint*", "Dots*"]},
   "view": "36deg 76deg auto",
   "views": [
     {
