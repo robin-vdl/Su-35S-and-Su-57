@@ -400,15 +400,8 @@ function suggestions(focus) {
     tell('');
     const entry = { text: said, ...(who && { name: who }), at: NOW };
     try {
-      try {
-        await change({ [`suggestions/${id}`]: entry, [`keys/${id}`]: key });
-        own(id, true);
-      } catch (x) {
-        // Until the newest rules are published, a suggestion can only be stored without a key.
-        if (!x.refused) throw x;
-        const r = await fetch(shelf, { method: 'POST', body: JSON.stringify(entry) });
-        if (!r.ok) throw new Error(r.status);
-      }
+      await change({ [`suggestions/${id}`]: entry, [`keys/${id}`]: key });
+      own(id, true);
       body.value = '';
       tell('Sent.');
       await load();
