@@ -6,7 +6,7 @@ Viewer.meshoptDecoderLocation = new URL('meshopt_decoder.js', import.meta.url).h
 
 // Where suggestions are stored: the address of a Firebase Realtime Database that uses the rules in
 // database.rules.json. The tab stays hidden while this is empty.
-const STORE = '';
+const STORE = 'https://suggestions-6b007-default-rtdb.europe-west1.firebasedatabase.app';
 
 const main = document.getElementById('main'), index = document.getElementById('index'), flag = document.getElementById('flag');
 
