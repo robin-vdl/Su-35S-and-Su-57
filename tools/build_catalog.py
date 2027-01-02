@@ -212,6 +212,23 @@ for craft, kind, d in folders:
         warnings.append(f"{rel}: no full file in files/")
     models.append(m)
 
+# Every English text on the page needs a Russian one in assets/ru.json.
+russian = json.loads((ROOT / "assets/ru.json").read_text("utf-8"))
+script = (ROOT / "assets/app.js").read_text("utf-8")
+texts = {t: "app.js" for t in re.findall(r"\b(?:tr|look|tell|part|button|row)\('([^']+)'", script)}
+texts.update({t: "categories.json" for t in aircraft.values()})
+for m in models:
+    found = [m["name"], m["summary"], *m.get("estimates", []), *m.get("dimensions", {}), *map(str, m.get("dimensions", {}).values())]
+    found += [s for s in m.get("sources", []) if not re.fullmatch(r"https?://\S+", s)]
+    for k in ("controls", "paints", "views", "switches"):
+        for c in m.get(k, []):
+            found += [c["label"], *([c["button"]] if "button" in c else []), *(q["label"] for q in c.get("speeds", []))]
+    texts.update({t: m["folder"] for t in found if t not in texts})
+for t, where in texts.items():
+    t = t.replace("\\u2019", "\u2019")
+    if t not in russian and re.search(r"[A-Za-z]", t):
+        warnings.append(f"{where}: no Russian for \"{t}\" in assets/ru.json")
+
 for w in warnings:
     print("warning:", w)
 if errors:

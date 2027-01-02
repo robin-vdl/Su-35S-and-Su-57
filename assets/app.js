@@ -4,18 +4,63 @@ const Viewer = customElements.get('model-viewer');
 Viewer.modelCacheSize = 0;
 Viewer.meshoptDecoderLocation = new URL('meshopt_decoder.js', import.meta.url).href;
 
-const main = document.getElementById('main'), index = document.getElementById('index');
+// Where suggestions are stored: the address of a Firebase Realtime Database that uses the rules in
+// database.rules.json. The tab stays hidden while this is empty.
+const STORE = '';
+
+const main = document.getElementById('main'), index = document.getElementById('index'), flag = document.getElementById('flag');
+
+// Languages. Text is written in English and looked up in ru.json. A text that depends on the language is a
+// function, kept on its node as "say", so switching rewrites the text without reloading the model.
+let lang = 'en', words = null;
+const look = en => lang === 'ru' ? words[en] ?? en : en;
+const tr = en => () => look(en);
+const say = (node, write) => { node.say = write; write(); return node; };
+const text = f => { const n = new Text(); return say(n, () => { n.data = f(); }); };
+const SPOKEN = ['alt', 'aria-label', 'title'];
 
 function el(tag, props = {}, ...kids) {
   const n = document.createElement(tag);
-  for (const [k, v] of Object.entries(props)) k in n ? (n[k] = v) : n.setAttribute(k, v);
-  n.append(...kids.filter(k => k != null));
+  for (const [k, v] of Object.entries(props)) {
+    if (SPOKEN.includes(k) && typeof v === 'function') say(n, () => n.setAttribute(k, v()));
+    else k in n ? (n[k] = v) : n.setAttribute(k, v);
+  }
+  n.append(...kids.filter(k => k != null).map(k => typeof k === 'function' ? text(k) : k));
   return n;
 }
+async function speak(to) {
+  if (to === 'ru' && !words) {
+    const r = await fetch(new URL('ru.json', import.meta.url), { cache: 'no-cache' });
+    if (!r.ok) throw new Error(r.status);
+    words = await r.json();
+  }
+  lang = document.documentElement.lang = to;
+  try { localStorage.setItem('lang', to); } catch {}
+  const all = document.createTreeWalker(document, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+  while (all.nextNode()) all.currentNode.say?.();
+}
+// The flag shows the language you switch to.
+const FLAGS = {
+  ru: '<svg viewBox="0 0 45 30" aria-hidden="true"><path fill="#fff" d="M0 0h45v10H0z"/><path fill="#0039a6" d="M0 10h45v10H0z"/><path fill="#d52b1e" d="M0 20h45v10H0z"/></svg>',
+  en: '<svg viewBox="7.5 0 45 30" aria-hidden="true"><clipPath id="saltire"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><path fill="#012169" d="M0 0h60v30H0z"/><path stroke="#fff" stroke-width="6" d="m0 0 60 30m0-30L0 30"/><path clip-path="url(#saltire)" stroke="#c8102e" stroke-width="4" d="m0 0 60 30m0-30L0 30"/><path stroke="#fff" stroke-width="10" d="M30 0v30M0 15h60"/><path stroke="#c8102e" stroke-width="6" d="M30 0v30M0 15h60"/></svg>',
+};
+say(flag, () => {
+  const to = lang === 'ru' ? 'en' : 'ru', label = to === 'ru' ? '\u0420\u0443\u0441\u0441\u043a\u0438\u0439' : 'English';
+  flag.innerHTML = FLAGS[to];
+  flag.title = label;
+  flag.lang = to;
+  flag.setAttribute('aria-label', label);
+});
+flag.onclick = () => speak(lang === 'ru' ? 'en' : 'ru').catch(console.error);
+const skip = document.querySelector('.skip');
+skip.replaceChildren(text(tr('Skip to the model')));
+say(index, () => index.setAttribute('aria-label', look('Models')));
+
 const url = p => p.split('/').map(encodeURIComponent).join('/');
 // The version is a fingerprint of the file, so a changed file is never taken from an old cache.
 const live = f => url(f.path) + (f.v ? `?v=${f.v}` : '');
-const size = b => b >= 104858 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB';
+const size = b => b >= 104858 ? (b / 1048576).toLocaleString(lang, { minimumFractionDigits: 1, maximumFractionDigits: 1, useGrouping: false }) + ' ' + look('MB')
+  : Math.max(1, Math.round(b / 1024)) + ' ' + look('KB');
 const kind = f => '.' + f.path.split('.').pop().toLowerCase();
 
 // On <owner>.github.io/<repo>/ the repository address follows from the page address.
@@ -28,13 +73,14 @@ const fileUrl = f => f.lfs && repo ? `${repo}/raw/HEAD/${url(f.path)}` : live(f)
 function stage(m) {
   const box = el('div', { className: 'stage' });
   const v = el('model-viewer', {});
-  const set = { src: live(m.preview), alt: `3D model of ${m.name}`, 'camera-controls': '', 'touch-action': 'pan-y',
+  const set = { src: live(m.preview), 'camera-controls': '', 'touch-action': 'pan-y',
     'shadow-intensity': '0.9', 'shadow-softness': '0.8', 'tone-mapping': 'neutral', 'environment-image': 'neutral', 'interaction-prompt': 'none' };
   for (const [k, x] of Object.entries(set)) v.setAttribute(k, x);
+  say(v, () => v.setAttribute('alt', `${look('3D model of')} ${look(m.name)}`));
   if (m.view) v.setAttribute('camera-orbit', m.view);
   if (m.images[0]) v.setAttribute('poster', live(m.images[0]));
   v.addEventListener('error', () => {
-    if (!box.querySelector('.failed')) box.append(el('p', { className: 'failed' }, 'Didn\u2019t load. Reload the page.'));
+    if (!box.querySelector('.failed')) box.append(el('p', { className: 'failed' }, tr('Didn\u2019t load. Reload the page.')));
   });
   box.append(v, controls(m, v, box));
   return box;
@@ -129,11 +175,11 @@ function controls(m, v, box) {
 
   const all = [];
   const button = (label, onclick) => {
-    const b = el('button', { type: 'button', disabled: true, onclick }, label);
+    const b = el('button', { type: 'button', disabled: true, onclick }, tr(label));
     all.push(b);
     return b;
   };
-  const row = (label, ...buttons) => el('div', { className: 'row', role: 'group', 'aria-label': label }, ...buttons);
+  const row = (label, ...buttons) => el('div', { className: 'row', role: 'group', 'aria-label': tr(label) }, ...buttons);
   const resets = [];
 
   const sliders = parts.map(p => {
@@ -142,7 +188,7 @@ function controls(m, v, box) {
     p.out = el('output', {});
     p.input.addEventListener('input', () => { cancelAnimationFrame(frame); p.value = +p.input.value; apply(p); draw(); });
     apply(p);
-    return el('label', {}, el('span', {}, p.label), p.input, p.out);
+    return el('label', {}, el('span', {}, tr(p.label)), p.input, p.out);
   });
   const rows = [];
   // A control with "button" swings between its two ends with one press instead of a slider.
@@ -183,15 +229,15 @@ function controls(m, v, box) {
     resets.push(() => bs[0].click());
     rows.push(row('Paint', ...bs));
   }
-  const look = q => {
+  const aim = q => {
     // A close-up looks at one spot and may come nearer than the whole model would allow.
     v.minCameraOrbit = q.target ? 'auto auto 0.2m' : 'auto auto auto';
     v.cameraTarget = q.target || 'auto auto auto';
     v.fieldOfView = 'auto';
     v.cameraOrbit = q.orbit;
   };
-  resets.push(() => look({ orbit: m.view || 'auto auto auto' }));
-  if (m.views) rows.push(row('View', ...m.views.map(q => button(q.label, () => look(q)))));
+  resets.push(() => aim({ orbit: m.view || 'auto auto auto' }));
+  if (m.views) rows.push(row('View', ...m.views.map(q => button(q.label, () => aim(q)))));
   const general = (m.switches || []).map(q => {
     const b = button(q.label, () => {
       const on = b.getAttribute('aria-pressed') !== 'true', o = sceneOf(v).getObjectByName(q.node);
@@ -206,9 +252,9 @@ function controls(m, v, box) {
   });
   general.push(button('Reset', () => { resets.forEach(f => f()); moveTo({}); }));
   if (box.requestFullscreen) {
-    const b = el('button', { type: 'button' }, 'Full screen');
+    const b = el('button', { type: 'button' }, () => look(document.fullscreenElement ? 'Exit' : 'Full screen'));
     b.onclick = () => document.fullscreenElement ? document.exitFullscreen() : box.requestFullscreen();
-    box.addEventListener('fullscreenchange', () => { b.textContent = document.fullscreenElement ? 'Exit' : 'Full screen'; });
+    box.addEventListener('fullscreenchange', () => b.firstChild.say());
     general.push(b);
   }
   rows.push(row('Viewer', ...general));
@@ -230,50 +276,103 @@ function controls(m, v, box) {
   }, { once: true });
   return el('div', { className: 'controls' }, ...sliders.filter(Boolean), ...rows);
 }
-const source = s => /^https?:\/\/\S+$/.test(s) ? el('a', { href: s }, s) : s;
-const part = (title, body) => [el('h3', {}, title), body];
-const list = (items, fn = x => x) => el('ul', {}, ...items.map(i => el('li', {}, fn(i))));
+const source = s => /^https?:\/\/\S+$/.test(s) ? el('a', { href: s }, s) : tr(s);
+const part = (title, body) => [el('h3', {}, tr(title)), body];
+const list = (items, fn = tr) => el('ul', {}, ...items.map(i => el('li', {}, fn(i))));
 
-function show(m, focus) {
-  document.title = `${m.name}, 3D model`;
+function open(hash, title, focus, ...content) {
+  say(document.querySelector('title'), () => { document.title = title(); });
   main.querySelector('model-viewer')?.removeAttribute('src'); // frees the previous model right away
-  // Two files of the same kind need their names to tell them apart.
-  const files = [...m.files, m.preview], name = f => files.filter(x => kind(x) === kind(f)).length > 1 ? f.name : kind(f);
-  main.replaceChildren(...[
-    stage(m),
-    el('h2', {}, m.name),
-    el('p', {}, m.summary),
-    el('p', { className: 'row' }, ...files.map(f => el('a', { className: 'button', href: fileUrl(f), download: f.path.split('/').pop() },
-      `Download ${name(f)} (${size(f.bytes)})`))),
-    m.images.length ? el('div', { className: 'shots' },
-      ...m.images.map((i, n) => el('a', { href: live(i) }, el('img', { src: live(i), alt: `${m.name}, image ${n + 1}`, loading: 'lazy' })))) : null,
-    ...m.videos.map(x => el('video', { src: live(x), controls: true, preload: 'metadata', playsInline: true, 'aria-label': x.name })),
-    m.dimensions || m.estimates || m.sources ? el('details', {}, el('summary', {}, 'Details'),
-      ...(m.dimensions ? part('Dimensions', el('dl', {}, ...Object.entries(m.dimensions).flatMap(([k, x]) => [el('dt', {}, k), el('dd', {}, String(x))]))) : []),
-      ...(m.estimates ? part('Notes', list(m.estimates)) : []),
-      ...(m.sources ? part('Sources', list(m.sources, source)) : [])) : null,
-  ].filter(Boolean));
-  index.querySelectorAll('a').forEach(a => a.hash === '#' + m.id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  main.replaceChildren(...content.filter(Boolean));
+  index.querySelectorAll('a').forEach(a => a.hash === hash ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   if (focus) { scrollTo(0, 0); main.focus({ preventScroll: true }); }
 }
 
+function show(m, focus) {
+  // Two files of the same kind need their names to tell them apart.
+  const files = [...m.files, m.preview], name = f => files.filter(x => kind(x) === kind(f)).length > 1 ? f.name : kind(f);
+  open('#' + m.id, () => `${look(m.name)}, ${look('3D model')}`, focus,
+    stage(m),
+    el('h2', {}, tr(m.name)),
+    el('p', {}, tr(m.summary)),
+    el('p', { className: 'row' }, ...files.map(f => el('a', { className: 'button', href: fileUrl(f), download: f.path.split('/').pop() },
+      () => `${look('Download')} ${name(f)} (${size(f.bytes)})`))),
+    m.images.length ? el('div', { className: 'shots' },
+      ...m.images.map((i, n) => el('a', { href: live(i) }, el('img', { src: live(i), alt: () => `${look(m.name)}, ${look('image')} ${n + 1}`, loading: 'lazy' })))) : null,
+    ...m.videos.map(x => el('video', { src: live(x), controls: true, preload: 'metadata', playsInline: true, 'aria-label': x.name })),
+    m.dimensions || m.estimates || m.sources ? el('details', {}, el('summary', {}, tr('Details')),
+      ...(m.dimensions ? part('Dimensions', el('dl', {}, ...Object.entries(m.dimensions).flatMap(([k, x]) => [el('dt', {}, tr(k)), el('dd', {}, tr(String(x)))]))) : []),
+      ...(m.estimates ? part('Notes', list(m.estimates)) : []),
+      ...(m.sources ? part('Sources', list(m.sources, source)) : [])) : null);
+}
+
+// Anyone can add a suggestion. Nobody can change or delete one from the page: the database rules refuse that.
+function suggestions(focus) {
+  const shelf = `${STORE}/suggestions.json`;
+  const name = el('input', { type: 'text', maxLength: 40, autocomplete: 'nickname' });
+  const body = el('textarea', { rows: 4, maxLength: 1000, required: true });
+  const send = el('button', { type: 'submit' }, tr('Send'));
+  const note = el('p', { role: 'status' }), posts = el('div', { className: 'posts' });
+  const tell = en => note.replaceChildren(...(en ? [text(tr(en))] : []));
+  const post = s => el('article', {},
+    el('p', {}, el('b', {}, s.name || tr('Anonymous')), ' ', el('time', { dateTime: new Date(s.at).toISOString() },
+      () => new Date(s.at).toLocaleDateString(lang === 'ru' ? 'ru' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' }))),
+    el('p', {}, s.text));
+  const load = async () => {
+    try {
+      const r = await fetch(`${shelf}?orderBy=%22%24key%22&limitToLast=200`, { cache: 'no-store' });
+      if (!r.ok) throw new Error(r.status);
+      const all = Object.values(await r.json() || {}).sort((a, b) => b.at - a.at);
+      posts.replaceChildren(...(all.length ? all.map(post) : [el('p', {}, tr('No suggestions yet.'))]));
+    } catch (e) {
+      console.error(e);
+      posts.replaceChildren(el('p', {}, tr('Didn\u2019t load. Reload the page.')));
+    }
+  };
+  const form = el('form', { className: 'suggest', onsubmit: async e => {
+    e.preventDefault();
+    const said = body.value.trim(), who = name.value.trim();
+    if (!said) { body.value = ''; body.reportValidity(); return; }
+    send.disabled = true;
+    tell('');
+    try {
+      const r = await fetch(shelf, { method: 'POST', body: JSON.stringify({ text: said, ...(who && { name: who }), at: { '.sv': 'timestamp' } }) });
+      if (!r.ok) throw new Error(r.status);
+      body.value = '';
+      tell('Sent.');
+      await load();
+    } catch (x) {
+      console.error(x);
+      tell('Not sent. Try again.');
+    }
+    send.disabled = false;
+  } }, el('label', {}, tr('Suggestion'), body), el('label', {}, tr('Name (optional)'), name), el('div', { className: 'row' }, send, note));
+  open('#suggestions', tr('Suggestions'), focus, el('h2', {}, tr('Suggestions')), form, posts);
+  load();
+}
+
 try {
+  let saved = null;
+  try { saved = localStorage.getItem('lang'); } catch {}
+  if (saved === 'ru') await speak('ru').catch(console.error);
   const r = await fetch('catalog.json', { cache: 'no-cache' });
   if (!r.ok) throw new Error(r.status);
   const { aircraft, models } = await r.json();
   for (const [id, label] of Object.entries(aircraft)) {
     const own = models.filter(m => m.aircraft === id);
-    if (own.length) index.append(el('p', {}, label + ':', ...own.map(m => el('a', { href: '#' + m.id }, m.name))));
+    if (own.length) index.append(el('p', {}, () => look(label) + ':', ...own.map(m => el('a', { href: '#' + m.id }, tr(m.name)))));
   }
+  if (STORE) index.append(el('p', {}, el('a', { href: '#suggestions' }, tr('Suggestions'))));
   const newest = [...models].sort((a, b) => b.updated.localeCompare(a.updated))[0];
   const route = focus => {
+    if (STORE && location.hash === '#suggestions') return suggestions(focus);
     const m = models.find(m => m.id === location.hash.slice(1)) || newest;
     if (m) show(m, focus);
-    else main.replaceChildren(el('p', { className: 'empty' }, 'No models yet.'));
+    else main.replaceChildren(el('p', { className: 'empty' }, tr('No models yet.')));
   };
   addEventListener('hashchange', () => { if (location.hash !== '#main') route(true); });
   route(false);
 } catch (e) {
   console.error(e);
-  main.replaceChildren(el('p', { className: 'empty' }, 'Didn\u2019t load. Reload the page.'));
+  main.replaceChildren(el('p', { className: 'empty' }, tr('Didn\u2019t load. Reload the page.')));
 }

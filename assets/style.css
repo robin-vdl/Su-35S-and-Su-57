@@ -1,7 +1,11 @@
 *{box-sizing:border-box}
-body{margin:0 auto;padding:.75rem;max-width:60rem;background:#fff;color:#000;font:1rem/1.4 system-ui,sans-serif}
+body{position:relative;margin:0 auto;padding:.75rem;max-width:60rem;background:#fff;color:#000;font:1rem/1.4 system-ui,sans-serif}
 main:focus{outline:none}
 .skip{position:absolute;left:-99rem}.skip:focus{left:1rem;top:1rem;background:#fff;z-index:9}
+#flag{position:absolute;top:.25rem;right:.25rem;padding:.5rem;border:0;background:none;line-height:0}
+#flag:empty{display:none}
+#flag svg{width:2rem;border:1px solid #999}
+nav{padding-right:3rem}
 nav p{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem .9rem;margin:0 0 .4rem}
 nav a{padding:.2rem 0}
 nav a[aria-current]{color:inherit;font-weight:700;text-decoration:none}
@@ -10,7 +14,7 @@ model-viewer{width:100%;height:60vh;min-height:18rem;background:#eee;--poster-co
 .stage:fullscreen model-viewer{flex:1;height:0;min-height:0}
 .stage:fullscreen .controls{padding:0 .75rem .75rem}
 .controls{display:grid;gap:.5rem;padding-top:.6rem}
-.controls label{display:grid;grid-template-columns:4.5rem minmax(0,24rem) 3rem;align-items:center;gap:.5rem;min-height:2rem}
+.controls label{display:grid;grid-template-columns:5.25rem minmax(0,24rem) 3rem;align-items:center;gap:.5rem;min-height:2rem}
 input[type=range]{width:100%;margin:0}
 output{text-align:right}
 .row{display:flex;flex-wrap:wrap;gap:.4rem;margin:0}
@@ -24,8 +28,16 @@ h2+p{margin:0 0 .75rem}
 h3{font-size:1rem;margin:1rem 0 .25rem}
 .shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(10rem,1fr));gap:.4rem;margin:1rem 0}
 .shots img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.suggest{display:grid;gap:.75rem;max-width:36rem;margin:.75rem 0 1.5rem}
+.suggest label{display:grid;gap:.25rem}
+input[type=text],textarea{width:100%;font:inherit;color:#000;background:#fff;border:1px solid #999;border-radius:3px;padding:.4rem}
+textarea{resize:vertical}
+.suggest .row{align-items:center}.suggest .row p{margin:0}
+.posts article{max-width:36rem;border-top:1px solid #ccc;padding:.6rem 0;overflow-wrap:anywhere}
+.posts article p{margin:0;white-space:pre-wrap}
+.posts time{color:#555;margin-left:.4rem}
 video{display:block;width:100%;margin:0 0 1rem}
 summary{cursor:pointer;padding:.4rem 0}
-dl{display:grid;grid-template-columns:max-content 1fr;gap:.2rem 1rem;margin:0}
+dl{display:grid;grid-template-columns:fit-content(60%) 1fr;gap:.2rem 1rem;margin:0}
 dd{margin:0}
 ul{margin:0;padding-left:1.2rem;overflow-wrap:anywhere}

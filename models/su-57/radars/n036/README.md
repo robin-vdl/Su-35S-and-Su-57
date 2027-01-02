@@ -4,7 +4,7 @@ AESA nose radar on its display stand
 
 [![N036](images/01-overview.jpg)](https://robin-vdl.github.io/Su-35S-and-Su-57/#n036)
 
-[View in 3D](https://robin-vdl.github.io/Su-35S-and-Su-57/#n036) · [.blend](files/N036.blend) (12.5 MB) · [.blend1](files/N036.blend1) (12.4 MB) · [.glb](preview.glb) (4.7 MB)
+[View in 3D](https://robin-vdl.github.io/Su-35S-and-Su-57/#n036) · [.blend](files/N036.blend) (12.5 MB) · [.glb](preview.glb) (4.7 MB)
 
 <details>
 <summary>Details</summary>

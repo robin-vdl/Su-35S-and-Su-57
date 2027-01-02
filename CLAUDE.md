@@ -44,10 +44,16 @@ Read `LESSONS.md` before making or changing a model. When the model is finished,
    - `paints` are material variants in the GLB (`KHR_materials_variants`). List the one the file opens with first.
    - `switches` show and hide a named node.
    - With gltfpack, use `-kn` so named nodes survive.
-3. Run `python3 tools/build_catalog.py`. It checks everything, then rewrites `catalog.json`, the README files and the version marks in `index.html`, so don't edit those by hand.
-4. Commit and push to `main`. The website updates by itself after a minute or two.
+3. Add the Russian for every new or changed text to `assets/ru.json`: name, summary, dimensions, notes, described sources and button names. The key is the exact English text, so a changed English text needs a new key. `build_catalog.py` warns about any that are missing.
+4. Run `python3 tools/build_catalog.py`. It checks everything, then rewrites `catalog.json`, the README files and the version marks in `index.html`, so don't edit those by hand.
+5. Commit and push to `main`. The website updates by itself after a minute or two.
 
 When a model changes, replace its files under the same names and update the preview, images and `updated` date too. Git keeps the old versions, so don't add copies like `model-v2.blend`.
+
+## Languages and suggestions
+
+- The flag in the corner switches between English and Russian without reloading the model. In `assets/app.js`, wrap visible text in `tr('...')` so it switches too.
+- The Suggestions tab stores comments in a Firebase Realtime Database, so visitors need no login. Its address is `STORE` at the top of `assets/app.js`, and the tab stays hidden while that is empty. `database.rules.json` holds the rules to publish in the Firebase console: anyone can read and add, nobody can change or delete from the page. Delete unwanted comments in the console.
 
 ## Large files
 
