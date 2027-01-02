@@ -8,6 +8,7 @@
 
 ## Su-57
 
+- [N036](models/su-57/radars/n036): AESA nose radar on its display stand
 - [N036B](models/su-57/radars/n036b): Side-looking AESA radar
 - [101KS-O](models/su-57/infrared-targeting/101ks-o): DIRCM laser turret
 - [101KS-V](models/su-57/infrared-targeting/101ks-v): IRST sensor
