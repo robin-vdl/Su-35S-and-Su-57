@@ -3,12 +3,31 @@
     "suggestions": {
       ".read": true,
       "$id": {
-        ".write": "!data.exists() && newData.exists()",
+        ".write": "(!data.exists() && newData.exists()) || (data.exists() && root.child('keys').child($id).exists() && newData.parent().parent().child('proof').child(root.child('keys').child($id).val()).val() === now) || (data.exists() && !newData.exists() && root.child('admin').isString() && root.child('admin').val().length >= 12 && newData.parent().parent().child('proof').child(root.child('admin').val()).val() === now)",
         ".validate": "$id.length == 20 && newData.hasChildren(['text', 'at'])",
-        "text": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 1000" },
+        "text": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 1000 && (!data.exists() || newData.val() === data.val() || newData.parent().child('edited').val() === now)" },
         "name": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 40" },
-        "at": { ".validate": "newData.val() == now" },
+        "at": { ".validate": "(!data.exists() && newData.val() === now) || (data.exists() && newData.val() === data.val())" },
+        "edited": { ".validate": "newData.val() === now && data.parent().exists()" },
         "$other": { ".validate": false }
+      }
+    },
+    "keys": {
+      "$id": {
+        ".write": "(!data.exists() && newData.exists() && !root.child('suggestions').child($id).exists() && newData.parent().parent().child('suggestions').child($id).exists()) || (!newData.exists() && !newData.parent().parent().child('suggestions').child($id).exists())",
+        ".validate": "newData.isString() && newData.val().length == 32"
+      }
+    },
+    "proof": {
+      "$key": {
+        ".write": "newData.exists()",
+        ".validate": "newData.val() === now && $key.length >= 12 && $key.length <= 64"
+      }
+    },
+    "check": {
+      "$code": {
+        ".write": "root.child('admin').isString() && root.child('admin').val().length >= 12 && $code === root.child('admin').val()",
+        ".validate": "newData.val() === now"
       }
     }
   }

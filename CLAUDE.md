@@ -53,7 +53,9 @@ When a model changes, replace its files under the same names and update the prev
 ## Languages and suggestions
 
 - The flag in the corner switches between English and Russian without reloading the model. In `assets/app.js`, wrap visible text in `tr('...')` so it switches too.
-- The Suggestions tab stores comments in a Firebase Realtime Database, so visitors need no login. Its address is `STORE` at the top of `assets/app.js`, and the tab stays hidden while that is empty. `database.rules.json` holds the rules to publish in the Firebase console: anyone can read and add, nobody can change or delete from the page. Delete unwanted comments in the console.
+- The Suggestions tab stores comments in a Firebase Realtime Database, so visitors need no login. Its address is `STORE` in `assets/app.js`, and the tab stays hidden while that is empty.
+- `database.rules.json` is a copy of the rules. They only take effect when Robin publishes them in the Firebase console, so a change there needs that step too.
+- Anyone can read and add. A visitor can edit and delete their own comments, because their browser keeps a secret key that the database stores under `keys` and never shows. The owner deletes any comment after entering a code at `#admin`. That code is the text stored under `admin` in the database, at least 12 letters and digits. Never put it in this repository.
 
 ## Large files
 

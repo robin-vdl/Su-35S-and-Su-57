@@ -306,23 +306,86 @@ function show(m, focus) {
       ...(m.sources ? part('Sources', list(m.sources, source)) : [])) : null);
 }
 
-// Anyone can add a suggestion. Nobody can change or delete one from the page: the database rules refuse that.
+// Anyone can add a suggestion, and change or delete their own. The browser keeps a secret key for that, which
+// the database stores with each new one and never shows. The owner's code, set under "admin" in the database,
+// deletes any of them. The rules in database.rules.json check all this, not the page.
+const NOW = { '.sv': 'timestamp' };
+const kept = {
+  get: k => { try { return localStorage.getItem(k); } catch { return null; } },
+  set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} },
+};
+const pick = (n, from) => Array.from(crypto.getRandomValues(new Uint8Array(n)), x => from[x & 63]).join('');
+const SIGNS = '-0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz';
+// The time comes first, so the database keeps suggestions in order.
+const newId = () => {
+  let t = Date.now(), id = '';
+  for (let i = 0; i < 8; i++) { id = SIGNS[t % 64] + id; t = Math.floor(t / 64); }
+  return id + pick(12, SIGNS);
+};
+const key = kept.get('key') || pick(32, SIGNS);
+const mine = new Set(JSON.parse(kept.get('mine') || '[]'));
+const own = (id, yes) => { yes ? mine.add(id) : mine.delete(id); kept.set('key', key); kept.set('mine', JSON.stringify([...mine])); };
+// All parts of a change are accepted together or not at all.
+async function change(parts) {
+  const r = await fetch(`${STORE}/.json`, { method: 'PATCH', body: JSON.stringify(parts) });
+  if (!r.ok) throw Object.assign(new Error(r.status), { refused: r.status === 401 });
+}
+
 function suggestions(focus) {
-  const shelf = `${STORE}/suggestions.json`;
+  const shelf = `${STORE}/suggestions.json`, code = kept.get('code');
   const name = el('input', { type: 'text', maxLength: 40, autocomplete: 'nickname' });
   const body = el('textarea', { rows: 4, maxLength: 1000, required: true });
   const send = el('button', { type: 'submit' }, tr('Send'));
   const note = el('p', { role: 'status' }), posts = el('div', { className: 'posts' });
-  const tell = en => note.replaceChildren(...(en ? [text(tr(en))] : []));
-  const post = s => el('article', {},
-    el('p', {}, el('b', {}, s.name || tr('Anonymous')), ' ', el('time', { dateTime: new Date(s.at).toISOString() },
-      () => new Date(s.at).toLocaleDateString(lang === 'ru' ? 'ru' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' }))),
-    el('p', {}, s.text));
+  const tell = (en, where = note) => where.replaceChildren(...(en ? [text(tr(en))] : []));
+
+  const post = ([id, s]) => {
+    const said = el('p', {}, s.text), status = el('p', { role: 'status' }), tools = el('div', { className: 'row' });
+    const act = async (parts, failed) => {
+      const all = tools.querySelectorAll('button');
+      all.forEach(b => { b.disabled = true; });
+      tell('', status);
+      try { await change(parts); } catch (e) {
+        console.error(e);
+        tell(failed, status);
+        all.forEach(b => { b.disabled = false; });
+        return false;
+      }
+      await load();
+      return true;
+    };
+    const remove = async () => {
+      if (!confirm(look('Delete this suggestion?'))) return;
+      const proof = mine.has(id) ? key : code;
+      if (await act({ [`suggestions/${id}`]: null, [`keys/${id}`]: null, [`proof/${proof}`]: NOW }, 'Not deleted. Try again.')) own(id, false);
+    };
+    const edit = () => {
+      const box = el('textarea', { rows: 4, maxLength: 1000, value: s.text, 'aria-label': tr('Suggestion') });
+      const save = () => {
+        const now = box.value.trim();
+        if (!now) return box.focus();
+        act({ [`suggestions/${id}`]: { ...s, text: now, edited: NOW }, [`proof/${key}`]: NOW }, 'Not saved. Try again.');
+      };
+      said.replaceWith(box);
+      tools.replaceChildren(el('button', { type: 'button', onclick: save }, tr('Save')),
+        el('button', { type: 'button', onclick: () => { box.replaceWith(said); tell('', status); idle(); } }, tr('Cancel')), status);
+      box.focus();
+    };
+    const idle = () => tools.replaceChildren(...[
+      mine.has(id) && el('button', { type: 'button', onclick: edit }, tr('Edit')),
+      (mine.has(id) || code) && el('button', { type: 'button', onclick: remove }, tr('Delete')), status].filter(Boolean));
+    idle();
+    return el('article', {},
+      el('p', {}, el('b', {}, s.name || tr('Anonymous')), ' ', el('time', { dateTime: new Date(s.at).toISOString() },
+        () => new Date(s.at).toLocaleDateString(lang === 'ru' ? 'ru' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+          + (s.edited ? `, ${look('edited')}` : ''))),
+      said, mine.has(id) || code ? tools : null);
+  };
   const load = async () => {
     try {
       const r = await fetch(`${shelf}?orderBy=%22%24key%22&limitToLast=200`, { cache: 'no-store' });
       if (!r.ok) throw new Error(r.status);
-      const all = Object.values(await r.json() || {}).sort((a, b) => b.at - a.at);
+      const all = Object.entries(await r.json() || {}).sort(([, a], [, b]) => b.at - a.at);
       posts.replaceChildren(...(all.length ? all.map(post) : [el('p', {}, tr('No suggestions yet.'))]));
     } catch (e) {
       console.error(e);
@@ -331,13 +394,21 @@ function suggestions(focus) {
   };
   const form = el('form', { className: 'suggest', onsubmit: async e => {
     e.preventDefault();
-    const said = body.value.trim(), who = name.value.trim();
+    const said = body.value.trim(), who = name.value.trim(), id = newId();
     if (!said) { body.value = ''; body.reportValidity(); return; }
     send.disabled = true;
     tell('');
+    const entry = { text: said, ...(who && { name: who }), at: NOW };
     try {
-      const r = await fetch(shelf, { method: 'POST', body: JSON.stringify({ text: said, ...(who && { name: who }), at: { '.sv': 'timestamp' } }) });
-      if (!r.ok) throw new Error(r.status);
+      try {
+        await change({ [`suggestions/${id}`]: entry, [`keys/${id}`]: key });
+        own(id, true);
+      } catch (x) {
+        // Until the newest rules are published, a suggestion can only be stored without a key.
+        if (!x.refused) throw x;
+        const r = await fetch(shelf, { method: 'POST', body: JSON.stringify(entry) });
+        if (!r.ok) throw new Error(r.status);
+      }
       body.value = '';
       tell('Sent.');
       await load();
@@ -349,6 +420,32 @@ function suggestions(focus) {
   } }, el('label', {}, tr('Suggestion'), body), el('label', {}, tr('Name (optional)'), name), el('div', { className: 'row' }, send, note));
   open('#suggestions', tr('Suggestions'), focus, el('h2', {}, tr('Suggestions')), form, posts);
   load();
+}
+
+// Opened by adding #admin to the page address. The code stays in this browser until Sign out.
+function admin(focus) {
+  const code = el('input', { type: 'password', maxLength: 64, required: true, autocomplete: 'current-password' });
+  const note = el('p', { role: 'status' });
+  const tell = en => note.replaceChildren(...(en ? [text(tr(en))] : []));
+  const enter = el('button', { type: 'submit' }, tr('Sign in'));
+  const form = el('form', { className: 'suggest', onsubmit: async e => {
+    e.preventDefault();
+    const c = code.value.trim();
+    tell('');
+    if (!/^[\w-]{12,64}$/.test(c)) return tell('Wrong code.');
+    enter.disabled = true;
+    try {
+      await change({ [`check/${c}`]: NOW });
+      kept.set('code', c);
+      location.hash = '#suggestions';
+    } catch (x) {
+      console.error(x);
+      tell(x.refused ? 'Wrong code.' : 'Not sent. Try again.');
+    }
+    enter.disabled = false;
+  } }, el('label', {}, tr('Code'), code), el('div', { className: 'row' }, enter,
+    kept.get('code') ? el('button', { type: 'button', onclick: () => { kept.set('code', null); location.hash = '#suggestions'; } }, tr('Sign out')) : null, note));
+  open('#admin', tr('Admin'), focus, el('h2', {}, tr('Admin')), form);
 }
 
 try {
@@ -366,6 +463,7 @@ try {
   const newest = [...models].sort((a, b) => b.updated.localeCompare(a.updated))[0];
   const route = focus => {
     if (STORE && location.hash === '#suggestions') return suggestions(focus);
+    if (STORE && location.hash === '#admin') return admin(focus);
     const m = models.find(m => m.id === location.hash.slice(1)) || newest;
     if (m) show(m, focus);
     else main.replaceChildren(el('p', { className: 'empty' }, tr('No models yet.')));
